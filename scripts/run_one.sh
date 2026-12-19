@@ -77,6 +77,18 @@ case "$AGENT" in
     timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
       env MINIMAX_API_KEY="$ENTRY_TOKEN" \
       minimax -u http://127.0.0.1:8099/v1 -m "$MODEL" -p "$PROMPT" ;;
+  hermes)
+    timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+      env OPENAI_API_KEY="$ENTRY_TOKEN" OPENAI_BASE_URL=http://127.0.0.1:8099/v1 PYTHONPATH="$HOME/.buildtmp/hermes/hermes-agent" \
+      "$HOME/.buildtmp/hermes/venv314/bin/python" -c "from hermes_cli.main import main; main()" \
+      -z "$PROMPT" --provider openai -m "$MODEL" --yolo ;;
+  agy)
+    # agy speaks Google-native /v1beta; the local relay translates it to OpenAI
+    # chat completions against zen/go (relay/google-compat.ts). Relay must be up.
+    timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+      env AGY_LLM_GATEWAY_URL=http://127.0.0.1:8099 AGY_LLM_GATEWAY_PROXY_URL=http://127.0.0.1:8099 \
+        AGY_LLM_GATEWAY_API_KEY="$ENTRY_TOKEN" \
+      agy -p "$PROMPT" --dangerously-skip-permissions ;;
   *) echo "unknown agent $AGENT" >&2; exit 2 ;;
 esac > "$ROOT/logs/$ID.out" 2>&1
 CODE=$?

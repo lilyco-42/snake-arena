@@ -70,3 +70,26 @@
 ## 收尾
 - cp01 (Copilot, 1218s)：81/100 → 11 个实现全部评审完毕
 - 最终排名（results/SCOREBOARD.md）：o02 92 > o01 87 = p01 87 > l01c 86 = z01 86 > c02 85 > cp01 81 > c01 80 > x02 79 > d01 61 > x01 47
+
+## 预览服务
+- preview/server.ts（bun，127.0.0.1:8098）：/ 列出可用实现，/<id>/ 提供各自 dist/
+- 启动：cd ~/code/snake-arena && bun run preview/server.ts
+
+## 预览修复
+- l01c(lyco) 的 ui.js 用 new URL("../pkg/snake_arena_bg.wasm", import.meta.url) 加载 wasm，目录结构导致解析到 /pkg/ → 404
+- 已把 l01c/web 重组为 l01c/web/pkg_web（ui.html/ui.js/pkg 同级），预览指向新目录，wasm 现在 200
+- lyco web 重组后（l01c/web/pkg_web）用 wasm-bindgen 0.2.130 从 target 里的 wasm 重新生成 pkg，
+  已验证 Engine 可加载（snapshot 正常），预览 http://127.0.0.1:8098/l01c/ wasm 200
+- l01c 页面报 wasm 加载失败：ui.js 里 new URL("../pkg/...") 在 /l01c/ 根路径下越过根目录 → /pkg/ 404；改为 "./pkg/..." 后 200
+- omp01 (pi + oh-my-pi 扩展, 538s)：11 项测试通过、前端可构建、约 1797 行 → 评审中
+- m01d (minimax 第 4 次)：482s 内只写出了部分 Cargo.toml 骨架就结束，无源码 → 仍记为无结果
+- agy：无头模式可用但配额耗尽（429，18h 后重置）
+- agy 统一到 opencode 模型：relay 新增 Google 原生协议翻译层（relay/google-compat.ts）。agy 的
+  /v1beta/models/...:generateContent|streamGenerateContent 请求被转成 OpenAI chat completions 发给 zen/go。
+  AGY_LLM_GATEWAY_URL/PROXY_URL=http://127.0.0.1:8099 + AGY_LLM_GATEWAY_API_KEY=<entry token>，无需 Antigravity 账号。
+  `agy -p "只输出两个字母：OK"` 返回 OK；工具调用（创建文件）已验证 → 已启动 a01 正式任务
+- a01 (agy) 完成：2283s，exit 0，Rust+wasm+前端齐全；独立评审 74/100（18 Rust 测试、7 前端测试全过；
+  失分主要在耗时 38min、无 resize 处理、缺少平滑插值动画、少量死代码）
+- 新增 scripts/run_review.sh（可复用评审调度器）；a01 已加入统一预览 http://127.0.0.1:8098/a01/ 与记分板
+- 盲测视频：HyperFrames 工程（~/.buildtmp/snake-video/snake-blind），14 个实现截图打乱为 A–N，
+  成片 media/snake-blind-test.mp4（1920x1080，62s，含 ambient 音轨）；简介里放 base64 答案表，见 media/README.md

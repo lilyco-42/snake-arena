@@ -53,3 +53,21 @@ openclaw=openclaw, oh-my-pi=oh-my-pi, pi=@earendil-works/pi-coding-agent, minima
 - gemini 补充：已通过 ~/.gemini/settings.json 设 selectedType=gemini-api-key，并用 GOOGLE_GEMINI_BASE_URL 指向 relay；但 gemini CLI 走 Google 原生 /v1beta 协议，zen/go 只有 OpenAI 兼容 /v1 接口（v1beta 404），协议不匹配 → 无法接入
 - 公网 relay 已验证可用：https://ocgo-relay.lilyco42.top（无鉴权 401，带 entry token 的 /v1/models 与 /v1/chat/completions 均 200）
   注意：本机 DNS 被代理 fake-IP 接管时解析成 198.18.x.x 会 TLS 失败；用真实 Cloudflare 边缘 IP 或代理直连正常
+
+## 继续攻克（不放弃）
+- hermes：npm runtime 装不上（uv 默认 exclude-newer 3 天把未发布日期的包过滤掉）。解决：克隆源码，
+  逐个豁免缺失发布日期的包（aiohttp、browser-harness、croniter、concurrent-log-handler、ruamel-yaml、python-dotenv），
+  用 hermes 自带的 CPython 3.14 建 venv 并 pip 安装依赖；CLI 可运行，并经本地 relay 接上 deepseek-v4.1-flash ✓
+- oh-my-pi：包内 bin 是未编译的 TypeScript（bun/node 都无法运行）✗
+- agy：无头模式要求 OAuth 登录（timeout）✗；模型目录只有自带模型
+- oh-my-pi：它其实是 pi 的扩展（不是独立 CLI）。`pi install <pkg> --no-approve` 后 pi 已加载，接 opencode-go 可用 ✓ → omp01
+- agy：无头模式现在能跑，但账号配额耗尽（429 RESOURCE_EXHAUSTED，18h 后重置）✗（暂时）
+- minimax：第 4 次尝试 m01d
+- agy ✓（协议翻译后）：agy 只说 Google 原生 /v1beta，本地 relay 新增 relay/google-compat.ts 把它翻译成
+  OpenAI chat completions 再发给 zen/go（deepseek-v4.1-flash）。设置 AGY_LLM_GATEWAY_URL / AGY_LLM_GATEWAY_PROXY_URL
+  = http://127.0.0.1:8099、AGY_LLM_GATEWAY_API_KEY = <entry token> 即可；聊天与工具调用均已验证 → a01
+  - 不需要 Antigravity 账号：请求全部经网关重定向，OAuth 失效/429 不再影响
+  - 早前探测：
+  - AGY_LLM_GATEWAY_URL / AGY_LLM_GATEWAY_PROXY_URL 确实能重定向（请求会打到我们 relay），
+    但 agy 只用 Google 原生协议（/v1beta/models、:streamGenerateContent），而 zen/go 只有 OpenAI 兼容 /v1（v1beta 404）→ 无法统一到 opencode 模型
+  - 唯一 Antigravity 账号已 disabled（invalid_grant，OAuth 刷新失败），且 quota 429 → 需重新登录/换账号
