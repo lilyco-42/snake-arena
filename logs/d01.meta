@@ -1,0 +1,8 @@
+agent=dsh
+id=d01
+title=D01 · dsh harness
+model=deepseek-v4.1-flash
+started=1797611952
+exit=124
+ended=1797613753
+duration_s=1801

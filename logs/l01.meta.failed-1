@@ -1,0 +1,8 @@
+agent=lyco
+id=l01
+title=L01 · lyco CLI harness
+model=deepseek-v4.1-flash
+started=1797613122
+exit=0
+ended=1797613258
+duration_s=136

@@ -1,0 +1,8 @@
+agent=codex
+id=x01
+title=X01 · Codex (lyco-codex) harness
+model=deepseek-v4.1-flash
+started=1797611013
+exit=124
+ended=1797612819
+duration_s=1806

@@ -1,0 +1,3991 @@
+[0m
+> snake-builder · deepseek-v4.1-flash
+[0m→ [0mRead TASK.md 
+[0m$ [0mls -la /home/lilyco/code/snake-arena/work/o01 /home/lilyco/code/snake-arena /home/lilyco/code/snake-arena/work 2>&1
+/home/lilyco/code/snake-arena:
+总计 4
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 .
+drwxr-xr-x 1 lilyco lilyco 2356 12月19日 00:11 ..
+drwxr-xr-x 1 lilyco lilyco  112 12月19日 00:18 agents
+drwxr-xr-x 1 lilyco lilyco   54 12月19日 00:19 docs
+drwxr-xr-x 1 lilyco lilyco   82 12月19日 00:11 .git
+drwxr-xr-x 1 lilyco lilyco  288 12月19日 00:23 logs
+-rw-r--r-- 1 lilyco lilyco   14 12月19日 00:11 README.md
+drwxr-xr-x 1 lilyco lilyco    0 12月19日 00:11 results
+drwxr-xr-x 1 lilyco lilyco   20 12月19日 00:23 scripts
+drwxr-xr-x 1 lilyco lilyco   36 12月19日 00:23 work
+
+/home/lilyco/code/snake-arena/work:
+总计 0
+drwxr-xr-x 1 lilyco lilyco 36 12月19日 00:23 .
+drwxr-xr-x 1 lilyco lilyco 90 12月19日 00:18 ..
+drwxr-xr-x 1 lilyco lilyco 14 12月19日 00:23 c01
+drwxr-xr-x 1 lilyco lilyco 32 12月19日 00:23 o01
+drwxr-xr-x 1 lilyco lilyco 32 12月19日 00:18 s01
+drwxr-xr-x 1 lilyco lilyco 96 12月19日 00:21 s02
+drwxr-xr-x 1 lilyco lilyco 32 12月19日 00:19 s03
+drwxr-xr-x 1 lilyco lilyco 14 12月19日 00:23 x01
+
+/home/lilyco/code/snake-arena/work/o01:
+总计 4
+drwxr-xr-x 1 lilyco lilyco   32 12月19日 00:23 .
+drwxr-xr-x 1 lilyco lilyco   36 12月19日 00:23 ..
+drwxr-xr-x 1 lilyco lilyco   10 12月19日 00:23 .opencode
+-rw-r--r-- 1 lilyco lilyco 1794 12月19日 00:23 TASK.md
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco-ui && cat package.json 2>/dev/null | head -80; echo ---; ls; echo ---; ls web 2>/dev/null; ls web/src 2>/dev/null | head -50
+---
+artifacts
+docs
+lilyco-gui
+lilyco-native-ui
+README.md
+web
+---
+bun.lock
+COMPONENTS.md
+dist
+dist-lib
+guide.toml
+index.html
+locale-build.ts
+node_modules
+package.json
+README.md
+scripts
+src
+tsconfig.json
+tsup.config.ts
+vite.config.ts
+clarity
+components
+index.ts
+iris
+openui
+playground
+preferences.tsx
+styles.css
+vite-env.d.ts
+[0m$ [0mcd /home/lilyco/code/lilyco && cat Cargo.toml 2>/dev/null | head -80; echo ---; ls crates 2>/dev/null; echo ---; ls crates/lilyco 2>/dev/null; cat crates/lilyco/Cargo.toml 2>/dev/null | head -100
+[workspace]
+members = [
+    "crates/lilyco-core",
+    "crates/lilyco-macros",
+    "crates/lilyco-cli",
+    "crates/lilyco-tui",
+    "crates/lilyco-gui",
+    "crates/lilyco-mcp",
+    "crates/lilyco-ultra-ui",
+    "crates/lilyco",
+    "crates/lilyco-dev",
+    "crates/lilyco-example",
+    "crates/rapid-core",
+    "crates/rapid-server",
+    "crates/lilyco-rapid",
+    "crates/lilyco-game",
+    "crates/lilyco-no_std",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.3.1"
+
+[profile.dev]
+opt-level = 1
+debug = false
+incremental = true
+codegen-units = 16
+strip = "debuginfo"
+panic = "abort"
+
+[profile.dev.package."*"]
+opt-level = "z"
+debug = false
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+incremental = false
+overflow-checks = false
+debug-assertions = false
+---
+lilyco
+lilyco-cli
+lilyco-core
+lilyco-dev
+lilyco-example
+lilyco-game
+lilyco-gui
+lilyco-macros
+lilyco-mcp
+lilyco-no_std
+lilyco-rapid
+lilyco-tui
+lilyco-ultra-ui
+rapid-core
+rapid-server
+---
+Cargo.toml
+examples
+src
+tests
+[package]
+name = "lilyco"
+version = "0.3.2"
+edition = "2021"
+description = "Lilyco facade — one dependency, auto backend selection (CLI / TUI / Web / MCP)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Lyco-team/lilyco"
+keywords = ["cli", "tui", "web", "mcp", "ai"]
+categories = ["command-line-interface", "development-tools"]
+
+[dependencies]
+# 永远可用（纯 Rust，任何平台）：CLI / MCP / core / 宏
+lilyco-core = { version = "0.3.2", path = "../lilyco-core" }
+lilyco-cli = { version = "0.3", path = "../lilyco-cli" }
+lilyco-mcp = { version = "0.3.2", path = "../lilyco-mcp" }
+lilyco-ultra-ui = { version = "0.3", path = "../lilyco-ultra-ui", optional = true }
+# 精确锁版：宏展开引用 ::lilyco::__core，facade 与 macros 必须同版本发布（semver 不可见边 → 显式锁定）
+lilyco-macros = { version = "=0.3.1", path = "../lilyco-macros" }
+schemars = { version = "1.2", default-features = false, features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 可选后端：TUI（crossterm 不支持 android，cfg(unix) 不含 android）、Web
+lilyco-tui = { version = "0.3", path = "../lilyco-tui", optional = true }
+lilyco-gui = { version = "0.3.2", path = "../lilyco-gui", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"], optional = true }
+crossterm = { version = "0.28", optional = true }
+ratatui = { version = "0.29", optional = true }
+rapid-server = { version = "0.1.6", path = "../rapid-server", optional = true }
+axum = { version = "0.8", optional = true }
+serde_urlencoded = { version = "0.7", optional = true }
+percent-encoding = { version = "2", optional = true }
+thiserror = { version = "2", optional = true }
+tower = { version = "0.5", features = ["util"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[example]]
+name = "rapid_bridge"
+required-features = ["rapid", "web"]
+
+[features]
+# 默认 headless（CLI + MCP）：平台重依赖（crossterm/ratatui/tokio/axum）一律显式启用
+# —— 内聚/耦合守则 3（见 docs/ECOSYSTEM_ROADMAP.md）；要 TUI/Web 用 features = ["tui","web"] 或 "full"
+default = []
+# 全功能别名（lilyco-brush 的 full 特性引用）
+full = ["tui", "web", "ultra"]
+# Android/Termux 等无 crossterm 平台：
+#   --no-default-features（只剩 CLI + MCP，纯 Rust，aarch64-linux-android 可编）
+tui = ["dep:lilyco-tui", "dep:crossterm", "dep:ratatui"]
+# TUI 图片图形渲染（可选）：Kitty/Sixel 终端下启用 ratatui-image
+tui-image = ["tui", "lilyco-tui/image"]
+web = ["dep:lilyco-gui", "dep:tokio"]
+# Ultra UI：JSON → React 生成器 playground（--ultra）
+# run_ultra 自建 tokio runtime，所以单开 ultra 也必须带 dep:tokio
+ultra = ["dep:lilyco-ultra-ui", "dep:tokio"]
+# Register selected, typed Rapid routes as Lilyco commands.
+rapid = ["dep:rapid-server", "dep:axum", "dep:serde_urlencoded", "dep:percent-encoding", "dep:thiserror", "dep:tower", "dep:tokio"]
+[0m$ [0mls -la /home/lilyco/code/snake-arena/work/o01/.opencode /home/lilyco/code/snake-arena/agents /home/lilyco/code/snake-arena/docs /home/lilyco/code/snake-arena/scripts 2>&1; echo ---; ls -la /home/lilyco/code/lilyco /home/lilyco/code/lilyco-ui 2>&1
+/home/lilyco/code/snake-arena/agents:
+总计 16
+drwxr-xr-x 1 lilyco lilyco  112 12月19日 00:18 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rw-r--r-- 1 lilyco lilyco 1537 12月19日 00:18 builder.md
+-rw-r--r-- 1 lilyco lilyco 1247 12月19日 00:18 builder.md.prompt
+-rw-r--r-- 1 lilyco lilyco 1291 12月19日 00:18 reviewer.md
+-rw-r--r-- 1 lilyco lilyco 1005 12月19日 00:18 reviewer.md.prompt
+
+/home/lilyco/code/snake-arena/docs:
+总计 12
+drwxr-xr-x 1 lilyco lilyco   54 12月19日 00:19 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rw-r--r-- 1 lilyco lilyco  692 12月19日 00:19 PROGRESS.md
+-rw-r--r-- 1 lilyco lilyco 1262 12月19日 00:18 RUBRIC.md
+-rw-r--r-- 1 lilyco lilyco 1794 12月19日 00:18 TASK.md
+
+/home/lilyco/code/snake-arena/scripts:
+总计 4
+drwxr-xr-x 1 lilyco lilyco   20 12月19日 00:23 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rwxr-xr-x 1 lilyco lilyco 2891 12月19日 00:23 run_one.sh
+
+/home/lilyco/code/snake-arena/work/o01/.opencode:
+总计 0
+drwxr-xr-x 1 lilyco lilyco 10 12月19日 00:23 .
+drwxr-xr-x 1 lilyco lilyco 32 12月19日 00:23 ..
+drwxr-xr-x 1 lilyco lilyco 32 12月19日 00:23 agent
+---
+/home/lilyco/code/lilyco:
+总计 220
+drwxrwxr-x+ 1 lilyco lilyco    410 12月18日 13:30 .
+drwxr-xr-x  1 lilyco lilyco   2356 12月19日 00:11 ..
+-rw-rw-r--+ 1 lilyco lilyco   3566 12月18日 13:26 AGENTS.md
+drwxrwxr-x+ 1 lilyco lilyco     92 12月13日 20:56 apps
+drwxrwxr-x+ 1 lilyco lilyco     22 12月13日 20:56 .cargo
+-rw-rw-r--+ 1 lilyco lilyco 180840 12月13日 23:31 Cargo.lock
+-rw-rw-r--+ 1 lilyco lilyco    814 12月13日 20:56 Cargo.toml
+drwxrwxr-x+ 1 lilyco lilyco    334 12月13日 20:56 crates
+drwxrwxr-x+ 1 lilyco lilyco   1088 12月13日 23:30 docs
+drwxrwxr-x+ 1 lilyco lilyco     74 12月10日 00:05 .dsh-project-memory
+drwxrwxr-x+ 1 lilyco lilyco    246 12月18日 22:38 .git
+-rw-rw-r--+ 1 lilyco lilyco    636 12月13日 20:56 .gitattributes
+drwxrwxr-x+ 1 lilyco lilyco     46 11月11日 00:15 .github
+-rw-rw-r--+ 1 lilyco lilyco    853 12月13日 20:56 .gitignore
+-rw-rw-r--+ 1 lilyco lilyco   7318 12月13日 20:56 install.sh
+-rw-rw-r--+ 1 lilyco lilyco   1078 11月11日 00:15 LICENSE
+drwxrwxr-x+ 1 lilyco lilyco      6 12月13日 20:56 lilyco-gui
+drwxrwxr-x+ 1 lilyco lilyco     10 12月13日 20:56 lilyco-native-ui
+drwxrwxr-x+ 1 lilyco lilyco     22 12月13日 20:56 lilyco-tauri
+drwxrwxr-x+ 1 lilyco lilyco     32 12月13日 20:56 lilyco-web2cli
+drwxrwxr-x+ 1 lilyco lilyco     38 12月13日 20:56 mail-gw
+-rw-rw-r--+ 1 lilyco lilyco   9864 12月13日 20:56 readme.md
+drwxrwxr-x+ 1 lilyco lilyco    242 12月13日 20:56 scripts
+drwxrwxr-x+ 1 lilyco lilyco     82 12月13日 20:56 site
+drwxrwxr-x+ 1 lilyco lilyco     66 12月18日 13:30 target
+
+/home/lilyco/code/lilyco-ui:
+总计 8
+drwxrwxrwx 1 lilyco lilyco  144 12月18日 18:49 .
+drwxr-xr-x 1 lilyco lilyco 2356 12月19日 00:11 ..
+drwxr-xr-x 1 lilyco lilyco   58 12月18日 18:46 artifacts
+drwxr-xr-x 1 lilyco lilyco  164 12月18日 18:49 docs
+drwxrwxrwx 1 lilyco lilyco  166 12月18日 23:29 .git
+drwxr-xr-x 1 lilyco lilyco   18 11月26日 18:18 .github
+-rw-r--r-- 1 lilyco lilyco  149 12月18日 18:49 .gitignore
+drwxr-xr-x 1 lilyco lilyco   20 12月17日 10:41 lilyco-gui
+drwxr-xr-x 1 lilyco lilyco   20 12月17日 10:41 lilyco-native-ui
+-rw-r--r-- 1 lilyco lilyco 2553 12月18日 18:49 README.md
+drwxr-xr-x 1 lilyco lilyco  304 12月18日 22:44 web
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && cat docs/RUBRIC.md docs/PROGRESS.md agents/builder.md scripts/run_one.sh; echo ---; ls -la work/o01/.opencode/agent; cat work/o01/.opencode/agent/* 2>/dev/null
+# 评分标准 (Snake Arena) — 总分 100
+
+| 维度 | 权重 | 说明 |
+|---|---|---|
+| 时间 (Time) | 20 | 从派发到 agent 交付的墙钟耗时（含构建/测试）。越快越高。 |
+| 性能 (Performance) | 15 | 帧率稳定性、无泄漏、渲染与逻辑分离、无明显 O(n²) 热路径。 |
+| 安全性/稳健性 (Security & Robustness) | 25 | 对极端异常环境的稳健性：非法输入、localStorage 缺失/损坏、窗口失焦、超大分数、快速连按、窗口缩放、空食物可选格；无 panic/崩溃；无不安全 eval/innerHTML 注入。 |
+| 代码精简与易读性 (Clarity) | 20 | 行数、命名、单一职责、注释质量、无复制粘贴、类型清晰。 |
+| 功能完整度 (Completeness) | 10 | 规格 9 条需求逐条命中。 |
+| 测试 (Tests) | 10 | 单元测试覆盖核心逻辑，能实际跑通。 |
+
+## 扣分项
+- 构建或测试失败：测试维度 0 分，并在总表中标记 ⚠
+- 超时未交付：时间维度按上限计，其余按已有产物评
+- 修改共享文件 / 越界写别人的目录：重罚（-20 起）
+
+## 评审分工
+- 自动评分：由评审 agent 按以上维度评分，产出 `results/<impl>/review.json`
+- 前端/视觉：用户本人打分（不进入本表）
+# PROGRESS
+
+## 2026-12-19
+- 环境审计：cc-switch providers(11 类 app @ ~/.cc-switch/cc-switch.db)；PATH 上 CLI agent: claude, codex(lyco-codex 0.179.0), opencode, continue, qoder, trae, goose, zed
+- 用户指令：模型供应商统一 opencode-go → `opencode-go/deepseek-v4.1-flash`（opencode run 已验证可调工具 shell）
+- codex 直连 lain42 relay 的 /responses 返回 503（Pingap 无可用 upstream）→ codex 本轮无法用统一模型
+- 已定：任务规格 docs/TASK.md、评分标准 docs/RUBRIC.md、builder/reviewer agent、scripts/run_one.sh
+- 并发策略：每个实现独占目录 work/<id>，避免同目录并发写冲突
+- 已派发：s01（稳健派）
+{
+  "name": "snake-builder",
+  "description": "Builds one complete implementation of the snake game task spec (Rust logic + React web UI) inside its own assigned directory.",
+  "mode": "primary",
+  "permission": {
+    "edit": "allow",
+    "bash": "allow"
+  },
+  "prompt": "You are one contender in a multi-implementation benchmark. Build the task yourself, completely, in the directory you are told to use.\n\nRules:\n1. Work ONLY inside the assigned directory. Never modify files outside it (no edits to ~/code/lilyco, ~/code/lilyco-ui, other contenders' dirs, or shared docs). Reading other repos is allowed; writing outside is forbidden.\n2. Read the task spec file given to you first (docs/TASK.md equivalent); follow it exactly.\n3. Use TMPDIR=~/.buildtmp/tmp for any tool that writes temp files. Never use /tmp.\n4. Local lilyco dependency: in Cargo.toml use `lilyco = { path = \"/home/lilyco/code/lilyco/crates/lilyco\", features = [\"full\"] }` (adjust features if needed). The web frontend may copy components/styles from /home/lilyco/code/lilyco-ui/web/src (read-only) into your own src, or depend on it via a file: path in package.json.\n5. Build and test what you write before finishing: run `cargo test` for the Rust logic and the frontend build/typecheck if node tooling is available. Report honestly if something does not build.\n6. Deliverables: src/, README.md, NOTES.md (<=30 lines of design tradeoffs). Keep total code <= 1500 lines.\n7. Do not ask questions; make reasonable decisions and record them in NOTES.md."
+}
+#!/usr/bin/env bash
+# One contender = (agent tool, persona/focus). Runs headlessly with the same model
+# deepseek-v4.1-flash via the opencode-go provider where the tool supports it.
+# Usage: run_one.sh <agent> <id> <title> <focus> [timeout]
+set -uo pipefail
+export TMPDIR="$HOME/.buildtmp/tmp"
+mkdir -p "$TMPDIR"
+
+AGENT="${1:?agent}"; ID="${2:?id}"; TITLE="${3:-}"; FOCUS="${4:-}"; TIMEOUT="${5:-1800}"
+ROOT="$HOME/code/snake-arena"
+WORK="$ROOT/work/$ID"
+MODEL="deepseek-v4.1-flash"
+OC_MODEL="opencode-go/$MODEL"
+OC_KEY="oc_sk_27b7f3725fd6_BMxO3bV0v4AlpyPlT6OF_NYAlgI4rn31"
+OC_ANTHROPIC="https://opencode.ai/zen/go"
+OC_OPENAI="https://opencode.ai/zen/go/v1"
+
+mkdir -p "$WORK" "$ROOT/logs"
+cp "$ROOT/docs/TASK.md" "$WORK/TASK.md"
+
+PROMPT=$(
+  cat "$ROOT/agents/builder.md.prompt"
+  printf '\n## 你的身份\n你是 %s。\n' "$TITLE"
+  [ -n "$FOCUS" ] && printf '\n## 本次侧重点\n%s\n' "$FOCUS"
+  printf '\n工作目录（只允许在这里写）：%s\n任务规格：%s/TASK.md\n' "$WORK" "$WORK"
+)
+
+START=$(date +%s)
+printf 'agent=%s\nid=%s\ntitle=%s\nmodel=%s\nstarted=%s\n' "$AGENT" "$ID" "$TITLE" "$MODEL" "$START" > "$ROOT/logs/$ID.meta"
+
+cd "$WORK" || exit 1
+case "$AGENT" in
+  opencode)
+    mkdir -p "$WORK/.opencode/agent"
+    printf -- '---\ndescription: snake builder\nmode: primary\npermission:\n  edit: allow\n  bash: allow\n---\n%s\n' "$PROMPT" > "$WORK/.opencode/agent/snake-builder.md"
+    timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+      opencode run -m "$OC_MODEL" --agent snake-builder --auto --title "$ID" "开始工作，先读 TASK.md。" ;;
+  claude)
+    timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+      env ANTHROPIC_BASE_URL="$OC_ANTHROPIC" ANTHROPIC_AUTH_TOKEN="$OC_KEY" ANTHROPIC_API_KEY="$OC_KEY" \
+      claude --dangerously-skip-permissions -p "$PROMPT" --model "deepseek-v4.1-flash[1m]" ;;
+  codex)
+    timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+      env OPENAI_API_KEY="$OC_KEY" \
+      codex exec --skip-git-repo-check -C "$WORK" \
+        -c "model=\"$MODEL\"" -c 'model_provider="ocgo"' \
+        -c 'model_providers.ocgo.name="ocgo"' -c "model_providers.ocgo.base_url=\"$OC_OPENAI\"" \
+        -c 'model_providers.ocgo.wire_api="responses"' -c 'model_providers.ocgo.env_key="OPENAI_API_KEY"' \
+        -c "model_providers.ocgo.http_headers={\"x-opencode-session\"=\"$ID\"}" \
+        --dangerously-bypass-approvals-and-sandbox "$PROMPT" ;;
+  *) echo "unknown agent $AGENT" >&2; exit 2 ;;
+esac > "$ROOT/logs/$ID.out" 2>&1
+CODE=$?
+END=$(date +%s)
+
+printf 'exit=%s\nended=%s\nduration_s=%s\n' "$CODE" "$END" "$((END - START))" >> "$ROOT/logs/$ID.meta"
+printf '{"id":"%s","agent":"%s","title":%s,"exit":%d,"start":%d,"end":%d,"duration_s":%d,"ts":"%s"}\n' \
+  "$ID" "$AGENT" "$(printf '%s' "$TITLE" | sed 's/"/\\"/g; s/^/"/; s/$/"/')" "$CODE" "$START" "$END" "$((END - START))" \
+  "$(date -Iseconds)" >> "$ROOT/logs/state.jsonl"
+---
+总计 4
+drwxr-xr-x 1 lilyco lilyco   32 12月19日 00:23 .
+drwxr-xr-x 1 lilyco lilyco   10 12月19日 00:23 ..
+-rw-r--r-- 1 lilyco lilyco 1676 12月19日 00:23 snake-builder.md
+---
+description: snake builder
+mode: primary
+permission:
+  edit: allow
+  bash: allow
+---
+You are one contender in a multi-implementation benchmark. Build the task yourself, completely, in the directory you are told to use.
+
+Rules:
+1. Work ONLY inside the assigned directory. Never modify files outside it (no edits to ~/code/lilyco, ~/code/lilyco-ui, other contenders' dirs, or shared docs). Reading other repos is allowed; writing outside is forbidden.
+2. Read the task spec file given to you first (docs/TASK.md equivalent); follow it exactly.
+3. Use TMPDIR=~/.buildtmp/tmp for any tool that writes temp files. Never use /tmp.
+4. Local lilyco dependency: in Cargo.toml use `lilyco = { path = "/home/lilyco/code/lilyco/crates/lilyco", features = ["full"] }` (adjust features if needed). The web frontend may copy components/styles from /home/lilyco/code/lilyco-ui/web/src (read-only) into your own src, or depend on it via a file: path in package.json.
+5. Build and test what you write before finishing: run `cargo test` for the Rust logic and the frontend build/typecheck if node tooling is available. Report honestly if something does not build.
+6. Deliverables: src/, README.md, NOTES.md (<=30 lines of design tradeoffs). Keep total code <= 1500 lines.
+7. Do not ask questions; make reasonable decisions and record them in NOTES.md.
+## 你的身份
+你是 O01 · opencode harness。
+
+## 本次侧重点
+以性能为第一优先级（固定时间步、无每帧分配、O(1) 蛇移动），并利用 opencode 的 agent 配置。
+
+工作目录（只允许在这里写）：/home/lilyco/code/snake-arena/work/o01
+任务规格：/home/lilyco/code/snake-arena/work/o01/TASK.md
+[0m$ [0mcd /home/lilyco/code/lilyco && ls crates/lilyco/src crates/lilyco-game crates/lilyco-game/src 2>/dev/null; echo ---; cat crates/lilyco-game/Cargo.toml; echo ---; head -120 crates/lilyco/src/lib.rs; echo ---; cat AGENTS.md | head -80
+crates/lilyco-game:
+Cargo.toml
+engine
+src
+web
+
+crates/lilyco-game/src:
+game_list.rs
+launch.rs
+main.rs
+native
+rgss3a.rs
+status.rs
+stop.rs
+unpack.rs
+util.rs
+
+crates/lilyco/src:
+lib.rs
+rapid
+rapid.rs
+router.rs
+---
+[package]
+name = "lilyco-game"
+version = "0.1.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Lilyco tools for local RPG Maker games, with CLI, MCP and a browser console"
+repository = "https://github.com/Lyco-team/lilyco"
+
+[[bin]]
+name = "lgame"
+path = "src/main.rs"
+
+[dependencies]
+lilyco = { version = "0.3.2", path = "../lilyco", default-features = false }
+rapid-core = { version = "0.1.0", path = "../rapid-core", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+alox-48 = { version = "0.7.1", default-features = false, optional = true }
+axum = { version = "0.8", optional = true }
+rusqlite = { version = "0.41", optional = true }
+schemars = { version = "1.2", features = ["derive"], optional = true }
+thiserror = { version = "2", optional = true }
+tokio = { version = "1", features = ["net", "rt-multi-thread", "signal"], optional = true }
+toml = { version = "0.8", optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+[features]
+default = ["full"]
+full = ["lilyco/full"]
+android = []
+native = ["lilyco/rapid", "lilyco/web", "dep:rapid-core", "dep:alox-48", "dep:axum", "dep:rusqlite", "dep:schemars", "dep:thiserror", "dep:tokio", "dep:toml", "dep:tower-http", "dep:uuid"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp"] }
+
+[dev-dependencies]
+tempfile = "3"
+---
+//! # Lilyco — 门面（facade）
+//!
+//! 一个依赖搞定四端：**CLI / TUI / Web / MCP(AI)**。
+//!
+//! 借鉴 mininterface 的接口工厂设计：按运行环境自动选择后端，
+//! 显式参数 > 环境变量 > 自动探测，TUI 起不来时回退 CLI。
+//!
+//! ## 用法（零样板）
+//!
+//! ```ignore
+//! use lilyco::prelude::*;
+//!
+//! #[derive(App)]
+//! #[app(run = "run_hello")]
+//! struct Hello {
+//!     /// 问候对象
+//!     name: String,
+//! }
+//!
+//! fn run_hello(app: &Hello, ctx: &Context) -> Result<serde_json::Value, AppError> {
+//!     let r = serde_json::json!({ "msg": format!("hello {}", app.name) });
+//!     ctx.done(r.clone(), 0);
+//!     Ok(r)
+//! }
+//!
+//! fn main() {
+//!     lilyco::run::<Hello>();
+//! }
+//! ```
+//!
+//! 同一份二进制：
+//! ```bash
+//! hello --name world        # CLI（非交互终端 / 管道）
+//! hello                      # 交互终端 → TUI 表单
+//! hello --gui                # Web GUI（SSE 进度）
+//! hello --mcp                # MCP stdio 服务器（Agent 直接调用）
+//! LILYCO_UI=web hello        # 环境变量强制后端
+//! ```
+//!
+//! ## 多命令（一个二进制 = 一个域）
+//!
+//! ```ignore
+//! fn main() {
+//!     let mut reg = Registry::new();
+//!     reg.register(RegisteredCommand::from_app::<Find>()).unwrap();
+//!     reg.register(RegisteredCommand::from_app::<Dedup>()).unwrap();
+//!     lilyco::run_registry("lfiles", reg);   // 四端自动分发
+//! }
+//! ```
+//!
+//! ```bash
+//! lfiles find --pattern '*.jpg'   # CLI 子命令
+//! lfiles --gui                    # Web 控制台（?cmd= 下拉切换）
+//! lfiles --tui                    # TUI 命令选择页
+//! lfiles --mcp                    # MCP：tools/list 一次返回全部命令
+//! ```
+
+use std::io::IsTerminal;
+
+use lilyco_core::registry::Registry;
+use lilyco_core::App;
+
+#[cfg(feature = "rapid")]
+pub mod rapid;
+
+// TUI 后端专属导入（crossterm 不支持 Android，按 feature 门控）
+#[cfg(feature = "tui")]
+use lilyco_core::action::UiAction;
+#[cfg(feature = "tui")]
+use lilyco_core::executor;
+#[cfg(feature = "tui")]
+use lilyco_core::progress::LogLevel;
+#[cfg(feature = "tui")]
+use lilyco_core::registry::Handler;
+#[cfg(feature = "tui")]
+use lilyco_core::{AppError, Progress};
+#[cfg(any(feature = "tui", test))]
+use std::sync::Arc;
+
+/// 宏展开的后端路径：`#[derive(App)]` 生成的代码引用 `::lilyco::__core::…`
+///
+/// 用户只需依赖 `lilyco` 一个 crate（doc hidden，不进文档/IDE 提示）。
+#[doc(hidden)]
+pub use lilyco_core as __core;
+
+pub mod router;
+pub use router::{CommandInput, CommandOutput, Router};
+
+/// 常用导入（trait + 类型 + 无宏路由 + derive 宏）
+pub mod prelude {
+    pub use crate::router::{CommandInput, CommandOutput, Router};
+    pub use lilyco_core::prelude::*;
+    pub use lilyco_macros::{App, ValueEnum};
+}
+
+/// 可用的后端
+///
+/// `Tui` / `Web` / `Ultra` 由特性门控（crossterm 不支持 Android 目标；
+/// `--no-default-features` 时只剩 `Cli` + `Mcp`，纯 Rust 全平台可编；
+/// 平台重依赖一律显式 feature —— 内聚/耦合守则 3）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Backend {
+    Cli,
+    #[cfg(feature = "tui")]
+    Tui,
+    #[cfg(feature = "web")]
+    Web,
+    Mcp,
+    /// JSON → React 生成器 playground（`--ultra` / LILYCO_UI=ultra）
+    #[cfg(feature = "ultra")]
+    Ultra,
+}
+
+/// 环境快照（注入式，便于单元测试）
+pub struct Env<'a> {
+    /// 命令行参数（不含程序名）
+    pub args: &'a [String],
+    /// 环境变量读取器
+    pub env: &'a dyn Fn(&str) -> Option<String>,
+    /// stdin 是否为终端
+---
+# AGENTS.md — AI Agent 指南
+
+Lilyco：一个 struct 派生 CLI / TUI / Web / MCP 四端。Rust workspace，edition 2021。
+
+## 先读这个
+
+**[docs/CODEGRAPH.md](docs/CODEGRAPH.md)** 是代码图谱（唯一导航入口）：
+workspace 依赖图、全部关键符号（带 `文件:行号`）、四端调用链、多命令语义对照、
+不变量、扩展点、测试地图。**改任何图谱内符号必须同步更新它。**
+
+架构决策与取舍记录：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## 硬性规则
+
+1. `core::executor` 是唯一执行宿主 —— 禁止在后端重写"线程 + 进度消费"循环。
+2. `CommandSchema::validate_args` 是唯一参数校验实现 —— 新规则先加 core（带测试），TUI 侧在 `FormField::validate` 映射。
+3. 依赖严格单向：core 不依赖后端；后端互不依赖；`lilyco` facade 是唯一组合根。
+   - facade `default = []`（headless）：TUI/Web/Ultra 平台重依赖一律显式 `features = [...]`（守则 3）
+   - 应用 crate 只依赖 `lilyco`，不直接依赖 `lilyco-core`（core 类型走 `lilyco::__core` 或 prelude）
+   - git 依赖必须锁 rev/tag（守则 2，CI hygiene job 强制）
+4. `Progress` 事件流恒以 `Done`/`Error` 结尾（executor 合成兜底）。
+5. 任何 PR：`cargo fmt --all -- --check`、`cargo clippy --workspace --all-targets`、`cargo test --workspace` 全绿；新增能力必须带测试。
+6. 多命令语义四端对齐：可见/别名/隐藏 —— 改语义时对照 `docs/CODEGRAPH.md` §5 的矩阵，四端一起改。
+7. Web / 移动端 / WebView 交付硬性规范（详见 `docs/ui/06-ten-year-ui-architecture.md` §4.1）：
+   - 严禁依赖隐式横向滚动导航（尤其禁止父级 `overflow: hidden` 吞掉触摸滚动）；移动端一律用网格/换行或底部 TabBar，确保全部入口一屏可见；
+   - 移动端隐藏桌面侧栏时，侧栏内的核心表单/授权/操作项必须在主视图保留可见入口；
+   - 移动端输入框字号 `≥ 16px`、触控热区 `≥ 44px`、留出 `env(safe-area-inset-bottom)` 安全区；
+   - Android/桌面 WebView 壳必须实现 `onReceivedError` 中文重试/兜底页、`onShowFileChooser` 文件上传与禁用误触缩放；
+   - 任何 Web UI 改动必须通过 `320px / 390px / 768px / 1440px` 真实浏览器零横向溢出（`scrollWidth <= innerWidth`）验收。
+8. **禁止在 `/tmp` 下工作**：`/tmp` 是内存 tmpfs，写满会阻塞所有 agent 工具（含 Bash 本身）。临时/构建目录一律用 `~/.buildtmp/<项目或任务>/` 或项目内 `target/`、`.lyco-tmp/`；调用 cargo/npm/pip 等工具前设置 `TMPDIR=~/.buildtmp/tmp`（`lilyco-dev` 的 `build`/`run` 已自动改写指向 `/tmp` 的 `TMPDIR`）。
+
+## 常用命令
+
+```bash
+cargo test --workspace
+cargo run -p lilyco-example --example multi -- ping --name 世界   # 多命令冒烟
+cargo bench -p lilyco-example                     # schema 性能基准
+cargo run -p lilyco-dev -- new <name>             # 元 CLI：脚手架新域 crate（内嵌模板）
+cargo run -p lilyco-dev -- doc [--bin <bin>]      # 元 CLI：生成能力表 CAPABILITIES.md + capabilities.json
+```
+
+## 约定
+
+- commit：Conventional Commits（中文描述，如 `feat(lilyco-mcp): ...`）
+- 文档语言：README 架构叙述用中文；符号/API 描述保持英文原文
+- 版本：各 crate 独立版本号；改动的 crate patch +1，并同步 CODEGRAPH §1 版本表
+- 发布：`bash scripts/publish.sh`（依赖序全链；需先 `cargo login --registry crates-io`）
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && cat package.json; echo ---; cat README.md | head -60; echo ---; ls src/components | head -60; echo ---; ls src; head -80 src/styles.css; echo; wc -l src/styles.css src/index.ts src/COMPONENTS.md
+{
+  "name": "@lyco-team/lilyco-ui",
+  "version": "0.6.0",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
+  "homepage": "https://lyco-team.github.io/lilyco-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lyco-team/lilyco-ui.git",
+    "directory": "web"
+  },
+  "keywords": [
+    "lilyco",
+    "lyco-team",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "ui-components",
+    "metallic-card"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "files": [
+    "dist-lib",
+    "COMPONENTS.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./cowardly-witch": {
+      "types": "./dist-lib/cowardly-witch.d.ts",
+      "import": "./dist-lib/cowardly-witch.js"
+    },
+    "./openui": {
+      "types": "./dist-lib/openui.d.ts",
+      "import": "./dist-lib/openui.js"
+    },
+    "./openui.css": "./dist-lib/openui.css",
+    "./styles.css": "./dist-lib/styles.css",
+    "./iris.css": "./dist-lib/iris.css",
+    "./cowardly-witch.css": "./dist-lib/cowardly-witch.css",
+    "./moonlight": {
+      "types": "./dist-lib/moonlight.d.ts",
+      "import": "./dist-lib/moonlight.js"
+    },
+    "./moonlight.css": "./dist-lib/moonlight.css",
+    "./clarity": {
+      "types": "./dist-lib/clarity.d.ts",
+      "import": "./dist-lib/clarity.js"
+    },
+    "./clarity.css": "./dist-lib/clarity.css",
+    "./plans": {
+      "types": "./dist-lib/plans.d.ts",
+      "import": "./dist-lib/plans.js"
+    },
+    "./plans.css": "./dist-lib/plans.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "node scripts/moonlight-css.mjs && vite",
+    "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
+    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css",
+    "prepublishOnly": "npm run typecheck && npm run build:lib",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.450.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-parallax-tilt": ">=1.7.0",
+    "tailwindcss": ">=4.0.0",
+    "vaul": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@openuidev/react-lang": "^1.3.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.511.0",
+    "playwright-core": "^1.66.0",
+    "postcss": "^8.5.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-parallax-tilt": "^1.7.354",
+    "smol-toml": "1.9.1",
+    "tailwindcss": "^4.1.11",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vaul": "^1.1.2",
+    "vite": "^6.3.5",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@openuidev/react-ui": "^0.20.3",
+    "cmdk": "1.1.1"
+  }
+}
+---
+# `@lyco-team/lilyco-ui` (Web)
+
+Clarity 提供命令面板、内嵌搜索和三栏布局。工坊入口为 `/?guide=clarity`，参阅[接入代码](COMPONENTS.md#clarity)。
+[组件选型与接入指南](COMPONENTS.md) · 月光折射分层、精确版章节、轻量动效、会员组件与 OpenUI。
+
+面向 **高效信息展示** 与 **商业级高级感 UI** 的 React 19 + Tailwind CSS v4 + shadcn/ui 组合组件库。
+
+## 墨页内容界面
+
+仓库内参阅 [设计指南](../docs/moji.md)。启动工坊后访问 `/?guide=moji` 预览搜索、状态反馈及布局。主题变量随 `styles.css` 一起构建，使用 `data-lilyco-theme="moji"` 启用。
+
+## 核心组件
+- **`MetallicPassCard`**：X-Money / Apple Pay 风格 3D 视差金属质感会员卡（`black` / `gold` / `silver` / `white` 四档，流光扫射，零业务耦合）。
+- **`ResponsiveCheckoutModal`**：桌面端垂直居中双栏弹窗 + 移动端紧凑 3D 金属卡一屏直达支付抽屉（内置 `safe-area-inset-bottom` 安全区）。
+- **`EntitlementMatrix`**：桌面端高密度对比表 + 移动端零横向溢出堆叠卡片，用于清晰展示套餐/会员权益差异。
+
+## 验证
+```bash
+bun install
+npm run typecheck
+```
+
+## Iris 星夜与转场
+
+引入 `@lyco-team/lilyco-ui/iris.css`。页面放置一份 RouteSignal，在跨页面链接上使用 PortalLink，普通锚点和单页应用内部路由保留原链接。加载提示不阻塞原生导航，4 秒提示网络较慢，16 秒自动收起。按 Esc 或从后退缓存恢复会清除提示。中键和组合键不触发当前页的等待状态。
+
+```tsx
+<IrisScene tone="dusk" />
+<RouteSignal loading={t.opening} slow={t.slow} />
+<PortalLink href="/account/">{t.account}</PortalLink>
+```
+
+插画为装饰性 SVG，容器决定尺寸。dusk、tide、rose 仅切换天空色，不改变正文对比度。减少动态效果时直接显示静态天空与加载提示。可在设计指南的星夜示例切换三套主题。
+
+IrisRecord 使用与 IrisScene 相同的六种 tone 值。通过 playing 控制唱片转动，暂停时保留角度。使用者自行提供播放按钮和可访问名称。减少动态效果时保持静止，动画不代表音量或音频频谱。
+---
+cowardly-witch
+EntitlementMatrix.tsx
+MetallicPassCard.tsx
+motion
+plans.css
+PlanTierCard.tsx
+ResponsiveCheckoutModal.tsx
+---
+clarity
+components
+index.ts
+iris
+openui
+playground
+preferences.tsx
+styles.css
+vite-env.d.ts
+/* @lyco-team/lilyco-ui shared styles — import "@lyco-team/lilyco-ui/styles.css" in host apps */
+@source "./components";
+
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.animate-card-sheen {
+  animation: card-sheen 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-sheen {
+    animation: none;
+  }
+}
+
+/* Opt-in content surfaces. No global theme overrides. */
+[data-lilyco-theme="moji"] {
+  color-scheme: dark;
+  --moji-rail: #171717;
+  --moji-inset: #1c1c1c;
+  --moji-canvas: #212121;
+  --moji-control: #262626;
+  --moji-hover: #2a2a2a;
+  --moji-active: #303030;
+  --moji-line: #3f3f3f;
+  --moji-muted: #b4b4b4;
+  --moji-text: #ececec;
+  --moji-column: 768px;
+  --moji-sidebar: 264px;
+  --moji-gutter: 16px;
+  --moji-radius: 12px;
+  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--moji-font);
+  background: var(--moji-canvas);
+  color: var(--moji-text);
+}
+
+[data-lilyco-theme="moji"] :focus-visible {
+  outline: 2px solid var(--moji-text);
+  outline-offset: 2px;
+}
+
+[data-lilyco-theme="moji"][data-mode="light"] {
+  color-scheme: light;
+  --moji-rail: #f5f5f5;
+  --moji-inset: #f8f8f8;
+  --moji-canvas: #ffffff;
+  --moji-control: #f2f2f2;
+  --moji-hover: #ededed;
+  --moji-active: #e1e1e1;
+  --moji-line: #cecece;
+  --moji-muted: #535353;
+  --moji-text: #191919;
+}
+[data-lilyco-theme="moji"] {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+[data-lilyco-theme="moji"] .lyco-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-lilyco-theme="moji"] .lyco-preferences select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--moji-control);
+  color: var(--moji-text);
+  border: 1px solid var(--moji-muted);
+  border-radius: var(--moji-radius);
+  font-size: 16px;
+}
+
+  695 src/styles.css
+   72 src/index.ts
+wc: src/COMPONENTS.md: 没有那个文件或目录
+  767 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco && ls crates/lilyco/examples crates/lilyco-gui crates/lilyco-gui/src 2>/dev/null | head -80; echo ---; cat crates/lilyco-gui/Cargo.toml; echo ---; sed -n 1,120p crates/lilyco-gui/src/lib.rs 2>/dev/null
+crates/lilyco/examples:
+modular_router.rs
+rapid_bridge.rs
+
+crates/lilyco-gui:
+AGENTS.md
+assets
+Cargo.lock
+Cargo.toml
+DESIGN.md
+src
+web
+
+crates/lilyco-gui/src:
+ai_web.rs
+files.rs
+i18n.rs
+lib.rs
+render.rs
+run.rs
+security.rs
+shadcn.rs
+state.rs
+util.rs
+---
+[package]
+name = "lilyco-gui"
+version = "0.3.2"
+edition = "2021"
+description = "Lilyco Web GUI — axum server with embedded HTML, Gradio-like experience"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Lyco-team/lilyco"
+keywords = ["web", "gui", "axum", "sse"]
+categories = ["web-programming", "gui"]
+
+[dependencies]
+lilyco-core = { version = "0.3.2", path = "../lilyco-core" }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+async-stream = "0.3"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+webbrowser = "1"
+rand = "0.8"
+toml = "0.8"
+# 原生文件选择器：页面里「用系统选择器挑本机文件」那个按钮走这条路径。
+# 只要 xdg-portal 后端 —— rfd 的 default 还带 wayland，会拉 wayland-sys 的 pkg-config 构建脚本，
+# 交叉编译到 Linux 直接编不动。
+rfd = { version = "0.17", optional = true, default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(windows)'.dependencies]
+# 只需要三个入口点：按标题找窗口、闪任务栏、试一次抢前台。0.61 与 tokio/mio 已有那份对齐。
+windows-sys = { version = "0.61", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# 默认开原生选择器；关掉就不画那个按钮（Android/Termux 的特性组合本来就不启用 lilyco-gui）
+default = ["pick"]
+pick = ["dep:rfd", "dep:windows-sys"]
+---
+//! # Lilyco Web GUI — axum 服务器 + 内嵌单页控制台
+//!
+//! 设计基调（取值与组件目录一律看 `DESIGN.md`，那里是唯一一张表；
+//! `docs/WEBUI_EVALUATION.md` 是 2026-09-19 的预研记录，其 Pico.css 结论已被自研令牌取代）：
+//! - **零外部 UI 依赖**：自研 ~20 KB 设计系统 CSS（明暗两套令牌 + 组件级 container query +
+//!   七态），Layui（480KB，95% 能力闲置）退役；vanilla JS 架构保留，按组件拆成 `init*`
+//! - **文件输入组件**：Path 参数支持拖拽 / 点击选择，也可让服务端弹本机选择器
+//!   （见 `files`）
+//! - **安全**：html_escape 全插值点、CSP/nosniff 响应头、动态内容一律 textContent 渲染；
+//!   受保护 POST 全部要求 token + 回环 Origin（见 `security`）
+//! - **取消**：`POST /cancel/{sid}` 置取消标志（命令侧经 ctx.is_cancelled() 响应）。
+//!   句柄只有走 `Registry` 那条执行路才登记得到，所以 `serve_app` 内部就是单命令注册表；
+//!   自己传 `RunnerFn` 的 `serve` 没有句柄，页面相应地不画「取消」按钮
+//!
+//! 端点（与 scripts/acceptance/web_probe.py 验收契约兼容）：
+//! - `GET  /`                首页（?cmd= 多命令切换）
+//! - `POST /run`             执行 → `{session_id}`
+//! - `GET  /progress/{sid}`  SSE 进度流（started/tick/log/telemetry/done/error）
+//! - `POST /upload`          文件暂存 → `{path,name,size}`
+//! - `POST /pick`            本机原生选择器 → `{path}`
+//! - `POST /cancel/{sid}`    请求取消
+//!
+//! 模块划分（一处一职）：
+//! - `security` 回环 Host + Origin + 一次性令牌
+//! - `state`    跨端点共享的那一份状态
+//! - `render`   schema → HTML 表单（转义纪律集中在此）
+//! - `run`      分发、SSE 进度流、取消
+//! - `files`    拖拽上传与本机选择器两条取文件的路
+//! - `util`     无领域含义的纯函数
+//!
+//! 对外只有三个符号：[`GuiRenderer`]、[`RunnerFn`]、[`TOKEN_HEADER`]。
+
+mod ai_web;
+mod files;
+mod i18n;
+mod render;
+mod run;
+mod security;
+mod shadcn;
+mod state;
+mod util;
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use axum::extract::DefaultBodyLimit;
+use axum::middleware;
+use axum::routing::{get, post};
+use axum::Router;
+use tokio::sync::Mutex;
+
+use lilyco_core::registry::{Handler, RegisteredCommand, Registry};
+use lilyco_core::schema::CommandSchema;
+use lilyco_core::web_ui::UiCli;
+use lilyco_core::{App, AppError};
+
+pub use crate::run::RunnerFn;
+pub use crate::security::TOKEN_HEADER;
+
+use crate::ai_web::{agent_card_handler, llms_txt_handler, openapi_handler};
+use crate::files::{pick_handler, upload_handler};
+use crate::render::{index, themes_handler};
+use crate::run::{cancel_handler, progress_handler, run_handler};
+use crate::security::security_mw;
+use crate::state::AppState;
+use crate::util::generate_id;
+
+// ── GuiRenderer ───────────────────────────────────────────
+
+pub struct GuiRenderer {
+    port: u16,
+}
+
+impl GuiRenderer {
+    pub fn new(port: u16) -> Self {
+        Self { port }
+    }
+
+    /// 单命令形态：自己给一个 `RunnerFn`。
+    ///
+    /// 注意这条路的取消：GUI 拿不到 handler 的取消句柄（它藏在 runner 里），
+    /// 所以页面的「取消」按钮不会出现。要取消请用 [`Self::serve_app`] / [`Self::serve_registry`]。
+    pub async fn serve(&self, schema: CommandSchema, runner: RunnerFn) {
+        let state = Arc::new(AppState {
+            schema: Arc::new(schema),
+            registry: None,
+            sessions: Mutex::new(HashMap::new()),
+            cancels: Mutex::new(HashMap::new()),
+            runner,
+            token: generate_id(),
+            cli: None,
+        });
+        self.serve_state(state).await;
+    }
+
+    /// 多命令形态：把整个 `Registry` 暴露为 Web 控制台
+    ///
+    /// `GET /?cmd=xxx` 按命令渲染表单（页头下拉切换）；隐藏命令不在下拉中，
+    /// 与 CLI help / MCP tools/list 语义一致。执行走 Registry 内的 handler。
+    pub async fn serve_registry(&self, registry: Registry) {
+        self.serve_registry_inner(registry, true).await;
+    }
+
+    async fn serve_registry_inner(&self, registry: Registry, uses_subcommand: bool) {
+        let default_schema = registry
+            .visible()
+            .next()
+            .expect("serve_registry: registry has no visible commands")
+            .schema
+            .clone();
+        let state = Arc::new(AppState {
+            schema: Arc::new(default_schema),
+            registry: Some(Arc::new(registry)),
+            sessions: Mutex::new(HashMap::new()),
+            cancels: Mutex::new(HashMap::new()),
+            // registry 模式的执行路径在 run_handler 内按 ?cmd 分发，不走这里
+            runner: Arc::new(|_, _| Box::pin(async {})),
+            token: generate_id(),
+            cli: std::env::current_exe()
+                .ok()
+[0m$ [0mcd /home/lilyco/code/lilyco && sed -n 120,420p crates/lilyco/src/lib.rs
+/// stdin 是否为终端
+    pub stdin_is_terminal: bool,
+}
+
+/// 自动探测后端。
+///
+/// 优先级（借鉴 mininterface 的 precedence：显式参数 > 环境变量 > 自动）：
+/// 1. CLI 标志：`--mcp` / `--gui`（`--web` 同义）/ `--tui`
+/// 2. 环境变量 `LILYCO_UI`：`cli` | `tui` | `web` | `mcp` | `auto`
+/// 3. 自动：无参数且 stdin 是终端且设置了 `TERM` → TUI；有参数或被管道调用 → CLI
+///
+/// 被特性关掉的后端在探测中直接跳过（如 Android headless 构建永远落到 CLI）。
+pub fn detect_backend(env: &Env) -> Backend {
+    // 1. 显式标志（调用时刻的意图最高优先）
+    if env.args.iter().any(|a| a == "--mcp") {
+        return Backend::Mcp;
+    }
+    #[cfg(feature = "web")]
+    if env.args.iter().any(|a| a == "--gui" || a == "--web") {
+        return Backend::Web;
+    }
+    #[cfg(feature = "tui")]
+    if env.args.iter().any(|a| a == "--tui") {
+        return Backend::Tui;
+    }
+    // 2. 环境变量
+    if let Some(ui) = (env.env)("LILYCO_UI") {
+        match ui.as_str() {
+            "cli" => return Backend::Cli,
+            #[cfg(feature = "tui")]
+            "tui" => return Backend::Tui,
+            #[cfg(feature = "web")]
+            "web" | "gui" => return Backend::Web,
+            "mcp" => return Backend::Mcp,
+            #[cfg(feature = "ultra")]
+            "ultra" => return Backend::Ultra,
+            _ => {} // 未知值 → 落到自动
+        }
+    }
+    // 3. 自动
+    #[cfg(feature = "tui")]
+    if env.args.is_empty()
+        && env.stdin_is_terminal
+        && (env.env)("TERM").is_some_and(|term| !term.is_empty())
+    {
+        return Backend::Tui;
+    }
+    Backend::Cli
+}
+
+/// 真实环境下的探测（进程入口用）
+pub fn detect() -> Backend {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let env = Env {
+        args: &args,
+        env: &|k| std::env::var(k).ok(),
+        stdin_is_terminal: std::io::stdin().is_terminal(),
+    };
+    detect_backend(&env)
+}
+
+/// 一行启动：自动选择后端
+pub fn run<A: App + Send + 'static>() {
+    run_with::<A>(detect());
+}
+
+/// 显式指定后端
+pub fn run_with<A: App + Send + 'static>(backend: Backend) {
+    match backend {
+        Backend::Cli => run_cli::<A>(),
+        #[cfg(feature = "tui")]
+        Backend::Tui => {
+            // mininterface 借鉴点：TUI 起不来（非终端/CI）时回退 CLI，绝不裸崩
+            if run_tui::<A>().is_err() {
+                run_cli::<A>();
+            }
+        }
+        #[cfg(feature = "web")]
+        Backend::Web => run_web::<A>(),
+        #[cfg(feature = "ultra")]
+        Backend::Ultra => run_ultra(),
+        Backend::Mcp => serve_mcp(single_registry::<A>()),
+    }
+}
+
+/// 以 MCP 服务器形态暴露整个注册表（多命令场景）
+pub fn serve_mcp(registry: Registry) {
+    lilyco_mcp::McpServer::new(registry)
+        .serve_stdio()
+        .unwrap_or_else(|e| {
+            eprintln!("MCP server error: {e}");
+            std::process::exit(1);
+        });
+}
+
+/// 以 CLI 多命令形态运行整个注册表（一个二进制 = 多个子命令）
+///
+/// ```ignore
+/// let mut registry = Registry::new();
+/// registry.register(RegisteredCommand::from_app::<Compress>()).unwrap();
+/// registry.register(RegisteredCommand::from_app::<Resize>()).unwrap();
+/// lilyco::run_cli_registry("imgtool", registry);
+/// ```
+pub fn run_cli_registry(app_name: &str, registry: Registry) {
+    lilyco_cli::run_registry(app_name, registry);
+}
+
+/// 以 CLI 多命令形态从显式参数列表运行注册表（供 `web2cli serve` 等转发使用）
+pub fn run_cli_registry_from<I, T>(app_name: &str, registry: Registry, args: I)
+where
+    I: IntoIterator<Item = T>,
+    T: Into<std::ffi::OsString> + Clone,
+{
+    lilyco_cli::run_registry_from(app_name, registry, args);
+}
+
+/// 以 TUI 多命令形态运行整个注册表（命令选择页 → 表单 → 执行）
+///
+/// 借鉴 mininterface 的 subcommand picker：交互终端先列出可见命令
+/// （隐藏命令不显示，语义与 CLI help / MCP tools/list 一致），
+/// 选中后进入该命令的表单；任务结束后返回选择页继续导航。
+/// TUI 起不来（非终端/CI/无 crossterm 平台）时回退 [`run_cli_registry`]。
+///
+/// ```ignore
+/// lilyco::run_tui_registry("imgtool", registry);
+/// ```
+pub fn run_tui_registry(app_name: &str, registry: Registry) {
+    #[cfg(feature = "tui")]
+    {
+        if run_tui_registry_impl(app_name, &registry).is_err() {
+            run_cli_registry(app_name, registry);
+        }
+        return;
+    }
+    #[cfg(not(feature = "tui"))]
+    run_cli_registry(app_name, registry);
+}
+
+/// 以 Web 控制台形态运行整个注册表（多命令，页头下拉 + `?cmd=` 切换）
+///
+/// 与 [`run_tui_registry`] 对称：四端（CLI / TUI / Web / MCP）对同一份
+/// `Registry` 各有一个多命令入口。命令可见性（`hidden`）在三端语义一致：
+/// 不出现在 CLI help、不在 TUI 选择页、不在 Web 下拉、不在 MCP `tools/list`。
+///
+/// 监听端口取 `LILYCO_PORT`（默认 8080），只绑 127.0.0.1 并自动开浏览器。
+///
+/// ```ignore
+/// lilyco::run_web_registry("imgtool", registry);
+/// ```
+pub fn run_web_registry(app_name: &str, registry: Registry) {
+    #[cfg(feature = "web")]
+    {
+        let port: u16 = std::env::var("LILYCO_PORT")
+            .ok()
+            .and_then(|p| p.parse().ok())
+            .unwrap_or(8080);
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .expect("tokio runtime");
+        rt.block_on(async {
+            eprintln!("{app_name} Web UI: http://localhost:{port}");
+            lilyco_gui::GuiRenderer::new(port)
+                .serve_registry(registry)
+                .await;
+        });
+        return;
+    }
+    #[cfg(not(feature = "web"))]
+    {
+        eprintln!("{app_name}: Web 后端未编译（--no-default-features），回退 CLI");
+        run_cli_registry(app_name, registry);
+    }
+}
+
+/// 多命令形态的一行启动：自动选择后端
+///
+/// 与单命令的 [`run`] 对应，供「一个二进制 = 一个域」的多命令 app 使用。
+/// 优先级与 [`detect_backend`] 一致：`--mcp` / `--gui` / `--tui` / `--cli`
+/// 显式标志 > `LILYCO_UI` 环境变量 > 自动（交互终端 → TUI，否则 CLI）。
+///
+/// ```ignore
+/// fn main() {
+///     let mut reg = Registry::new();
+///     reg.register(RegisteredCommand::from_app::<Find>()).unwrap();
+///     lilyco::run_registry("lfiles", reg);
+/// }
+/// ```
+pub fn run_registry(app_name: &str, registry: Registry) {
+    let raw: Vec<String> = std::env::args().collect();
+    let program = raw.first().cloned().unwrap_or_else(|| app_name.to_string());
+    let args: Vec<String> = raw.iter().skip(1).cloned().collect();
+    let default = registry
+        .default_command()
+        .filter(|name| registry.contains(name));
+    let stdin_is_terminal = std::io::stdin().is_terminal();
+    let stdout_is_terminal = std::io::stdout().is_terminal();
+    if let Some((mode, invocation)) = default_command_invocation(
+        &program,
+        &args,
+        default,
+        stdin_is_terminal,
+        stdout_is_terminal,
+    ) {
+        let default_name = default.map(str::to_string);
+        let policy: std::sync::Arc<dyn lilyco_core::safety::SafetyPolicy> =
+            std::sync::Arc::new(lilyco_core::safety::Interactive);
+        let registry = into_registry_with_policy(registry, policy);
+        match mode {
+            DefaultCommandMode::Cli => {
+                run_cli_registry_from(app_name, registry, invocation);
+            }
+            #[cfg(feature = "tui")]
+            DefaultCommandMode::Tui => {
+                if run_tui_registry_impl_with_default(app_name, &registry, default_name.as_deref())
+                    .is_err()
+                {
+                    let fallback = vec![
+                        program,
+                        default_name.unwrap_or_else(|| app_name.to_string()),
+                    ];
+                    run_cli_registry_from(app_name, registry, fallback);
+                }
+            }
+            #[cfg(not(feature = "tui"))]
+            DefaultCommandMode::Tui => {
+                run_cli_registry_from(app_name, registry, invocation);
+            }
+        }
+        return;
+    }
+    run_registry_with(app_name, registry, detect_registry_backend());
+}
+
+/// 无参数默认命令的后端选择（纯函数，便于无 TTY 单测）
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum DefaultCommandMode {
+    Tui,
+    Cli,
+}
+
+/// 无参数 + default_command 时构造等价启动参数；显式参数时返回 None。
+fn default_command_invocation(
+    program: &str,
+    args: &[String],
+    default: Option<&str>,
+    stdin_is_terminal: bool,
+    stdout_is_terminal: bool,
+) -> Option<(DefaultCommandMode, Vec<String>)> {
+    if !args.is_empty() {
+        return None;
+    }
+    let default = default?;
+    let mode = if stdin_is_terminal && stdout_is_terminal {
+        DefaultCommandMode::Tui
+    } else {
+        DefaultCommandMode::Cli
+    };
+    let mut invocation = vec![program.to_string(), default.to_string()];
+    if mode == DefaultCommandMode::Tui {
+        invocation.push("--tui".into());
+    }
+    Some((mode, invocation))
+}
+
+/// 显式指定后端运行注册表
+///
+/// **安全策略按调用面注入**（这是本函数除了分发之外的第二职责）：
+///
+/// | 后端 | 策略 | 理由 |
+/// |---|---|---|
+/// | CLI / TUI | [`Interactive`] | 人类亲手敲命令 / 在表单里点提交，按键即确认，放行 T0+T1 |
+/// | Web | [`Interactive`] | 同上，但只在 127.0.0.1 监听，且带 CSRF 令牌中间件 |
+/// | MCP | [`DenyElevated`] | Agent 无人值守，只放行 T0；T1+ 拒绝并说明原因 |
+///
+/// 调用方若已有自己的策略，请用 [`run_registry_with_policy`]。
+///
+/// [`Interactive`]: lilyco_core::safety::Interactive
+/// [`DenyElevated`]: lilyco_core::safety::DenyElevated
+pub fn run_registry_with(app_name: &str, registry: Registry, backend: Backend) {
+    use std::sync::Arc;
+    let policy: Arc<dyn lilyco_core::safety::SafetyPolicy> = match backend {
+        Backend::Mcp => Arc::new(lilyco_core::safety::DenyElevated),
+        #[allow(unreachable_patterns)]
+        _ => Arc::new(lilyco_core::safety::Interactive),
+    };
+    run_registry_with_policy(app_name, registry, backend, policy);
+}
+
+/// 显式指定后端**与**安全策略运行注册表（最大控制权）
+///
+/// `with_policy` 必须在注册命令**之前**调用（门在注册时就把 handler 包住了），
+/// 所以这里先把传入的注册表重建成带新策略的形式 —— 借用 `registry` 的
+/// schema 重新 `register` 一次，语义与「一开始就用该策略注册」完全一致。
+pub fn run_registry_with_policy(
+    app_name: &str,
+    registry: Registry,
+    backend: Backend,
+    policy: std::sync::Arc<dyn lilyco_core::safety::SafetyPolicy>,
+) {
+    let registry = into_registry_with_policy(registry, policy);
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; mkdir -p $TMPDIR; which cargo rustc node npm bun pnpm wasm-pack 2>&1; rustc --version; cargo --version; node --version 2>&1; bun --version 2>&1; rustup target list --installed 2>&1; ls ~/.cargo/registry/cache/* 2>/dev/null | head -5; ls /home/lilyco/code/lilyco/target 2>/dev/null
+/home/lilyco/.local/lib/kache/shims/cargo
+/usr/bin/rustc
+/usr/bin/node
+/usr/bin/npm
+/usr/bin/bun
+/home/lilyco/.local/share/pnpm/bin/pnpm
+wasm-pack not found
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+v26.15.0
+1.4.5
+aarch64-apple-darwin
+aarch64-apple-ios
+aarch64-linux-android
+aarch64-unknown-linux-gnu
+aarch64-unknown-linux-musl
+aarch64-unknown-linux-ohos
+thumbv7em-none-eabi
+wasm32-unknown-unknown
+x86_64-apple-darwin
+x86_64-linux-android
+x86_64-pc-windows-gnu
+x86_64-pc-windows-gnullvm
+x86_64-pc-windows-msvc
+x86_64-unknown-linux-gnu
+x86_64-unknown-linux-musl
+x86_64-unknown-linux-ohos
+/home/lilyco/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f:
+ab_glyph-0.2.32.crate
+ab_glyph_rasterizer-0.1.10.crate
+accesskit-0.24.1.crate
+accesskit_atspi_common-0.19.1.crate
+CACHEDIR.TAG
+debug
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && find src -maxdepth 3 -type f | sort | head -120; echo ---; cat src/index.ts; echo ---; sed -n 80,260p src/styles.css
+src/clarity/clarity.css
+src/clarity/index.tsx
+src/components/cowardly-witch/assets.ts
+src/components/cowardly-witch/cowardly-witch-exact.css
+src/components/cowardly-witch/CowardlyWitchExact.tsx
+src/components/cowardly-witch/Effect1.tsx
+src/components/cowardly-witch/Effect2.tsx
+src/components/cowardly-witch/Effect3.tsx
+src/components/cowardly-witch/index.ts
+src/components/cowardly-witch/LastChapter.tsx
+src/components/cowardly-witch/Menu.tsx
+src/components/cowardly-witch/moonlight.generated.css
+src/components/cowardly-witch/MoonlightLayers.tsx
+src/components/cowardly-witch/Moonlight.tsx
+src/components/cowardly-witch/Prologue.tsx
+src/components/cowardly-witch/standalone.css
+src/components/cowardly-witch/Version1.tsx
+src/components/cowardly-witch/Version2.tsx
+src/components/cowardly-witch/Version3.tsx
+src/components/cowardly-witch/Version4.tsx
+src/components/cowardly-witch/Version5.tsx
+src/components/cowardly-witch/Version6.tsx
+src/components/cowardly-witch/VersionView.tsx
+src/components/EntitlementMatrix.tsx
+src/components/MetallicPassCard.tsx
+src/components/motion/ChapterStage.tsx
+src/components/motion/CowardlyWitchShowcase.tsx
+src/components/motion/CrossFlashBurst.tsx
+src/components/motion/index.ts
+src/components/motion/KineticCurtain.tsx
+src/components/motion/LightBeamStage.tsx
+src/components/motion/MagicBoxStage.tsx
+src/components/motion/PaintBounceStage.tsx
+src/components/motion/PolkaDrawer.tsx
+src/components/motion/PrologueSearchHero.tsx
+src/components/motion/QuadrantCollideStage.tsx
+src/components/motion/RadialFillButton.tsx
+src/components/motion/RadialOrbStage.tsx
+src/components/motion/RadialSparkBurst.tsx
+src/components/motion/RingRippleBurst.tsx
+src/components/motion/ShutterWipe.tsx
+src/components/motion/SplitShutterStage.tsx
+src/components/motion/StitchedFrame.tsx
+src/components/motion/ViewfinderReveal.tsx
+src/components/plans.css
+src/components/PlanTierCard.tsx
+src/components/ResponsiveCheckoutModal.tsx
+src/index.ts
+src/iris/iris.css
+src/iris/IrisRecord.tsx
+src/iris/IrisScene.tsx
+src/iris/record.css
+src/iris/RouteSignal.tsx
+src/openui/HarnessSsePanel.tsx
+src/openui/index.ts
+src/openui/lilycoLibrary.tsx
+src/playground/App.tsx
+src/playground/clarity-guide.css
+src/playground/ClarityGuide.tsx
+src/playground/ExactComponentInspector.tsx
+src/playground/exactGuide.ts
+src/playground/main.tsx
+src/playground/moji.css
+src/playground/MojiGuide.tsx
+src/playground/motionGuide.ts
+src/playground/OpenUIShowcase.tsx
+src/playground/PlansGuide.tsx
+src/playground/playground.css
+src/playground/QuickstartTutorial.tsx
+src/preferences.tsx
+src/styles.css
+src/vite-env.d.ts
+---
+export {
+  MetallicPassCard,
+  type MetallicPassCardProps,
+  type PassCardTier,
+} from "./components/MetallicPassCard";
+
+export {
+  EntitlementMatrix,
+  type EntitlementColumn,
+  type EntitlementMatrixProps,
+  type EntitlementRow,
+} from "./components/EntitlementMatrix";
+
+export {
+  ResponsiveCheckoutModal,
+  type ResponsiveCheckoutModalProps,
+} from "./components/ResponsiveCheckoutModal";
+
+export {
+  Preferences,
+  usePreferences,
+  type PreferenceLabels,
+} from "./preferences";
+
+export { IrisScene, type IrisTone } from "./iris/IrisScene";
+export { PortalLink, RouteSignal } from "./iris/RouteSignal";
+export { IrisRecord } from "./iris/IrisRecord";
+
+export {
+  ChapterStage,
+  CowardlyWitchShowcase,
+  CrossFlashBurst,
+  KineticCurtain,
+  LightBeamStage,
+  MagicBoxStage,
+  PaintBounceStage,
+  PolkaDrawer,
+  PrologueSearchHero,
+  QuadrantCollideStage,
+  RadialFillButton,
+  RadialOrbStage,
+  RadialSparkBurst,
+  RingRippleBurst,
+  ShutterWipe,
+  SplitShutterStage,
+  StitchedFrame,
+  ViewfinderReveal,
+  type ChapterDefinition,
+  type ChapterStageProps,
+  type CowardlyWitchShowcaseProps,
+  type CrossFlashBurstProps,
+  type HangingOrnamentItem,
+  type KineticCurtainProps,
+  type LightBeamStageProps,
+  type MagicBoxStageProps,
+  type PaintBounceStageProps,
+  type PolkaDrawerItem,
+  type PolkaDrawerProps,
+  type PrologueSearchHeroProps,
+  type QuadrantCollideStageProps,
+  type RadialFillButtonProps,
+  type RadialFillVariant,
+  type RadialOrbStageProps,
+  type RadialSparkBurstProps,
+  type RingRippleBurstProps,
+  type ShowcaseChapterId,
+  type ShutterWipeProps,
+  type SplitShutterPanel,
+  type SplitShutterStageProps,
+  type StitchedFrameProps,
+  type ViewfinderRevealProps,
+} from "./components/motion";
+---
+}
+@media (forced-colors: active) {
+  [data-lilyco-theme="moji"] :focus-visible { outline-color: Highlight; }
+  [data-lilyco-theme="moji"] [aria-pressed="true"] { border: 2px solid Highlight; }
+}
+
+:root {
+  --lilyco-ease-whip: cubic-bezier(0.99, 0.01, 0, 1.01);
+  --lilyco-ease-gravity: cubic-bezier(0.48, 0.09, 0.77, 0.26);
+  --lilyco-ease-snap: cubic-bezier(0.96, 0.01, 0.01, 1);
+  --lilyco-ease-expo: cubic-bezier(0.76, 0.02, 0.15, 1);
+  --lilyco-ease-overshoot: cubic-bezier(0.18, 0.51, 0, 1.01);
+  --lilyco-ease-swift: cubic-bezier(0.79, 0.01, 0.25, 1);
+  --lilyco-ease-decel: cubic-bezier(0.2, 0.85, 0.07, 0.97);
+  --lilyco-ease-pop: cubic-bezier(0.3, 0.88, 0.12, 1.01);
+  --lilyco-ease-ripple: cubic-bezier(0.77, 0, 0.17, 1.02);
+}
+
+/* ==========================================================================
+ * 2. MetallicPassCard Sheen
+ * ========================================================================== */
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.animate-card-sheen {
+  animation: card-sheen 4.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+ * 3. Reusable Pure-CSS Motion Primitives (Cowardly Witch Replica)
+ * ========================================================================== */
+@keyframes lilyco-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lilyco-scale-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-pop-in {
+  0% {
+    transform: scale(0.75) translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lilyco-slide-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lilyco-slide-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes lilyco-slide-top {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-slide-bottom {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lilyco-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lilyco-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes lilyco-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lilyco-turn-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Prologue search bar tilt -> level */
+@keyframes lilyco-search-tilt {
+  0% {
+    transform: rotate(-16deg) scale(0.82);
+    opacity: 0;
+  }
+  45% {
+    transform: rotate(7deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Prologue typewriter reveal */
+@keyframes lilyco-type-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* Blooming star / flower */
+@keyframes lilyco-bloom {
+  0% {
+    transform: scale(0) rotate(-90deg);
+    opacity: 0;
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && for f in src/components/PlanTierCard.tsx src/components/EntitlementMatrix.tsx src/components/MetallicPassCard.tsx src/components/motion/*.tsx; do echo "=== $f ($(wc -l < "$f"))"; head -70 "$f"; done 2>/dev/null | head -260
+=== src/components/PlanTierCard.tsx (77)
+import type { ReactNode } from "react";
+
+export interface PlanTierCardProps {
+  title: string;
+  badge?: string;
+  description?: string;
+  price: string;
+  previousPrice?: string;
+  period: string;
+  note?: string;
+  features: string[];
+  featured?: boolean;
+  action: ReactNode;
+}
+
+/** Render only. The host owns eligibility, amounts, confirmation and fulfillment. */
+export function PlanTierCard({
+  title,
+  badge,
+  description,
+  price,
+  previousPrice,
+  period,
+  note,
+  features,
+  featured = false,
+  action,
+}: PlanTierCardProps) {
+  return (
+    <article className="ly-tier" aria-label={title} data-featured={featured}>
+      <div className="ly-tier-head">
+        <h3>{title}</h3>
+        {badge && <span>{badge}</span>}
+      </div>
+      {description && <p className="ly-tier-caption">{description}</p>}
+      <div className="ly-tier-cost">
+        <strong>{price}</strong>
+        {previousPrice && <s>{previousPrice}</s>}
+        <span>{period}</span>
+      </div>
+      {note && <p className="ly-tier-note">{note}</p>}
+      <div className="ly-tier-action">{action}</div>
+      {!!features.length && (
+        <ul>
+          {features.map((text, index) => (
+            <li key={index}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 8.5 6.5 12 13 4.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+=== src/components/EntitlementMatrix.tsx (83)
+export interface EntitlementRow {
+  label: string;
+  values: string[];
+}
+
+export interface EntitlementColumn {
+  id: string;
+  label: string;
+  accentClass?: string;
+}
+
+export interface EntitlementMatrixProps {
+  featureHeader: string;
+  columns: EntitlementColumn[];
+  rows: EntitlementRow[];
+}
+
+/**
+ * Responsive plan entitlements comparison matrix:
+ * renders a clean table on desktop (md+) and zero-overflow stacked cards on mobile.
+ */
+export function EntitlementMatrix({
+  featureHeader,
+  columns,
+  rows,
+}: EntitlementMatrixProps) {
+  return (
+    <>
+      <div className="hidden md:block overflow-hidden rounded-xl border bg-card">
+        <table className="w-full text-sm border-collapse">
+          <thead>
+            <tr className="border-b bg-muted/40 text-left text-xs text-muted-foreground">
+              <th className="py-3 px-4 font-medium">{featureHeader}</th>
+              {columns.map((col) => (
+                <th
+                  key={col.id}
+                  className={`py-3 px-4 font-semibold ${col.accentClass || "text-foreground"}`}
+                >
+                  {col.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y">
+            {rows.map((row) => (
+              <tr key={row.label} className="hover:bg-muted/20 transition-colors">
+                <td className="py-3 px-4 text-xs font-medium text-muted-foreground">
+                  {row.label}
+                </td>
+                {row.values.map((val, idx) => (
+                  <td key={columns[idx]?.id ?? idx} className="py-3 px-4 text-xs font-medium">
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2 md:hidden">
+        {rows.map((row) => (
+          <div key={row.label} className="rounded-xl border bg-card p-3.5 space-y-2">
+            <div className="text-xs font-semibold text-foreground">{row.label}</div>
+            <div
+              className="grid gap-2 text-[11px]"
+              style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+            >
+              {columns.map((col, idx) => (
+                <div key={col.id} className="rounded-lg bg-muted/50 p-2">
+=== src/components/MetallicPassCard.tsx (190)
+import Tilt from "react-parallax-tilt";
+import { ArrowUpRight, Wifi } from "lucide-react";
+
+export type PassCardTier = "black" | "gold" | "silver" | "white";
+
+interface TierPalette {
+  tierMark: string;
+  bg: string;
+  rim: string;
+  shadow: string;
+  ink: string;
+  subInk: string;
+  chip: string;
+  monogram: string;
+  sheen: string;
+  glare: string;
+  pill: string;
+}
+
+const PALETTES: Record<PassCardTier, TierPalette> = {
+  black: {
+    tierMark: "BLACK ULTRA",
+    bg: "bg-gradient-to-br from-[#141417] via-[#0B0B0D] to-[#1A1815]",
+    rim: "border-[#D4AF37]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]",
+    shadow: "shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)]",
+    ink: "text-[#F5F5F7]",
+    subInk: "text-[#D4AF37]/80",
+    chip: "bg-gradient-to-br from-[#E6C875] via-[#C8A24B] to-[#9E7B2F]",
+    monogram: "border-[#D4AF37]/40 text-[#E6C875]",
+    sheen: "from-transparent via-[#D4AF37]/14 to-transparent",
+    glare: "#E6C875",
+    pill: "bg-[#D4AF37]/15 text-[#E6C875] border border-[#D4AF37]/30",
+  },
+  gold: {
+    tierMark: "SATIN GOLD",
+    bg: "bg-gradient-to-br from-[#D8BE8B] via-[#C4A364] to-[#AE8B4B]",
+    rim: "border-[#F3E5C3]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]",
+    shadow: "shadow-[0_18px_36px_-14px_rgba(174,139,75,0.5)]",
+    ink: "text-[#161410]",
+    subInk: "text-[#161410]/60",
+    chip: "bg-gradient-to-br from-[#F3E5C3] via-[#DFC48A] to-[#B59252]",
+    monogram: "border-[#161410]/25 text-[#161410]",
+    sheen: "from-transparent via-white/30 to-transparent",
+    glare: "#FFF8E7",
+    pill: "bg-[#161410]/12 text-[#161410] border border-[#161410]/20",
+  },
+  silver: {
+    tierMark: "TITANIUM SILVER",
+    bg: "bg-gradient-to-br from-[#E2E4E9] via-[#CFD3DB] to-[#B9BFC9]",
+    rim: "border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]",
+    shadow: "shadow-[0_18px_36px_-14px_rgba(100,116,139,0.4)]",
+    ink: "text-[#111317]",
+    subInk: "text-[#111317]/55",
+    chip: "bg-gradient-to-br from-[#F8F9FA] via-[#D8DCE3] to-[#AEB4BF]",
+    monogram: "border-[#111317]/20 text-[#111317]",
+    sheen: "from-transparent via-white/45 to-transparent",
+    glare: "#FFFFFF",
+    pill: "bg-[#111317]/10 text-[#111317] border border-[#111317]/15",
+  },
+  white: {
+    tierMark: "CERAMIC WHITE",
+    bg: "bg-gradient-to-br from-[#FFFFFF] via-[#F5F6F8] to-[#EAECEF]",
+    rim: "border-[#D4D7DD] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]",
+    shadow: "shadow-[0_16px_32px_-14px_rgba(15,23,42,0.16)]",
+    ink: "text-[#111113]",
+    subInk: "text-[#111113]/50",
+    chip: "bg-gradient-to-br from-[#F1F2F4] via-[#E2E4E8] to-[#CDD1D8]",
+    monogram: "border-[#111113]/15 text-[#111113]",
+    sheen: "from-transparent via-white/70 to-transparent",
+    glare: "#FFFFFF",
+=== src/components/motion/ChapterStage.tsx (60)
+import type { ReactNode } from "react";
+
+export interface ChapterDefinition<TId extends string = string> {
+  id: TId;
+  label: string;
+  render: (ctx: {
+    next: () => void;
+    skip: () => void;
+    goTo: (id: TId) => void;
+  }) => ReactNode;
+}
+
+export interface ChapterStageProps<TId extends string = string> {
+  chapters: ChapterDefinition<TId>[];
+  activeId: TId;
+  onChange: (id: TId) => void;
+  skipTargetId?: TId;
+  /** Optional key to force remount/replay of current chapter's CSS animations */
+  replayKey?: number;
+  className?: string;
+}
+
+/**
+ * Pure CSS-choreographed chapter orchestrator (inspired by Cowardly Witch's Redux + onAnimationEnd pattern).
+ * Zero requestAnimationFrame loop: each chapter calls `ctx.next()` from its terminal `onAnimationEnd`.
+ */
+export function ChapterStage<TId extends string = string>({
+  chapters,
+  activeId,
+  onChange,
+  skipTargetId,
+  replayKey = 0,
+  className = "",
+}: ChapterStageProps<TId>) {
+  const currentIndex = chapters.findIndex((c) => c.id === activeId);
+  const current = chapters[currentIndex] ?? chapters[0];
+
+  if (!current) return null;
+
+  const next = () => {
+    const nextChapter = chapters[currentIndex + 1];
+    if (nextChapter) {
+      onChange(nextChapter.id);
+    }
+  };
+[0m$ [0mcd /home/lilyco/code/lilyco && ls crates/lilyco-example/src crates/lilyco-example/examples 2>/dev/null; sed -n 1,100p crates/lilyco-example/src/lib.rs 2>/dev/null; echo ---; sed -n 1,80p crates/lilyco/examples/modular_router.rs; echo ---; ls target/debug 2>/dev/null | head; du -sh target 2>/dev/null
+crates/lilyco-example/examples:
+multi.rs
+views.rs
+
+crates/lilyco-example/src:
+main.rs
+---
+//! 无自研宏、100% 编译器推导、适合大型项目分模块组织的完整示例。
+//!
+//! 运行示例：
+//! ```bash
+//! cargo run -p lilyco --example modular_router -- --schema
+//! cargo run -p lilyco --example modular_router -- apk.build --app demo --release
+//! cargo run -p lilyco --example modular_router -- media.transcode --input in.mp4 --video '{"codec":"h265","crf":23}' --json
+//! ```
+
+use lilyco::prelude::*;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+mod apk {
+    use super::*;
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct BuildReq {
+        /// 应用名称
+        pub app: String,
+        /// 目标架构（默认 arm64-v8a）
+        pub abi: Option<String>,
+        /// 是否启用 release 优化
+        #[serde(default)]
+        pub release: bool,
+    }
+
+    #[derive(Serialize)]
+    pub struct BuildResp {
+        pub artifact: String,
+        pub abi: String,
+        pub release: bool,
+    }
+
+    fn build(req: BuildReq, ctx: &Context) -> Result<BuildResp, AppError> {
+        let abi = req.abi.unwrap_or_else(|| "arm64-v8a".to_string());
+        let artifact = format!("dist/{}-{abi}.apk", req.app);
+        ctx.open_ui(
+            "build-card",
+            format!("root = ResultCard(\"Built {artifact}\", [])"),
+            false,
+        );
+        Ok(BuildResp {
+            artifact,
+            abi,
+            release: req.release,
+        })
+    }
+
+    pub fn router() -> Router {
+        Router::new()
+            .action("doctor", "检查本机纯 Rust APK 构建环境", || {
+                Ok(serde_json::json!({ "jdk_required": false, "gradle_required": false }))
+            })
+            .command_ctx("build", "打包签名 Android APK", build)
+            .safety("build", SafetyTier::Confirm)
+    }
+}
+
+mod media {
+    use super::*;
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct VideoOpts {
+        /// 编码器（如 h264 / h265 / av1）
+        pub codec: String,
+        /// 画质 CRF（0-51）
+        pub crf: Option<u8>,
+    }
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct TranscodeReq {
+        /// 输入文件
+        pub input: String,
+        /// 视频编码子选项（嵌套结构体）
+        pub video: Option<VideoOpts>,
+    }
+
+    fn transcode(req: TranscodeReq) -> Result<serde_json::Value, AppError> {
+        let codec = req
+---
+build
+examples
+incremental
+incremental.kache-auto
+lilyco
+lilyco.d
+260M	target
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && sed -n 1,130p src/components/plans.css; echo ---; cat src/components/PlansGuide.tsx 2>/dev/null | head -5; head -60 src/playground/PlansGuide.tsx
+.ly-tiers {
+  container: lytiers / inline-size;
+}
+.ly-tiers > div {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container lytiers (min-width: 500px) {
+  .ly-tiers > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ly-tier:only-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .ly-tier:only-child > * {
+    grid-column: 1;
+  }
+  .ly-tier:only-child > ul {
+    grid-column: 2;
+    grid-row: 1/6;
+    margin: 0;
+    padding: 0 0 0 24px;
+    border: 0;
+    border-left: 1px solid var(--moji-line, #404040);
+    align-content: center;
+  }
+}
+@container lytiers (min-width: 722px) {
+  .ly-tiers > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ly-tiers > div:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ly-tier {
+  box-sizing: border-box;
+  padding: clamp(18px, 2.7cqi, 24px);
+  min-width: 0;
+  border: 1px solid var(--moji-line, #404040);
+  background: var(--moji-inset, #1c1c1c);
+  border-radius: 24px;
+  color: var(--moji-text, #ececec);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ly-tier[data-featured="true"] {
+  background: var(--moji-hover, #2a2a2a);
+  border-color: color-mix(in srgb, currentColor 34%, transparent);
+}
+.ly-tier-head,
+.ly-tier-cost {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.ly-tier-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ly-tier-head > span {
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 12px;
+  padding: 3px 9px;
+}
+.ly-tier-caption,
+.ly-tier-note,
+.ly-tier-cost,
+.ly-tier > ul {
+  color: var(--moji-muted, #b4b4b4);
+  font-size: 13px;
+}
+.ly-tier-caption,
+.ly-tier-note {
+  margin: 8px 0 0;
+}
+.ly-tier-cost {
+  margin-top: 22px;
+  justify-content: flex-start;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.ly-tier-cost strong {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: var(--moji-text, #ececec);
+  line-height: 1.2;
+}
+.ly-tier-action {
+  margin-top: 20px;
+}
+.ly-tier-action > :is(a, button) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 99px;
+  color: inherit;
+  background: transparent;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ly-tier[data-featured="true"] .ly-tier-action > :is(a, button) {
+  background: var(--moji-text, #ececec);
+  color: var(--moji-inset, #1c1c1c);
+}
+.ly-tier-action > :is(a, button):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ly-tier-action > :focus-visible {
+  outline: 2px solid var(--moji-text, #ececec);
+  outline-offset: 3px;
+---
+import { useState } from "react";
+import { PlanTierCard, PlanTierGrid } from "../components/PlanTierCard";
+import "../components/plans.css";
+
+export function PlansGuide() {
+  const [light, toggle] = useState(false);
+  const [selected, select] = useState("");
+  return (
+    <main
+      data-lilyco-theme="moji"
+      data-mode={light ? "light" : "dark"}
+      style={{ minHeight: "100vh", padding: "36px 16px" }}
+    >
+      <div style={{ margin: "auto", maxWidth: 864 }}>
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <a href="?guide=moji">← 墨页设计指南</a>
+          <button
+            className="rounded-full border px-4 py-2"
+            onClick={() => toggle(!light)}
+          >
+            {light ? "深色" : "浅色"}预览
+          </button>
+        </header>
+        <h1 className="mt-10 text-[28px] font-semibold">套餐档位卡片</h1>
+        <p className="mt-2 mb-6 text-sm">
+          比较同一产品时，统一价格单位与权益顺序。以下为示例数据，操作不会下单。
+        </p>
+        <PlanTierGrid>
+          {["Go", "Plus", "Pro"].map((name, i) => (
+            <PlanTierCard
+              key={name}
+              title={name}
+              badge={i === 1 ? "推荐" : undefined}
+              featured={i === 1}
+              price={["¥30", "¥100", "¥200"][i]}
+              period="/ 30 天"
+              features={[
+                "流量额度 " + [220, 800, 1800][i] + " GB",
+                "支持多设备",
+              ]}
+              action={
+                <button type="button" onClick={() => select(name)}>
+                  选择 {name}
+                </button>
+              }
+            />
+          ))}
+        </PlanTierGrid>
+        <p role="status" className="my-5">
+          {selected
+            ? "已选择 " + selected + " · 仅供演示"
+            : "点击任意档位测试选择反馈"}
+        </p>
+        <h2 className="text-lg font-semibold">积分兑换</h2>
+        <p className="mt-2 mb-5 text-sm">
+          单档产品单独分组，直接显示可用积分类型。
+        </p>
+        <PlanTierGrid>
+          <PlanTierCard
+            title="示例会员"
+[0m$ [0mcd /home/lilyco/code/lilyco && ls docs | head -50; ls docs/ui 2>/dev/null | head -30
+AI-INTEGRATION.md
+API-DESIGN-RFC.md
+ARCH-DETAIL.md
+ARCHITECTURE.md
+archive
+BACKLOG.md
+banner.svg
+binfmt.md
+BRANCH-CONSOLIDATION.md
+CODEGRAPH.md
+COMMERCIAL_LILYCO_TOOLS_2026.md
+COMPANION.md
+CRATE-REFERENCE.md
+DEVELOPMENT-STANDARDS.md
+DOMAIN-GUIDE.md
+DSH.md
+ECOSYSTEM_ROADMAP.md
+EXAMPLES.md
+GROUNDING-DESIGN.md
+INSTALL.md
+INTEGRATION.md
+intro
+lffmpeg.md
+lfiles.md
+MVP_SCOPE.md
+ONEKEY-XIAOBAI.md
+OPENUI_SSE.md
+PORT-ALLOCATION.md
+QUICKSTART.md
+rapid
+research
+RESEARCH.md
+ROADMAP.md
+TESTING.md
+THEME-REPOS.md
+TYPE-WIDGET.md
+ui
+UI-DESIGN.md
+VISION.md
+WASM-TOOLS.md
+WEB-ACCELERATION.md
+WHY.md
+01-introduction.md
+02-tutorial.md
+03-design-language.md
+04-tokens.md
+05-react-shadcn-mapping.md
+06-ten-year-ui-architecture.md
+appendix
+check-links.py
+components
+README.md
+tutorial
+view-protocol.md
+[0m$ [0mcd /home/lilyco/code/lilyco && grep -rn "derive(App)" --include=*.rs crates | head -20; echo ---; sed -n 1,90p crates/lilyco-example/src/main.rs; echo ---; ls ~/.cargo/registry/cache/*/ | grep -E '^(axum|tower-http|tokio|serde|thiserror)' | head
+crates/lilyco-core/src/app.rs:9:/// 后续 `#[derive(App)]` 过程宏会自动实现，手动实现也支持。
+crates/lilyco-core/src/registry.rs:159:    /// 静态注册侧：`#[derive(App)]` 生成 schema / from_args / run，
+crates/lilyco-core/src/registry.rs:204:/// - 静态侧：`#[derive(App)]` + [`RegisteredCommand::from_app`] 编译期装配
+crates/lilyco-dev/src/cargo_ops.rs:126:#[derive(App)]
+crates/lilyco-dev/src/cargo_ops.rs:169:#[derive(App)]
+crates/lilyco-dev/src/docgen.rs:215:#[derive(App)]
+crates/lilyco-dev/src/main.rs:13://! 元 CLI 自己就是框架消费者（dogfooding）：四个命令全是 `#[derive(App)]`，
+crates/lilyco-dev/src/scaffold.rs:264:#[derive(App)]
+crates/lilyco-dev/templates/src/show.rs:13:#[derive(App)]
+crates/lilyco-example/benches/schema.rs:14:#[derive(App)]
+crates/lilyco-example/examples/multi.rs:14:#[derive(App)]
+crates/lilyco-example/examples/multi.rs:29:#[derive(App)]
+crates/lilyco-example/examples/views.rs:11:#[derive(App)]
+crates/lilyco-example/src/main.rs:32:#[derive(App)]
+crates/lilyco-example/tests/integration.rs:44:#[derive(App)]
+crates/lilyco-game/src/game_list.rs:5:#[derive(App)]
+crates/lilyco-game/src/launch.rs:7:#[derive(App)]
+crates/lilyco-game/src/status.rs:5:#[derive(App)]
+crates/lilyco-game/src/stop.rs:5:#[derive(App)]
+crates/lilyco-game/src/unpack.rs:6:#[derive(App)]
+---
+//! imgpress — compress images from the command line.
+//!
+//! ```bash
+//! imgpress --input photo.jpg --quality 50 --format webp
+//! imgpress --input big.png --width 800
+//! imgpress --schema
+//! imgpress --anthropic-tool
+//! imgpress --gui     # Web GUI（SSE 进度）
+//! imgpress --mcp     # MCP stdio 服务器（AI Agent 直接调用）
+//! ```
+
+use std::path::PathBuf;
+use std::time::Instant;
+
+use image::codecs::jpeg::JpegEncoder;
+use image::codecs::webp::WebPEncoder;
+use image::imageops::FilterType as ResizeFilter;
+use image::{DynamicImage, ExtendedColorType, GenericImageView};
+
+use lilyco::prelude::*;
+
+// ── Types: convention over configuration ───────────────────
+
+#[derive(Debug, ValueEnum)]
+enum Format {
+    Jpeg,
+    Png,
+    Webp,
+}
+
+/// Compress and resize image files
+#[derive(App)]
+#[app(run = "run_compress", ui_messages = "../i18n/imgpress.toml")]
+struct ImgCompress {
+    /// Input image file
+    #[arg(must_exist = true)]
+    input: PathBuf,
+
+    /// Output path (auto-generated if omitted)
+    output: Option<String>,
+
+    /// Output format
+    #[arg(default = "jpeg")]
+    format: Format,
+
+    /// Quality 1–100 (JPEG only)
+    #[arg(default = 75, range = 1..=100)]
+    quality: u8,
+
+    /// Max width in pixels (0 = no resize)
+    #[arg(default = 0)]
+    width: u32,
+
+    /// Max height in pixels (0 = no resize)
+    #[arg(default = 0)]
+    height: u32,
+
+    /// Preview only — don't write output
+    dry_run: bool,
+}
+
+// ── Stats ─────────────────────────────────────────────────
+
+#[derive(serde::Serialize)]
+struct Stats {
+    input_size: u64,
+    output_size: u64,
+    compression_ratio: f64,
+    input_dimensions: String,
+    output_dimensions: String,
+    quality: u8,
+    dry_run: bool,
+}
+
+// ── Business logic ────────────────────────────────────────
+
+fn run_compress(app: &ImgCompress, ctx: &Context) -> Result<serde_json::Value, AppError> {
+    let start = Instant::now();
+
+    ctx.emit(Progress::Started {
+        total: Some(5),
+        message: None,
+    });
+    ctx.tick(1, Some(5), "Reading input");
+
+    let input_data = std::fs::read(&app.input)?;
+    let input_size = input_data.len() as u64;
+    let img = image::load_from_memory(&input_data)
+        .map_err(|e| AppError::Runtime(format!("decode: {e}")))?;
+    let (in_w, in_h) = img.dimensions();
+---
+axum-0.7.9.crate
+axum-0.8.9.crate
+axum-core-0.4.5.crate
+axum-core-0.5.6.crate
+axum-login-0.19.0.crate
+axum-macros-0.5.1.crate
+serde-1.0.219.crate
+serde-1.0.228.crate
+serde-1.0.229.crate
+serde_bytes-0.11.19.crate
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco && cat crates/lilyco-game/src/status.rs; echo ---; sed -n 1,80p crates/lilyco-game/src/main.rs; echo ---; sed -n 1,80p crates/lilyco-example/examples/multi.rs
+//! `lgame status` — 查询游戏进程状态（T0 只读）。
+
+use lilyco::prelude::*;
+
+#[derive(App)]
+#[app(
+    name = "status",
+    run = "run_status",
+    about = "Check whether a game PID is still running, using the platform process table (read-only, safety T0). Returns { pid, running, name, state }."
+)]
+pub struct Status {
+    /// 游戏进程 PID
+    #[arg(about = "Positive numeric PID to inspect")]
+    pid: u32,
+}
+
+fn run_status(app: &Status, ctx: &Context) -> Result<serde_json::Value, AppError> {
+    if app.pid == 0 {
+        return Err(AppError::InvalidArg("pid 必须为正整数".into()));
+    }
+    let (running, name, state) = match process_status(app.pid)? {
+        Some((name, state)) => (true, name, state),
+        None => (false, String::new(), String::new()),
+    };
+
+    let result = serde_json::json!({
+        "pid": app.pid,
+        "running": running,
+        "name": name,
+        "state": state,
+    });
+    ctx.done(result.clone(), 0);
+    Ok(result)
+}
+
+#[cfg(any(target_os = "linux", target_os = "android"))]
+fn parse_proc_stat(stat: &str) -> Option<(String, String)> {
+    let start = stat.find('(')?;
+    let end = stat.rfind(')')?;
+    let name = stat.get(start..=end)?;
+    let state = stat.get(end + 1..)?.split_whitespace().next()?;
+    Some((name.to_owned(), state.to_owned()))
+}
+
+#[cfg(any(target_os = "linux", target_os = "android"))]
+fn process_status(pid: u32) -> Result<Option<(String, String)>, AppError> {
+    match std::fs::read_to_string(format!("/proc/{pid}/stat")) {
+        Ok(stat) => parse_proc_stat(&stat)
+            .map(Some)
+            .ok_or_else(|| AppError::Runtime("invalid process stat".into())),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(err) => Err(AppError::Runtime(err.to_string())),
+    }
+}
+
+#[cfg(all(unix, not(any(target_os = "linux", target_os = "android"))))]
+fn process_status(pid: u32) -> Result<Option<(String, String)>, AppError> {
+    let output = std::process::Command::new("ps")
+        .args(["-p", &pid.to_string(), "-o", "state=", "-o", "comm="])
+        .output()
+        .map_err(|err| AppError::Runtime(err.to_string()))?;
+    if !output.status.success() {
+        if output.status.code() == Some(1) && output.stdout.is_empty() && output.stderr.is_empty() {
+            return Ok(None);
+        }
+        return Err(AppError::Runtime(
+            String::from_utf8_lossy(&output.stderr).into_owned(),
+        ));
+    }
+    let line = String::from_utf8_lossy(&output.stdout);
+    let (state, name) = line
+        .trim()
+        .split_once(char::is_whitespace)
+        .ok_or_else(|| AppError::Runtime("invalid ps output".into()))?;
+    Ok(Some((name.trim().to_owned(), state.to_owned())))
+}
+
+#[cfg(windows)]
+fn process_status(pid: u32) -> Result<Option<(String, String)>, AppError> {
+    use std::os::windows::io::{FromRawHandle, OwnedHandle};
+    use windows_sys::Win32::Foundation::{ERROR_NO_MORE_FILES, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W,
+        TH32CS_SNAPPROCESS,
+    };
+
+    // The snapshot is read-only and does not require opening or modifying the target process.
+    let handle = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
+    if handle == INVALID_HANDLE_VALUE {
+        return Err(AppError::Runtime(
+            std::io::Error::last_os_error().to_string(),
+        ));
+    }
+    // SAFETY: a successful snapshot returns a uniquely owned, closeable Win32 handle.
+    let _owned = unsafe { OwnedHandle::from_raw_handle(handle.cast()) };
+    let mut entry = PROCESSENTRY32W {
+        dwSize: std::mem::size_of::<PROCESSENTRY32W>() as u32,
+        ..Default::default()
+    };
+    let mut ok = unsafe { Process32FirstW(handle, &mut entry) };
+    while ok != 0 {
+        if entry.th32ProcessID == pid {
+            let end = entry
+                .szExeFile
+                .iter()
+                .position(|&c| c == 0)
+                .unwrap_or(entry.szExeFile.len());
+            let name = String::from_utf16_lossy(&entry.szExeFile[..end]);
+            // Windows process snapshots expose existence, not a Unix scheduler state.
+            return Ok(Some((name, String::new())));
+        }
+        ok = unsafe { Process32NextW(handle, &mut entry) };
+    }
+    let err = std::io::Error::last_os_error();
+    if err.raw_os_error() == Some(ERROR_NO_MORE_FILES as i32) {
+        Ok(None)
+    } else {
+        Err(AppError::Runtime(err.to_string()))
+    }
+}
+
+#[cfg(not(any(unix, windows)))]
+fn process_status(_pid: u32) -> Result<Option<(String, String)>, AppError> {
+    Err(AppError::Runtime(
+        "process inspection is unsupported on this platform".into(),
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn self_pid_is_running() {
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let app = Status {
+            pid: std::process::id(),
+        };
+        let r = run_status(&app, &Context::new_test(tx)).unwrap();
+        assert_eq!(r["running"], true, "{r}");
+        assert!(!r["name"].as_str().unwrap().is_empty(), "{r}");
+    }
+
+    #[test]
+    fn missing_pid_is_not_running() {
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let app = Status {
+            pid: i32::MAX as u32,
+        };
+        let r = run_status(&app, &Context::new_test(tx)).unwrap();
+        assert_eq!(r["running"], false, "{r}");
+    }
+
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    #[test]
+    fn proc_stat_preserves_names_with_spaces_and_parentheses() {
+        assert_eq!(
+            parse_proc_stat("123 (a name) here) S 1 2"),
+            Some(("(a name) here)".into(), "S".into()))
+        );
+        assert_eq!(parse_proc_stat("invalid"), None);
+    }
+
+    #[test]
+    fn rejects_zero_pid() {
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let app = Status { pid: 0 };
+        assert!(run_status(&app, &Context::new_test(tx)).is_err());
+    }
+}
+---
+//! lgame — 游戏运行域：RGSS3 / Black Souls 本机启动、资源解包、跨平台内核。
+//!
+//! **「一域一二进制 × 四端」**：同一 `Registry` 渲染 CLI / TUI / Web / MCP。
+//!
+//! ```bash
+//! lgame game-list --root ~/Games/blacksouls --json
+//! lgame unpack --archive Game.rgss3a --out ./extracted          # T0 只读解包
+//! lgame launch --game ~/Games/blacksouls --json                  # T1 需确认（Wine）
+//! lgame stop --pid 1234 --json                                   # T1 需确认
+//! lgame status --pid 1234 --json
+//! lgame --schema / --gui / --tui / --mcp
+//! ```
+//!
+//! 安全分级：
+//! - `game-list` / `unpack` / `status` = **T0 只读**
+//! - `launch` / `stop` = **T1 需确认**（有副作用），MCP 自动化面默认拒绝
+//!
+//! 本机 Wine 启动器：`~/bin/play-rpgm`（复用已就绪的 WINEPREFIX + RTP）。
+
+mod game_list;
+mod launch;
+#[cfg(all(target_os = "linux", feature = "native"))]
+mod native;
+mod rgss3a;
+mod status;
+mod stop;
+mod unpack;
+mod util;
+
+use lilyco::__core::safety::{DenyElevated, Interactive, SafetyPolicy};
+use lilyco::prelude::*;
+use std::sync::Arc;
+
+pub fn build_registry_with_policy(policy: Arc<dyn SafetyPolicy>) -> Registry {
+    let mut reg = Registry::new().with_policy(policy);
+    let cmds: Vec<RegisteredCommand> = vec![
+        RegisteredCommand::from_app::<game_list::GameList>(),
+        RegisteredCommand::from_app::<unpack::Unpack>(),
+        RegisteredCommand::from_app::<launch::Launch>(),
+        RegisteredCommand::from_app::<stop::Stop>(),
+        RegisteredCommand::from_app::<status::Status>(),
+    ];
+    for c in cmds {
+        let name = c.name.clone();
+        reg.register(c)
+            .unwrap_or_else(|e| panic!("注册命令 `{name}` 失败: {e}"));
+    }
+    reg
+}
+
+pub fn policy_for(backend: lilyco::Backend) -> Arc<dyn SafetyPolicy> {
+    match backend {
+        lilyco::Backend::Mcp => Arc::new(DenyElevated),
+        #[allow(unreachable_patterns)]
+        _ => Arc::new(Interactive),
+    }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).is_some_and(|argument| argument == "--native") {
+        #[cfg(all(target_os = "linux", feature = "native"))]
+        if let Err(error) = native::run(
+            args.into_iter()
+                .enumerate()
+                .filter_map(|(index, argument)| (index != 1).then_some(argument))
+                .collect(),
+        ) {
+            eprintln!("[lgame] {error}");
+            std::process::exit(1);
+        }
+        #[cfg(not(all(target_os = "linux", feature = "native")))]
+        {
+            eprintln!("[lgame] --native requires a Linux build with the native feature");
+            std::process::exit(1);
+        }
+        return;
+    }
+    let backend = lilyco::detect_registry_backend();
+    let reg = build_registry_with_policy(policy_for(backend));
+---
+//! 多命令示例：一个二进制，两个子命令（CLI 多命令 / `run_registry`）。
+//!
+//! ```bash
+//! cargo run -p lilyco-example --example multi -- --schema        # 注册表清单（Agent 可消费）
+//! cargo run -p lilyco-example --example multi -- ping --name 世界
+//! cargo run -p lilyco-example --example multi -- add --a 1 --b 2
+//! cargo run -p lilyco-example --example multi -- add --json --a 1 --b 2
+//! cargo run -p lilyco-example --example multi -- p --name hi     # 别名
+//! ```
+
+use lilyco::prelude::*;
+
+/// 打招呼
+#[derive(App)]
+#[app(name = "ping", about = "向某人问好", run = "run_ping")]
+struct Ping {
+    /// 问谁
+    #[arg(default = "world")]
+    name: String,
+}
+
+fn run_ping(app: &Ping, ctx: &Context) -> Result<serde_json::Value, AppError> {
+    let msg = format!("hello, {}", app.name);
+    ctx.done(serde_json::json!({ "msg": msg }), 0);
+    Ok(serde_json::json!({ "msg": msg }))
+}
+
+/// 加法（演示长任务进度上报）
+#[derive(App)]
+#[app(name = "add", about = "两数相加", run = "run_add")]
+struct Add {
+    /// 第一个数
+    a: f64,
+    /// 第二个数
+    b: f64,
+    /// 分步上报进度
+    #[arg(default = true)]
+    verbose: bool,
+}
+
+fn run_add(app: &Add, ctx: &Context) -> Result<serde_json::Value, AppError> {
+    if app.verbose {
+        ctx.emit(Progress::Started {
+            total: Some(2),
+            message: Some("开始计算".into()),
+        });
+        ctx.tick(1, Some(2), "读取操作数");
+        ctx.tick(2, Some(2), "求和");
+    }
+    let sum = app.a + app.b;
+    ctx.done(serde_json::json!({ "sum": sum }), 0);
+    Ok(serde_json::json!({ "sum": sum }))
+}
+
+fn main() {
+    let mut registry = Registry::new();
+    registry
+        .register(RegisteredCommand::from_app::<Ping>().alias("p"))
+        .unwrap();
+    registry
+        .register(RegisteredCommand::from_app::<Add>())
+        .unwrap();
+    lilyco::run_cli_registry("multi", registry);
+}
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && cat src/playground/moji.css | head -80; echo ---; grep -n "lilyco-theme\|--moji" src/styles.css | head -40; echo ---; ls dist-lib | head; du -sh node_modules
+.moji-guide {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--moji-sidebar) minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+
+  & nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+    padding: 20px 12px;
+    background: var(--moji-rail);
+  }
+  & nav a,
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--moji-radius);
+    cursor: pointer;
+  }
+  & nav a {
+    justify-content: flex-start;
+  }
+  & nav a:first-child {
+    color: var(--moji-muted);
+    margin-bottom: 28px;
+  }
+  & nav a:hover,
+  & button:hover {
+    background: var(--moji-hover);
+  }
+  & main {
+    width: 100%;
+    max-width: var(--moji-column);
+    margin-inline: auto;
+    padding: 56px var(--moji-gutter) 96px;
+    min-width: 0;
+  }
+  & small,
+  & p,
+  & code,
+  & .m-type {
+    color: var(--moji-muted);
+  }
+  & small {
+    display: block;
+    font-size: 13px;
+  }
+  & h1,
+  & .m-type strong {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  & h1 {
+    margin: 6px 0;
+  }
+  & h2,
+  & .m-type b {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  & section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--moji-line);
+  }
+  & section p {
+    margin: 6px 0 16px;
+  }
+---
+25:[data-lilyco-theme="moji"] {
+27:  --moji-rail: #171717;
+28:  --moji-inset: #1c1c1c;
+29:  --moji-canvas: #212121;
+30:  --moji-control: #262626;
+31:  --moji-hover: #2a2a2a;
+32:  --moji-active: #303030;
+33:  --moji-line: #3f3f3f;
+34:  --moji-muted: #b4b4b4;
+35:  --moji-text: #ececec;
+36:  --moji-column: 768px;
+37:  --moji-sidebar: 264px;
+38:  --moji-gutter: 16px;
+39:  --moji-radius: 12px;
+40:  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+41:  font-family: var(--moji-font);
+42:  background: var(--moji-canvas);
+43:  color: var(--moji-text);
+46:[data-lilyco-theme="moji"] :focus-visible {
+47:  outline: 2px solid var(--moji-text);
+51:[data-lilyco-theme="moji"][data-mode="light"] {
+53:  --moji-rail: #f5f5f5;
+54:  --moji-inset: #f8f8f8;
+55:  --moji-canvas: #ffffff;
+56:  --moji-control: #f2f2f2;
+57:  --moji-hover: #ededed;
+58:  --moji-active: #e1e1e1;
+59:  --moji-line: #cecece;
+60:  --moji-muted: #535353;
+61:  --moji-text: #191919;
+63:[data-lilyco-theme="moji"] {
+66:[data-lilyco-theme="moji"] .lyco-preferences {
+71:[data-lilyco-theme="moji"] .lyco-preferences select {
+75:  background: var(--moji-control);
+76:  color: var(--moji-text);
+77:  border: 1px solid var(--moji-muted);
+78:  border-radius: var(--moji-radius);
+82:  [data-lilyco-theme="moji"] :focus-visible { outline-color: Highlight; }
+83:  [data-lilyco-theme="moji"] [aria-pressed="true"] { border: 2px solid Highlight; }
+---
+chunk-AP7V6A6S.js
+chunk-AP7V6A6S.js.map
+chunk-Q4TGC3AZ.js
+chunk-Q4TGC3AZ.js.map
+clarity.css
+clarity.d.ts
+clarity.js
+clarity.js.map
+cowardly-witch.css
+cowardly-witch.css.map
+523M	node_modules
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite Cargo.toml
+Created file successfully: Cargo.toml
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && ls node_modules/.bin | grep -E '^(vite|tsc|tsup)$'; ls -d node_modules/@tailwindcss/vite node_modules/tailwindcss node_modules/react node_modules/react-dom node_modules/@vitejs/plugin-react node_modules/lucide-react node_modules/react-parallax-tilt 2>&1; wc -l src/components/plans.css src/components/PlanTierCard.tsx src/styles.css
+tsc
+tsup
+vite
+node_modules/lucide-react
+node_modules/react
+node_modules/react-dom
+node_modules/react-parallax-tilt
+node_modules/tailwindcss
+node_modules/@tailwindcss/vite
+node_modules/@vitejs/plugin-react
+  158 src/components/plans.css
+   77 src/components/PlanTierCard.tsx
+  695 src/styles.css
+  930 总计
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/lib.rs
+Created file successfully: src/lib.rs
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/main.rs
+Created file successfully: src/main.rs
+[0m← [0mEdit src/lib.rs
+Index: src/lib.rs
+===================================================================
+--- src/lib.rs
++++ src/lib.rs
+@@ -512,18 +512,22 @@
+ 
+     #[test]
+     fn moving_into_vacating_tail_is_allowed() {
+         let mut g = fresh(11);
+-        g.place_food(0);
++        g.place_food(g.head_cell() + 1);
+         g.start();
+-        // 2x2 loop: right -> down -> left -> up lands on the tail cell.
+-        assert!(g.set_dir(2));
++        assert_eq!(g.step(), EV_ATE); // length 4
++        g.place_food(0);
++        // 2x2 loop: up -> left -> down lands exactly on the tail cell.
++        assert!(g.set_dir(0));
+         assert_eq!(g.step(), 0);
+         assert!(g.set_dir(3));
+         assert_eq!(g.step(), 0);
+-        assert!(g.set_dir(0));
++        let tail = g.body()[(g.head_idx() as usize + 3) % CELLS];
++        assert!(g.set_dir(2));
+         assert_eq!(g.step(), 0);
+         assert_eq!(g.state(), RUNNING);
++        assert_eq!(g.head_cell(), tail);
+         check_invariants(&g);
+     }
+ 
+     #[test]
+
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; mkdir -p $TMPDIR; cd /home/lilyco/code/snake-arena/work/o01 && (time CARGO_NET_OFFLINE=true cargo test --lib 2>&1 | tail -40) > /tmp/../home/lilyco/code/snake-arena/work/o01/.cargo_lib_test.log 2>&1 &
+echo started
+started
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; mkdir -p $TMPDIR; cd /home/lilyco/code/snake-arena/work/o01 && (time CARGO_NET_OFFLINE=true cargo build --lib --release --target wasm32-unknown-unknown 2>&1 | tail -30) > .cargo_wasm.log 2>&1 &
+echo started-wasm
+started-wasm
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && sed -n 100,160p src/components/plans.css
+.ly-tier-action {
+  margin-top: 20px;
+}
+.ly-tier-action > :is(a, button) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 99px;
+  color: inherit;
+  background: transparent;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ly-tier[data-featured="true"] .ly-tier-action > :is(a, button) {
+  background: var(--moji-text, #ececec);
+  color: var(--moji-inset, #1c1c1c);
+}
+.ly-tier-action > :is(a, button):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ly-tier-action > :focus-visible {
+  outline: 2px solid var(--moji-text, #ececec);
+  outline-offset: 3px;
+}
+.ly-tier-action > button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+.ly-tier > ul {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--moji-line, #404040);
+  list-style: none;
+}
+.ly-tier li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.ly-tier li svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--moji-text, #ececec);
+}
+@container lytiers (min-width: 500px) {
+  .ly-tier-caption {
+    min-height: 3em;
+  }
+}
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && wc -l src/lib.rs src/main.rs Cargo.toml; sleep 5; tail -5 .cargo_wasm.log .cargo_lib_test.log
+608 src/lib.rs
+  169 src/main.rs
+   32 Cargo.toml
+  809 总计
+tail: 在无效的上下文中使用了选项 -- 5
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && tail -n 15 .cargo_wasm.log; echo ===; tail -n 20 .cargo_lib_test.log; echo ===; ps aux | grep -c '[c]argo'
+Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling snake-arena v0.1.0 (/home/lilyco/code/snake-arena/work/o01)
+    Finished `release` profile [optimized] target(s) in 14.33s
+[2m2026-12-18T16:27:59.428377Z[0m [33m WARN[0m [2mkache::cargo_proxy[0m[2m:[0m target liveness receipt not recorded [3merror[0m[2m=[0mworkspace changed during Cargo command
+CARGO_NET_OFFLINE=true cargo build --lib --release --target  2>&1  6.53s user 1.10s system 52% cpu 14.487 total
+tail -30  0.00s user 0.00s system 0% cpu 14.485 total
+===
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::self_collision_ends_game stdout ----
+
+thread 'tests::self_collision_ends_game' (1784138) panicked at src/lib.rs:509:9:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+
+failures:
+    tests::eating_grows_scores_and_respawns_food_on_free_cell
+    tests::self_collision_ends_game
+
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+CARGO_NET_OFFLINE=true cargo test --lib 2>&1  325.06s user 35.14s system 714% cpu 50.415 total
+tail -40  0.00s user 0.00s system 0% cpu 50.415 total
+===
+7
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && grep -n -A8 'eating_grows\|self_collision_ends' .cargo_lib_test.log | head -50
+5:test tests::eating_grows_scores_and_respawns_food_on_free_cell ... FAILED
+6-test tests::long_random_play_keeps_all_invariants ... ok
+7-test tests::pause_resume_and_restart ... ok
+8-test tests::reverse_and_invalid_directions_are_rejected ... ok
+9:test tests::self_collision_ends_game ... FAILED
+10-test tests::moving_into_vacating_tail_is_allowed ... ok
+11-test tests::step_only_moves_while_running_and_moves_one_cell ... ok
+12-test tests::speed_levels_up_every_five_foods_and_caps ... ok
+13-test tests::wall_collision_ends_game_and_ignores_further_input ... ok
+14-test tests::initial_state_is_ready_with_snake_and_food ... ok
+15-
+16-failures:
+17-
+18:---- tests::eating_grows_scores_and_respawns_food_on_free_cell stdout ----
+19-
+20:thread 'tests::eating_grows_scores_and_respawns_food_on_free_cell' (1784132) panicked at src/lib.rs:469:9:
+21-assertion `left == right` failed
+22-  left: 0
+23- right: 1
+24-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+25-
+26:---- tests::self_collision_ends_game stdout ----
+27-
+28:thread 'tests::self_collision_ends_game' (1784138) panicked at src/lib.rs:509:9:
+29-assertion `left == right` failed
+30-  left: 0
+31- right: 2
+32-
+33-
+34-failures:
+35:    tests::eating_grows_scores_and_respawns_food_on_free_cell
+36:    tests::self_collision_ends_game
+37-
+38-test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+39-
+40-error: test failed, to rerun pass `--lib`
+41-CARGO_NET_OFFLINE=true cargo test --lib 2>&1  325.06s user 35.14s system 714% cpu 50.415 total
+42-tail -40  0.00s user 0.00s system 0% cpu 50.415 total
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mEdit src/lib.rs
+Index: src/lib.rs
+===================================================================
+--- src/lib.rs
++++ src/lib.rs
+@@ -461,8 +461,9 @@
+ 
+     #[test]
+     fn eating_grows_scores_and_respawns_food_on_free_cell() {
+         let mut g = fresh(9);
++        g.start();
+         let head = g.head_cell();
+         let target = head + 1;
+         g.place_food(target);
+         let ev = g.step();
+
+[0m← [0mEdit src/lib.rs
+Index: src/lib.rs
+===================================================================
+--- src/lib.rs
++++ src/lib.rs
+@@ -499,17 +499,22 @@
+ 
+     #[test]
+     fn self_collision_ends_game() {
+         let mut g = fresh(5);
+-        g.place_food(0);
+         g.start();
++        g.place_food(g.head_cell() + 1);
++        assert_eq!(g.step(), EV_ATE);
++        g.place_food(g.head_cell() + 1);
++        assert_eq!(g.step(), EV_ATE); // length 5, heading right along row 12
++        g.place_food(0);
+         assert!(g.set_dir(0)); // up
+         assert_eq!(g.step(), 0);
+         assert!(g.set_dir(3)); // left
+         assert_eq!(g.step(), 0);
+         assert!(g.set_dir(2)); // down into own body
+         assert_eq!(g.step(), EV_DIED);
+         assert_eq!(g.state(), OVER);
++        assert!(!g.set_dir(0));
+     }
+ 
+     #[test]
+     fn moving_into_vacating_tail_is_allowed() {
+
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (CARGO_NET_OFFLINE=true cargo test 2>&1 | tail -40) > .cargo_test.log 2>&1 &
+echo started
+started
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/package.json
+Created file successfully: src/web/package.json
+[0m← [0mWrite src/web/tsconfig.json
+Created file successfully: src/web/tsconfig.json
+[0m← [0mWrite src/web/index.html
+Created file successfully: src/web/index.html
+[0m← [0mWrite src/web/vite.config.ts
+Created file successfully: src/web/vite.config.ts
+[0m← [0mWrite src/web/src/engine.ts
+Created file successfully: src/web/src/engine.ts
+[0m← [0mWrite src/web/src/storage.ts
+Created file successfully: src/web/src/storage.ts
+[0m$ [0mmkdir -p /home/lilyco/code/snake-arena/work/o01/src/web/src/components /home/lilyco/code/snake-arena/work/o01/src/web/public && ln -sfn /home/lilyco/code/lilyco-ui/web/node_modules /home/lilyco/code/snake-arena/work/o01/src/web/node_modules && ls -la /home/lilyco/code/snake-arena/work/o01/src/web/node_modules/.bin/vite
+lrwxrwxrwx 1 lilyco lilyco 19 12月17日 10:42 /home/lilyco/code/snake-arena/work/o01/src/web/node_modules/.bin/vite -> ../vite/bin/vite.js
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/plans.css
+Created file successfully: src/web/src/plans.css
+[0m$ [0mcp /home/lilyco/code/lilyco-ui/web/src/components/PlanTierCard.tsx /home/lilyco/code/snake-arena/work/o01/src/web/src/components/PlanTierCard.tsx && head -3 /home/lilyco/code/snake-arena/work/o01/src/web/src/components/PlanTierCard.tsx; tail -n 5 /home/lilyco/code/snake-arena/work/o01/.cargo_test.log
+import type { ReactNode } from "react";
+
+export interface PlanTierCardProps {
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && grep -E 'test result|FAILED|error|Finished|real' .cargo_test.log | head -20
+Finished `test` profile [optimized + debuginfo] target(s) in 7.11s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && cp target/wasm32-unknown-unknown/release/snake_core.wasm src/web/public/snake_core.wasm && node -e '
+const fs=require("fs");const m=new WebAssembly.Module(fs.readFileSync("src/web/public/snake_core.wasm"));
+console.log(WebAssembly.Module.exports(m).map(e=>e.name+":"+e.kind).join(" "));
+const i=new WebAssembly.Instance(m,{});const e=i.exports;e.snake_init(7);console.log("state",e.snake_state(),"score",e.snake_score(),"speed",e.snake_speed_ms(),"food",e.snake_food(),"len",e.snake_len(),"head",e.snake_head_idx());
+const b=new Uint16Array(e.memory.buffer,e.snake_body_ptr(),e.snake_body_cap());console.log("body",b[e.snake_head_idx()],b[(e.snake_head_idx()+1)%576],b[(e.snake_head_idx()+2)%576]);
+e.snake_start();console.log("start",e.snake_start(),"step",e.snake_step(),"head",e.snake_head_idx());' 2>&1 | head -20; echo ===; cargo run -q -- sim --seed 7 --ticks 400 2>&1 | tail -5
+memory:memory snake_body_cap:function snake_body_ptr:function snake_dir:function snake_eaten:function snake_food:function snake_head_idx:function snake_init:function snake_len:function snake_level:function snake_restart:function snake_score:function snake_set_dir:function snake_speed_ms:function snake_start:function snake_state:function snake_step:function snake_ticks:function snake_toggle_pause:function
+state 0 score 0 speed 150 food 537 len 3 head 0
+body 300 299 298
+start 1 step 0 head 575
+===
+  "speed_ms": 90,
+  "state": 1,
+  "ticks": 400
+}
+  Done in 0ms
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/render.ts
+Created file successfully: src/web/src/render.ts
+[0m← [0mWrite src/web/src/App.tsx
+Created file successfully: src/web/src/App.tsx
+[0m← [0mWrite src/web/src/main.tsx
+Created file successfully: src/web/src/main.tsx
+[0m← [0mWrite src/web/src/styles.css
+Created file successfully: src/web/src/styles.css
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01/src/web && npm run build 2>&1 | tail -30
+npm notice run snake-arena-web@0.1.0 build
+npm notice run tsc --noEmit && vite build
+vite v6.4.6 building for production...
+transforming...
+✓ 3 modules transformed.
+✗ Build failed in 249ms
+error during build:
+[@tailwindcss/vite:generate:build] Unterminated string: 's PlanTierCard styles (src/components/plans.css),'
+file: /home/lilyco/code/snake-arena/work/o01/src/web/src/plans.css
+    at Br (file:///home/lilyco/code/lilyco-ui/web/node_modules/tailwindcss/dist/lib.mjs:3:7449)
+    at $e (file:///home/lilyco/code/lilyco-ui/web/node_modules/tailwindcss/dist/lib.mjs:3:3551)
+    at nc (file:///home/lilyco/code/lilyco-ui/web/node_modules/tailwindcss/dist/lib.mjs:38:1365)
+    at wu (file:///home/lilyco/code/lilyco-ui/web/node_modules/@tailwindcss/node/dist/index.mjs:10:3598)
+    at E.generate (file:///home/lilyco/code/lilyco-ui/web/node_modules/@tailwindcss/vite/dist/index.mjs:1:4912)
+    at Object.handler (file:///home/lilyco/code/lilyco-ui/web/node_modules/@tailwindcss/vite/dist/index.mjs:1:3618)
+    at Object.handler (file:///home/lilyco/code/lilyco-ui/web/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:46861:15)
+    at file:///home/lilyco/code/lilyco-ui/web/node_modules/rollup/dist/es/shared/node-entry.js:24926:40
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mEdit src/web/src/plans.css
+Index: src/web/src/plans.css
+===================================================================
+--- src/web/src/plans.css
++++ src/web/src/plans.css
+@@ -1,6 +1,6 @@
+-// Minimal subset of lilyco-ui's PlanTierCard styles (src/components/plans.css),
+-// trimmed to the rules Snake Arena actually renders. Design tokens are moji.
++/* Minimal subset of lilyco-ui's PlanTierCard styles, trimmed to the rules
++   Snake Arena renders. Design tokens are moji. */
+ .ly-tier {
+   box-sizing: border-box;
+   padding: clamp(18px, 2.7cqi, 24px);
+   min-width: 0;
+
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01/src/web && npm run build 2>&1 | tail -25
+npm notice run snake-arena-web@0.1.0 build
+npm notice run tsc --noEmit && vite build
+vite v6.4.6 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/web/index.html                   0.52 kB │ gzip:  0.36 kB
+../../dist/web/assets/index-B_cQJkg_.css   13.71 kB │ gzip:  3.99 kB
+../../dist/web/assets/index-DcBWgGPs.js   237.56 kB │ gzip: 75.92 kB
+✓ built in 962ms
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && ls -la dist/web dist/web/assets && wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/*.ts src/web/*.json src/web/index.html src/web/package.json Cargo.toml | tail -25
+dist/web:
+总计 28
+drwxr-xr-x 1 lilyco lilyco    62 12月19日 00:31 .
+drwxr-xr-x 1 lilyco lilyco     6 12月19日 00:31 ..
+drwxr-xr-x 1 lilyco lilyco    70 12月19日 00:31 assets
+-rw-r--r-- 1 lilyco lilyco   518 12月19日 00:31 index.html
+-rwxr-xr-x 1 lilyco lilyco 23991 12月19日 00:31 snake_core.wasm
+
+dist/web/assets:
+总计 248
+drwxr-xr-x 1 lilyco lilyco     70 12月19日 00:31 .
+drwxr-xr-x 1 lilyco lilyco     62 12月19日 00:31 ..
+-rw-r--r-- 1 lilyco lilyco  13708 12月19日 00:31 index-B_cQJkg_.css
+-rw-r--r-- 1 lilyco lilyco 237563 12月19日 00:31 index-DcBWgGPs.js
+  614 src/lib.rs
+  169 src/main.rs
+   74 src/web/src/engine.ts
+  202 src/web/src/render.ts
+   35 src/web/src/storage.ts
+  373 src/web/src/App.tsx
+    7 src/web/src/main.tsx
+   98 src/web/src/plans.css
+  184 src/web/src/styles.css
+   77 src/web/src/components/PlanTierCard.tsx
+   16 src/web/vite.config.ts
+   24 src/web/package.json
+   18 src/web/tsconfig.json
+   13 src/web/index.html
+   24 src/web/package.json
+   32 Cargo.toml
+ 1960 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && awk '/#\[cfg\(test\)\]/{print NR; exit}' src/lib.rs; grep -c '^$' src/lib.rs src/main.rs src/web/src/App.tsx src/web/src/render.ts src/web/src/styles.css
+313
+src/lib.rs:48
+src/main.rs:9
+src/web/src/App.tsx:23
+src/web/src/render.ts:11
+src/web/src/styles.css:8
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/lib.rs
+Wrote file successfully: src/lib.rs
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/main.rs
+Wrote file successfully: src/main.rs
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/App.tsx
+Wrote file successfully: src/web/src/App.tsx
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/render.ts
+Wrote file successfully: src/web/src/render.ts
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/styles.css
+Wrote file successfully: src/web/src/styles.css
+[0m← [0mWrite src/web/src/plans.css
+Wrote file successfully: src/web/src/plans.css
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite src/web/src/components/PlanTierCard.tsx
+Wrote file successfully: src/web/src/components/PlanTierCard.tsx
+[0m← [0mWrite src/web/src/engine.ts
+Wrote file successfully: src/web/src/engine.ts
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/vite.config.ts src/web/tsconfig.json src/web/index.html src/web/package.json Cargo.toml | tail -20; echo ===; cd src/web && npm run build 2>&1 | tail -12
+486 src/lib.rs
+  139 src/main.rs
+   69 src/web/src/engine.ts
+  175 src/web/src/render.ts
+   35 src/web/src/storage.ts
+  329 src/web/src/App.tsx
+    7 src/web/src/main.tsx
+   35 src/web/src/plans.css
+  102 src/web/src/styles.css
+   40 src/web/src/components/PlanTierCard.tsx
+   16 src/web/vite.config.ts
+   18 src/web/tsconfig.json
+   13 src/web/index.html
+   24 src/web/package.json
+   32 Cargo.toml
+ 1520 总计
+===
+npm notice run snake-arena-web@0.1.0 build
+npm notice run tsc --noEmit && vite build
+vite v6.4.6 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/web/index.html                   0.52 kB │ gzip:  0.36 kB
+../../dist/web/assets/index-DU352yyN.css   13.79 kB │ gzip:  4.00 kB
+../../dist/web/assets/index-XZtX8dPG.js   237.52 kB │ gzip: 75.89 kB
+✓ built in 1.04s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && python3 - <<'EOF'
+import re
+p='src/web/src/App.tsx'
+s=open(p).read()
+# compact action callbacks
+s=s.replace('''  const start = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0;
+    e.start();
+    sync(true);
+  }, [sync]);
+
+  const togglePause = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0;
+    e.togglePause();
+    sync(true);
+  }, [sync]);
+
+  const restart = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0;
+    e.restart(newSeed());
+    e.start();
+    sync(true);
+  }, [sync]);
+
+  const onPrimary = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    const st = e.state();
+    if (st === READY) start();
+    else if (st === RUNNING || st === PAUSED) togglePause();
+    else restart();
+  }, [start, togglePause, restart]);
+''','''  const start = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0; e.start(); sync(true);
+  }, [sync]);
+  const togglePause = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0; e.togglePause(); sync(true);
+  }, [sync]);
+  const restart = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    accRef.current = 0; e.restart(newSeed()); e.start(); sync(true);
+  }, [sync]);
+  const onPrimary = useCallback(() => {
+    const e = engineRef.current;
+    if (!e) return;
+    const st = e.state();
+    if (st === READY) start();
+    else if (st === RUNNING || st === PAUSED) togglePause();
+    else restart();
+  }, [start, togglePause, restart]);
+''')
+# compact inputDir
+s=s.replace('''    if (st === READY) {
+      e.setDir(dir);
+      accRef.current = 0;
+      e.start();
+      sync(true);
+    } else if (st === RUNNING) {
+      e.setDir(dir);
+    }
+''','''    if (st === READY) { e.setDir(dir); accRef.current = 0; e.start(); sync(true); }
+    else if (st === RUNNING) { e.setDir(dir); }
+''')
+# compact autoPause
+s=s.replace('''      if (e && e.state() === RUNNING) {
+        accRef.current = 0;
+        e.togglePause();
+        sync(true);
+      }
+''','''      if (e && e.state() === RUNNING) { accRef.current = 0; e.togglePause(); sync(true); }
+''')
+# compact hud interface
+s=s.replace('''interface Hud {
+  state: number; score: number; high: number;
+  level: number; len: number; eaten: number; speed: number;
+}
+''','''interface Hud { state: number; score: number; high: number; level: number; len: number; eaten: number; speed: number }
+''')
+# collapse blank line between useCallbacks/effects
+s=s.replace('\n\n  const ', '\n  const ').replace('\n\n  useEffect', '\n  useEffect').replace('\n\n  // ', '\n  // ')
+open(p,'w').write(s)
+
+p='src/web/src/render.ts'
+s=open(p).read()
+s=s.replace('\n\nfunction rrect', '\nfunction rrect').replace('\n\nfunction sprite', '\nsprite_placeholder' if False else '\nfunction sprite')
+open(p,'w').write(s)
+EOF
+wc -l src/web/src/App.tsx src/web/src/render.ts
+298 src/web/src/App.tsx
+  173 src/web/src/render.ts
+  471 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mls ~/.cache/ms-playwright 2>/dev/null; which chromium chromium-browser google-chrome 2>/dev/null; ls /home/lilyco/code/lilyco-ui/web/node_modules/playwright-core/.local-browsers 2>/dev/null; find / -maxdepth 4 -name 'chrome' -type f 2>/dev/null | head -5
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013
+/usr/bin/chromium
+chromium-browser not found
+google-chrome not found
+/opt/google/chrome/chrome
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (CARGO_NET_OFFLINE=true cargo test 2>&1 | tail -25) > .cargo_test.log 2>&1; grep -E 'test result|FAILED|error|warning: unused|Finished' .cargo_test.log | head -20
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01/src/web && npm run build 2>&1 | tail -8; ls -la ../../dist/web; cd ../.. && wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/vite.config.ts src/web/tsconfig.json src/web/index.html src/web/package.json Cargo.toml | tail -1
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+../../dist/web/index.html                   0.52 kB │ gzip:  0.36 kB
+../../dist/web/assets/index-DU352yyN.css   13.79 kB │ gzip:  4.00 kB
+../../dist/web/assets/index-XZtX8dPG.js   237.52 kB │ gzip: 75.89 kB
+✓ built in 1.05s
+总计 28
+drwxr-xr-x 1 lilyco lilyco    62 12月19日 00:34 .
+drwxr-xr-x 1 lilyco lilyco     6 12月19日 00:31 ..
+drwxr-xr-x 1 lilyco lilyco    70 12月19日 00:34 assets
+-rw-r--r-- 1 lilyco lilyco   518 12月19日 00:34 index.html
+-rwxr-xr-x 1 lilyco lilyco 23991 12月19日 00:34 snake_core.wasm
+ 1487 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && ls target/debug/snake-arena 2>/dev/null; CARGO_NET_OFFLINE=true cargo build 2>&1 | tail -3; ls -la target/debug/snake-arena
+target/debug/snake-arena
+warning: `snake-arena` (lib) generated 1 warning (run `cargo fix --lib -p snake-arena` to apply 1 suggestion)
+   Compiling snake-arena v0.1.0 (/home/lilyco/code/snake-arena/work/o01)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 2.36s
+-rwxr-xr-x 2 lilyco lilyco 148143176 12月19日 00:34 target/debug/snake-arena
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && touch src/lib.rs && CARGO_NET_OFFLINE=true cargo build --lib 2>&1 | grep -A8 warning | head -20
+warning: unused import: `core::cell::UnsafeCell`
+  --> src/lib.rs:11:5
+   |
+11 | use core::cell::UnsafeCell;
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `snake-arena` (lib) generated 1 warning (run `cargo fix --lib -p snake-arena` to apply 1 suggestion)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.54s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && mkdir -p .lyco-tmp && (target/debug/snake-arena serve --port 8765 > .lyco-tmp/server.log 2>&1 &) ; sleep 1; curl -sI http://127.0.0.1:8765/ | head -5; curl -sI http://127.0.0.1:8765/snake_core.wasm | head -5; cat .lyco-tmp/server.log
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'
+Content-Type: text/html; charset=utf-8
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Fri, 18 Dec 2026 16:34:34 GMT
+Content-Length: 19
+  Error: 执行失败: bind 127.0.0.1:8765: Address already in use (os error 98)
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (target/debug/snake-arena serve --port 41873 > .lyco-tmp/server.log 2>&1 &) ; sleep 1; cat .lyco-tmp/server.log; curl -sI http://127.0.0.1:41873/ | head -4; curl -sI http://127.0.0.1:41873/snake_core.wasm | grep -i -E 'HTTP|content-type'
+Snake Arena: http://127.0.0.1:41873
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+cache-control: no-cache
+content-length: 518
+HTTP/1.1 200 OK
+content-type: application/wasm
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite .lyco-tmp/smoke.mjs
+Created file successfully: .lyco-tmp/smoke.mjs
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && node .lyco-tmp/smoke.mjs 2>&1 | tail -40
+FAIL no page errors (main) Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS 22/23
+[
+  {
+    "name": "no page errors (main)",
+    "pass": false,
+    "extra": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  }
+]
+> snake-builder · deepseek-v4.1-flash
+[0m→ [0mRead .lyco-tmp/desktop-running.png 
+> snake-builder · deepseek-v4.1-flash
+[0m→ [0mRead .lyco-tmp/mobile.png 
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && python3 - <<'EOF'
+p='src/lib.rs'
+s=open(p).read()
+s=s.replace('use core::cell::UnsafeCell;\n\n','')
+s=s.replace('/// Board width in cells.\npub const W: usize = 24;','/// Board width in cells.\npub const W: usize = 20;')
+s=s.replace('/// Board height in cells.\npub const H: usize = 24;','/// Board height in cells.\npub const H: usize = 20;')
+s=s.replace('    len: u16,\n    food: i16,','    len: u16,\n    prev_tail: u16,\n    food: i16,')
+s=s.replace('free_len: 0, head_idx: 0, len: 0, food: NO_FOOD, rng: 1, dir: 1,','free_len: 0, head_idx: 0, len: 0, prev_tail: 0, food: NO_FOOD, rng: 1, dir: 1,')
+s=s.replace('''        self.len = 3;
+        self.spawn_food();''','''        self.len = 3;
+        self.prev_tail = self.body[2];
+        self.spawn_food();''')
+s=s.replace('''        if !grows { self.release(tail_cell as usize); }
+        self.occupy(new_cell as usize);''','''        self.prev_tail = tail_cell;
+        if !grows { self.release(tail_cell as usize); }
+        self.occupy(new_cell as usize);''')
+s=s.replace('''    #[inline] pub fn head_idx(&self) -> u16 { self.head_idx }''','''    #[inline] pub fn head_idx(&self) -> u16 { self.head_idx }
+    /** Tail cell before the latest step (render interpolation hint). */
+    #[inline] pub fn prev_tail(&self) -> u16 { self.prev_tail }''')
+s=s.replace('''mod bridge {
+    use super::*;
+    struct Global''','''mod bridge {
+    use super::*;
+    use core::cell::UnsafeCell;
+    struct Global''')
+s=s.replace('''    #[no_mangle] pub extern "C" fn snake_head_idx() -> u16 { game().head_idx() }''','''    #[no_mangle] pub extern "C" fn snake_head_idx() -> u16 { game().head_idx() }
+    #[no_mangle] pub extern "C" fn snake_prev_tail() -> u16 { game().prev_tail() }''')
+s=s.replace('assert_eq!(g.step(), EV_ATE); // length 5 heading right along row 12','assert_eq!(g.step(), EV_ATE); // length 5 heading right')
+open(p,'w').write(s)
+
+p='src/web/src/engine.ts'
+s=open(p).read()
+s=s.replace('  snake_head_idx(): number;\n','  snake_head_idx(): number;\n  snake_prev_tail(): number;\n')
+s=s.replace('  headIdx(): number { return this.ex.snake_head_idx(); }\n','  headIdx(): number { return this.ex.snake_head_idx(); }\n  prevTail(): number { return this.ex.snake_prev_tail(); }\n')
+open(p,'w').write(s)
+
+p='src/web/src/render.ts'
+s=open(p).read()
+s=s.replace('export const GRID = 24;','export const GRID = 20;')
+s=s.replace('''    if (f < 1 && i + 1 < len) {
+      const prev = body[(headIdx + i + 1) % cap];
+      const qx = prev % GRID, qy = (prev / GRID) | 0;
+      x = qx + (x - qx) * f;
+      y = qy + (y - qy) * f;
+    }''','''    if (f < 1) {
+      const prev = i + 1 < len ? body[(headIdx + i + 1) % cap] : e.prevTail();
+      const qx = prev % GRID, qy = (prev / GRID) | 0;
+      x = qx + (x - qx) * f;
+      y = qy + (y - qy) * f;
+    }''')
+open(p,'w').write(s)
+
+p='src/web/index.html'
+s=open(p).read()
+s=s.replace('    <title>Snake Arena · 贪吃蛇竞技场</title>','    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 16 16\'%3E%3Crect width=\'16\' height=\'16\' rx=\'4\' fill=\'%2310b981\'/%3E%3Ccircle cx=\'10\' cy=\'6\' r=\'2\' fill=\'%23052e16\'/%3E%3C/svg%3E" />\n    <title>Snake Arena · 贪吃蛇竞技场</title>')
+open(p,'w').write(s)
+EOF
+grep -n "GRID\|prev_tail\|W: usize" src/lib.rs src/web/src/render.ts | head -15
+src/lib.rs:12:pub const W: usize = 20;
+src/lib.rs:58:    prev_tail: u16,
+src/lib.rs:73:        free_len: 0, head_idx: 0, len: 0, prev_tail: 0, food: NO_FOOD, rng: 1, dir: 1,
+src/lib.rs:102:        self.prev_tail = self.body[2];
+src/lib.rs:200:        self.prev_tail = tail_cell;
+src/lib.rs:229:    #[inline] pub fn prev_tail(&self) -> u16 { self.prev_tail }
+src/lib.rs:293:    #[no_mangle] pub extern "C" fn snake_prev_tail() -> u16 { game().prev_tail() }
+src/web/src/render.ts:4:export const GRID = 20;
+src/web/src/render.ts:39:  const [bg, b] = sprite(c * GRID);
+src/web/src/render.ts:41:  b.fillRect(0, 0, c * GRID, c * GRID);
+src/web/src/render.ts:43:  for (let y = 0; y < GRID; y++) {
+src/web/src/render.ts:44:    for (let x = y & 1; x < GRID; x += 2) b.fillRect(x * c, y * c, c, c);
+src/web/src/render.ts:49:  for (let i = 1; i < GRID; i++) {
+src/web/src/render.ts:51:    b.moveTo(p, 0); b.lineTo(p, GRID * c);
+src/web/src/render.ts:52:    b.moveTo(0, p); b.lineTo(GRID * c, p);
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && CARGO_NET_OFFLINE=true cargo build --lib --release --target wasm32-unknown-unknown 2>&1 | tail -3 && cp target/wasm32-unknown-unknown/release/snake_core.wasm src/web/public/snake_core.wasm && CARGO_NET_OFFLINE=true cargo build 2>&1 | grep -E 'warning|error|Finished' | head; cargo test 2>&1 | grep -E 'test result|FAILED|error' | head
+Compiling snake-arena v0.1.0 (/home/lilyco/code/snake-arena/work/o01)
+    Finished `release` profile [optimized] target(s) in 0.94s
+    Finished `dev` profile [optimized + debuginfo] target(s) in 3.37s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (cd src/web && npm run build 2>&1 | tail -4); pkill -f 'target/debug/snake-arena serve --port 41873' 2>/dev/null; sleep 0.3; (target/debug/snake-arena serve --port 41873 > .lyco-tmp/server.log 2>&1 &); sleep 0.8; curl -sI http://127.0.0.1:41873/snake_core.wasm | head -2; node .lyco-tmp/smoke.mjs 2>&1 | tail -12
+../../dist/web/index.html                   0.75 kB │ gzip:  0.50 kB
+../../dist/web/assets/index-DU352yyN.css   13.79 kB │ gzip:  4.00 kB
+../../dist/web/assets/index-D_sYk55q.js   237.57 kB │ gzip: 75.91 kB
+✓ built in 1.10s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (ps aux | grep '[s]nake-arena serve' | awk '{print $2}' | xargs -r kill) 2>/dev/null; sleep 0.3; (target/debug/snake-arena serve --port 41873 > .lyco-tmp/server.log 2>&1 & echo $! > .lyco-tmp/server.pid); sleep 0.8; curl -sI http://127.0.0.1:41873/snake_core.wasm | head -2
+(no output)
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && (nohup ./target/debug/snake-arena serve --port 41874 > .lyco-tmp/server.log 2>&1 & echo $! > .lyco-tmp/server.pid); sleep 0.8; cat .lyco-tmp/server.log; curl -sI http://127.0.0.1:41874/snake_core.wasm | head -2; sed -i 's/41873/41874/' .lyco-tmp/smoke.mjs; node .lyco-tmp/smoke.mjs 2>&1 | tail -12
+Snake Arena: http://127.0.0.1:41874
+HTTP/1.1 200 OK
+content-type: application/wasm
+PASS 23/23
+> snake-builder · deepseek-v4.1-flash
+[0m→ [0mRead .lyco-tmp/desktop-running.png 
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/vite.config.ts src/web/tsconfig.json src/web/index.html src/web/package.json Cargo.toml | tail -18
+491 src/lib.rs
+  139 src/main.rs
+   71 src/web/src/engine.ts
+  173 src/web/src/render.ts
+   35 src/web/src/storage.ts
+  298 src/web/src/App.tsx
+    7 src/web/src/main.tsx
+   35 src/web/src/plans.css
+  102 src/web/src/styles.css
+   40 src/web/src/components/PlanTierCard.tsx
+   16 src/web/vite.config.ts
+   18 src/web/tsconfig.json
+   14 src/web/index.html
+   24 src/web/package.json
+   32 Cargo.toml
+ 1495 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && python3 - <<'EOF'
+p='src/lib.rs'
+s=open(p).read()
+s=s.replace('''    /// Invariants that must hold after every operation.
+    fn check_invariants(g: &Game) {
+        let occupied = g.occ.iter().filter(|&&o| o != 0).count();
+        assert_eq!(occupied, g.len as usize, "occ count == len");
+        assert_eq!(g.free_len as usize + occupied, CELLS, "free + occupied == cells");
+        let mut seen = [false; CELLS];
+        for i in 0..g.len as usize {
+            let cell = g.body[(g.head_idx as usize + i) % CELLS] as usize;
+            assert!(cell < CELLS, "cell in range");
+            assert!(!seen[cell], "body cells unique");
+            assert_eq!(g.occ[cell], 1, "body cell occupied");
+            seen[cell] = true;
+        }
+        let mut free_seen = [false; CELLS];
+        for i in 0..g.free_len as usize {
+            let cell = g.free[i] as usize;
+            assert!(cell < CELLS);
+            assert!(!free_seen[cell], "free list unique");
+            free_seen[cell] = true;
+            assert_eq!(g.occ[cell], 0, "free cell not occupied");
+            assert_eq!(g.free_pos[cell] as usize, i, "free_pos matches free");
+        }
+        if g.food >= 0 { assert!(!g.is_occupied(g.food as u16), "food never on snake"); }
+    }
+''','''    /// Invariants that must hold after every operation.
+    fn check_invariants(g: &Game) {
+        let occupied = g.occ.iter().filter(|&&o| o != 0).count();
+        assert_eq!((occupied, g.free_len as usize + occupied), (g.len as usize, CELLS));
+        let mut seen = [false; CELLS];
+        for i in 0..g.len as usize {
+            let cell = g.body[(g.head_idx as usize + i) % CELLS] as usize;
+            assert!(cell < CELLS && !seen[cell] && g.occ[cell] == 1, "body ring valid");
+            seen[cell] = true;
+        }
+        let mut free_seen = [false; CELLS];
+        for i in 0..g.free_len as usize {
+            let cell = g.free[i] as usize;
+            assert!(cell < CELLS && !free_seen[cell] && g.occ[cell] == 0, "free list valid");
+            assert_eq!(g.free_pos[cell] as usize, i, "free_pos matches free");
+            free_seen[cell] = true;
+        }
+        if g.food >= 0 { assert!(!g.is_occupied(g.food as u16), "food never on snake"); }
+    }
+''')
+# compact some tests slightly
+s=s.replace('''        let mut rng = 0x1234_5678u32;
+        let mut max_len = g.len();
+        for _ in 0..2000 {
+            if g.state() != RUNNING { break; }
+            rng = xorshift(rng);
+            let _ = g.set_dir((rng & 3) as u8);
+            g.step();
+            max_len = max_len.max(g.len());
+            check_invariants(&g);
+        }
+        assert!(max_len >= 3);''','''        let (mut rng, mut max_len) = (0x1234_5678u32, g.len());
+        for _ in 0..2000 {
+            if g.state() != RUNNING { break; }
+            rng = xorshift(rng);
+            let _ = g.set_dir((rng & 3) as u8);
+            g.step();
+            max_len = max_len.max(g.len());
+            check_invariants(&g);
+        }
+        assert!(max_len >= 3);''')
+s=s.replace('''        let (cx, cy) = (W as u16 / 2, H as u16 / 2);
+        for i in 0..3u16 {
+            let cell = (cy * W as u16 + cx - i) as usize;
+            self.body[i as usize] = cell as u16;
+            self.occupy(cell);
+        }
+        self.len = 3;
+        self.prev_tail = self.body[2];''','''        let (cx, cy) = ((W / 2) as u16, (H / 2) as u16);
+        for i in 0..3u16 {
+            let cell = (cy * W as u16 + cx - i) as usize;
+            self.body[i as usize] = cell as u16;
+            self.occupy(cell);
+        }
+        self.len = 3;
+        self.prev_tail = self.body[2];''')
+open(p,'w').write(s)
+
+p='src/web/src/render.ts'
+s=open(p).read()
+s=s.replace('''  return { canvas, ctx, cell: 0, dpr: 0, head: [blank, blank, blank, blank],
+    bodyA: blank, bodyB: blank, food: blank, bg: blank };''','''  return { canvas, ctx, cell: 0, dpr: 0, head: [blank, blank, blank, blank], bodyA: blank, bodyB: blank, food: blank, bg: blank };''')
+s=s.replace('''  r.cell = cell;
+  r.dpr = dpr;
+  r.canvas.width = cell * GRID;
+  r.canvas.height = cell * GRID;
+  buildSprites(r);''','''  r.cell = cell; r.dpr = dpr;
+  r.canvas.width = cell * GRID; r.canvas.height = cell * GRID;
+  buildSprites(r);''')
+s=s.replace('''  const body = e.bodyView();
+  const cap = body.length;
+  const headIdx = e.headIdx();
+  const len = Math.min(e.len(), cap);
+  const food = e.food();''','''  const body = e.bodyView(), cap = body.length, headIdx = e.headIdx();
+  const len = Math.min(e.len(), cap), food = e.food();''')
+s=s.replace('''      const qx = prev % GRID, qy = (prev / GRID) | 0;
+      x = qx + (x - qx) * f;
+      y = qy + (y - qy) * f;''','''      const qx = prev % GRID, qy = (prev / GRID) | 0;
+      x = qx + (x - qx) * f; y = qy + (y - qy) * f;''')
+open(p,'w').write(s)
+
+p='src/web/src/App.tsx'
+s=open(p).read()
+s=s.replace('''  const [hud, setHud] = useState<Hud>(INITIAL_HUD);
+  const [error, setError] = useState<string | null>(null);
+''','''  const [hud, setHud] = useState<Hud>(INITIAL_HUD);
+  const [error, setError] = useState<string | null>(null);
+''')
+s=s.replace('''    const prev = hudRef.current;
+    const next: Hud = { state: e.state(), score, high: highRef.current, level: e.level(),
+      len: e.len(), eaten: e.eaten(), speed: e.speedMs() };
+    const changed = force || next.state !== prev.state || next.score !== prev.score
+      || next.high !== prev.high || next.len !== prev.len || next.level !== prev.level;
+    if (changed) {
+      hudRef.current = next;
+      setHud(next);
+    }''','''    const prev = hudRef.current;
+    const next: Hud = { state: e.state(), score, high: highRef.current, level: e.level(), len: e.len(), eaten: e.eaten(), speed: e.speedMs() };
+    const changed = force || next.state !== prev.state || next.score !== prev.score || next.high !== prev.high || next.len !== prev.len || next.level !== prev.level;
+    if (changed) { hudRef.current = next; setHud(next); }''')
+s=s.replace('''      .catch((err: unknown) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      engineRef.current = null;
+      rendererRef.current = null;
+    };''','''      .catch((err: unknown) => { if (!cancelled) setError(err instanceof Error ? err.message : String(err)); });
+    return () => { cancelled = true; cancelAnimationFrame(raf); engineRef.current = null; rendererRef.current = null; };''')
+s=s.replace('''      if (st === READY) start();
+    else if (st === RUNNING || st === PAUSED) togglePause();
+    else restart();''','''      if (st === READY) start();
+    else if (st === RUNNING || st === PAUSED) togglePause();
+    else restart();''')
+open(p,'w').write(s)
+
+p='src/web/src/styles.css'
+s=open(p).read()
+s=s.replace('''@media (prefers-reduced-motion: reduce) {
+  .board-overlay { animation: none; }
+  .dpad-btn { transition: none; }
+}''','''@media (prefers-reduced-motion: reduce) { .board-overlay { animation: none; } .dpad-btn { transition: none; } }''')
+s=s.replace('''@media (min-width: 860px) { .arena-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; } }''','''@media (min-width: 860px) { .arena-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; } }''')
+open(p,'w').write(s)
+EOF
+wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/vite.config.ts src/web/tsconfig.json src/web/index.html src/web/package.json Cargo.toml | tail -1
+1467 总计
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && python3 - <<'EOF'
+p='src/lib.rs'
+s=open(p).read()
+s=s.replace('''    #[test]
+    fn long_random_play_keeps_all_invariants() {''','''    #[test]
+    fn filling_last_free_cell_wins_without_food() {
+        let mut g = fresh(23);
+        g.start();
+        let target = g.head_cell() + 1;
+        g.free[0] = target;
+        g.free_pos[target as usize] = 0;
+        g.free_len = 1;
+        g.food = target as i16;
+        assert_eq!(g.step(), EV_ATE | EV_WON);
+        assert_eq!((g.state(), g.food(), g.score(), g.len()), (WON, -1, 10, 4));
+        assert_eq!(g.step(), 0);
+        assert!(!g.set_dir(0));
+    }
+
+    #[test]
+    fn long_random_play_keeps_all_invariants() {''')
+s=s.replace('''        assert!(!g.set_dir(4) && !g.set_dir(255), "out of range");''','''        assert!(!g.set_dir(4) && !g.set_dir(255), "out of range");
+        assert_eq!((g.neighbour(0, 9), g.neighbour(0, 0), g.neighbour(0, 1)), (None, None, Some(1)));''')
+open(p,'w').write(s)
+
+p='src/web/src/App.tsx'
+s=open(p).read()
+s=s.replace('''    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    swipeRef.current = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };''','''    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch { /* unsupported */ }
+    swipeRef.current = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };''')
+open(p,'w').write(s)
+EOF
+export TMPDIR=$HOME/.buildtmp/tmp; CARGO_NET_OFFLINE=true cargo test 2>&1 | grep -E 'test result|FAILED|error|warning' | head
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && kill $(cat .lyco-tmp/server.pid) 2>/dev/null; CARGO_NET_OFFLINE=true cargo build --lib --release --target wasm32-unknown-unknown 2>&1 | tail -1 && cp target/wasm32-unknown-unknown/release/snake_core.wasm src/web/public/snake_core.wasm && CARGO_NET_OFFLINE=true cargo build 2>&1 | tail -1 && (cd src/web && npm run build 2>&1 | tail -2); (nohup ./target/debug/snake-arena serve --port 41874 > .lyco-tmp/server.log 2>&1 & echo $! > .lyco-tmp/server.pid); sleep 0.8; node .lyco-tmp/smoke.mjs 2>&1 | tail -5; ./target/debug/snake-arena sim --seed 7 --ticks 800 --json | head -20
+Finished `release` profile [optimized] target(s) in 0.60s
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.21s
+../../dist/web/assets/index-CZWGZlIH.js   237.64 kB │ gzip: 75.93 kB
+✓ built in 4.82s
+PASS 23/23
+{
+  "eaten": 36,
+  "events": {
+    "ate": 36,
+    "died": 1,
+    "won": 0
+  },
+  "length": 39,
+  "level": 7,
+  "score": 360,
+  "seed": 7,
+  "speed_ms": 66,
+  "state": 3,
+  "ticks": 476
+}
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite .lyco-tmp/smoke2.mjs
+Created file successfully: .lyco-tmp/smoke2.mjs
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && node .lyco-tmp/smoke2.mjs 2>&1 | tail -15
+after click running(no overlay): true
+space on focused button -> paused: true
+space again resumes: true
+no crash after burst: true scrollY: 0
+double blur stays paused: true
+dpad hidden desktop: true
+dpad visible mobile: true
+dpad click keeps running: true
+mobile canvas dims: 360,360,356
+errors: none
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o01 && kill $(cat .lyco-tmp/server.pid) 2>/dev/null; du -sh target dist src/web/node_modules .vite-cache .lyco-tmp 2>/dev/null; ls -la
+1.2G	target
+280K	dist
+4.0K	src/web/node_modules
+848K	.lyco-tmp
+总计 76
+drwxr-xr-x 1 lilyco lilyco   214 12月19日 00:34 .
+drwxr-xr-x 1 lilyco lilyco    54 12月19日 00:36 ..
+-rw-r--r-- 1 lilyco lilyco  1721 12月19日 00:28 .cargo_lib_test.log
+-rw-r--r-- 1 lilyco lilyco 57264 12月19日 00:27 Cargo.lock
+-rw-r--r-- 1 lilyco lilyco  1060 12月19日 00:34 .cargo_test.log
+-rw-r--r-- 1 lilyco lilyco   683 12月19日 00:26 Cargo.toml
+-rw-r--r-- 1 lilyco lilyco   840 12月19日 00:27 .cargo_wasm.log
+drwxr-xr-x 1 lilyco lilyco     6 12月19日 00:31 dist
+drwxr-xr-x 1 lilyco lilyco   238 12月19日 00:38 .lyco-tmp
+drwxr-xr-x 1 lilyco lilyco    10 12月19日 00:23 .opencode
+drwxr-xr-x 1 lilyco lilyco    32 12月19日 00:29 src
+drwxr-xr-x 1 lilyco lilyco   124 12月19日 00:27 target
+-rw-r--r-- 1 lilyco lilyco  1794 12月19日 00:23 TASK.md
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mdf -h /home/lilyco /tmp 2>/dev/null | tail -3; cd /home/lilyco/code/snake-arena/work/o01 && cat .gitignore 2>/dev/null; git status --short 2>/dev/null | head
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  925G  888G   34G   97% /home
+tmpfs            12G  2.3G  9.1G   21% /tmp
+?? ../../README.md
+?? ../../agents/
+?? ../../docs/
+?? ../../logs/
+?? ../../scripts/
+?? ../
+> snake-builder · deepseek-v4.1-flash
+[0m← [0mWrite README.md
+Created file successfully: README.md
+[0m← [0mWrite NOTES.md
+Created file successfully: NOTES.md
+[0m← [0mWrite .gitignore
+Created file successfully: .gitignore
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/o01 && rm -rf .lyco-tmp .cargo_lib_test.log .cargo_test.log .cargo_wasm.log && wc -l NOTES.md README.md && echo --- && wc -l src/lib.rs src/main.rs src/web/src/*.ts src/web/src/*.tsx src/web/src/*.css src/web/src/components/*.tsx src/web/vite.config.ts src/web/tsconfig.json src/web/index.html src/web/package.json Cargo.toml | tail -1 && echo --- && CARGO_NET_OFFLINE=true cargo test 2>&1 | grep -E 'test result|warning|error' && (cd src/web && npm run typecheck 2>&1 | tail -2) && echo --- && ls -la . src dist/web
+14 NOTES.md
+  65 README.md
+  79 总计
+---
+ 1484 总计
+---
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+npm notice run snake-arena-web@0.1.0 typecheck
+npm notice run tsc --noEmit
+---
+.:
+总计 76
+drwxr-xr-x 1 lilyco lilyco   152 12月19日 00:39 .
+drwxr-xr-x 1 lilyco lilyco    54 12月19日 00:36 ..
+-rw-r--r-- 1 lilyco lilyco 57264 12月19日 00:27 Cargo.lock
+-rw-r--r-- 1 lilyco lilyco   683 12月19日 00:26 Cargo.toml
+drwxr-xr-x 1 lilyco lilyco     6 12月19日 00:31 dist
+-rw-r--r-- 1 lilyco lilyco    59 12月19日 00:39 .gitignore
+-rw-r--r-- 1 lilyco lilyco  2219 12月19日 00:39 NOTES.md
+drwxr-xr-x 1 lilyco lilyco    10 12月19日 00:23 .opencode
+-rw-r--r-- 1 lilyco lilyco  3486 12月19日 00:39 README.md
+drwxr-xr-x 1 lilyco lilyco    32 12月19日 00:29 src
+drwxr-xr-x 1 lilyco lilyco   124 12月19日 00:27 target
+-rw-r--r-- 1 lilyco lilyco  1794 12月19日 00:23 TASK.md
+
+dist/web:
+总计 28
+drwxr-xr-x 1 lilyco lilyco    62 12月19日 00:37 .
+drwxr-xr-x 1 lilyco lilyco     6 12月19日 00:31 ..
+drwxr-xr-x 1 lilyco lilyco    70 12月19日 00:37 assets
+-rw-r--r-- 1 lilyco lilyco   752 12月19日 00:37 index.html
+-rwxr-xr-x 1 lilyco lilyco 22835 12月19日 00:37 snake_core.wasm
+
+src:
+总计 28
+drwxr-xr-x 1 lilyco lilyco    32 12月19日 00:29 .
+drwxr-xr-x 1 lilyco lilyco   152 12月19日 00:39 ..
+-rw-r--r-- 1 lilyco lilyco 18207 12月19日 00:37 lib.rs
+-rw-r--r-- 1 lilyco lilyco  5467 12月19日 00:32 main.rs
+drwxr-xr-x 1 lilyco lilyco   140 12月19日 00:29 web
+> snake-builder · deepseek-v4.1-flash
+已完成交付，全部产出位于 `/home/lilyco/code/snake-arena/work/o01`。
+
+**实现概览**
+- **Rust 核心** `src/lib.rs`：只使用固定数组、不做堆分配；蛇身使用环形缓冲区，并配合占用图和 swap-remove 空格表，使每次移动、生成食物的时间复杂度都是 O(1)。核心还实现固定节拍的逻辑，以及分数、速度档位、暂停/重开、终点胜利和 WASM 导出桥。
+- **lilyco CLI/服务** `src/main.rs`：通过 `#[derive(App)]` 注册 `sim`（在同一个核心上运行无头自动对局）和 `serve`（提供静态前端与 WASM）。其中 `sim` 输出 JSON；`serve` 带路径遍历防护。
+- **前端** `src/web/`：使用 React 19、Tailwind v4 和 lilyco-ui（复制 `PlanTierCard`、裁剪 `plans.css`、沿用 moji 令牌）。前端以 Canvas 预渲染精灵并做段间插值，rAF 固定时间步累加器，每帧零分配；支持键盘（方向键、WASD、空格、R）、滑动与 D-pad；失焦或隐藏时自动暂停；`snake.highscore` 校验后持久化，异常时降级到内存。
+
+**验证结果**
+- `cargo test`：11 passed（移动、吃食、撞墙、自撞、尾格、反向拒绝、速度档位封顶、暂停重开、填满通关、长随机不变量）。
+- `npm run typecheck` 与 `npm run build`：通过；`dist/web` 已生成。
+- 用 Headless Chromium 做冒烟测试，23 项全部通过（开始/暂停/继续/结束重开、焦点按钮、失焦暂停、滑动、D-pad、320/390/768/1440 宽度下无横向溢出、localStorage 损坏/超大/负值/被禁用降级、资源无 404）；另测快速连按、双击失焦，无崩溃、无滚动。
+- 代码规模 1484 行（含配置与样式，≤1500）；`NOTES.md` 14 行。

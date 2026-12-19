@@ -1,0 +1,2082 @@
+[0m
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead /home/lilyco/code/snake-arena/docs/RUBRIC.md 
+[0m→ [0mRead /home/lilyco/code/snake-arena/docs/TASK.md 
+[0m$ [0mfind /home/lilyco/code/snake-arena/work/c02 -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100; echo "---"; ls -la /home/lilyco/code/snake-arena/work/c02
+/home/lilyco/code/snake-arena/work/c02/TASK.md
+/home/lilyco/code/snake-arena/work/c02/Cargo.toml
+/home/lilyco/code/snake-arena/work/c02/src/lib.rs
+/home/lilyco/code/snake-arena/work/c02/src/main.rs
+/home/lilyco/code/snake-arena/work/c02/src/game.rs
+/home/lilyco/code/snake-arena/work/c02/src/game_tests.rs
+/home/lilyco/code/snake-arena/work/c02/src/runtime.rs
+/home/lilyco/code/snake-arena/work/c02/crates/snake-wasm/Cargo.toml
+/home/lilyco/code/snake-arena/work/c02/crates/snake-wasm/src/lib.rs
+/home/lilyco/code/snake-arena/work/c02/Cargo.lock
+/home/lilyco/code/snake-arena/work/c02/scripts/build-wasm.sh
+/home/lilyco/code/snake-arena/work/c02/web/src/wasm/snake_wasm_bg.wasm
+/home/lilyco/code/snake-arena/work/c02/web/src/wasm/snake_wasm.js
+/home/lilyco/code/snake-arena/work/c02/web/src/wasm/snake_wasm.d.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/wasm/snake_wasm_bg.wasm.d.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/wasm/wasm.test.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/input.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/swipe.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/loop.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/lib.test.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/render.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/lib/storage.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/hooks/useSnakeGame.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/bun-test.d.ts
+/home/lilyco/code/snake-arena/work/c02/web/src/styles.css
+/home/lilyco/code/snake-arena/work/c02/web/src/App.tsx
+/home/lilyco/code/snake-arena/work/c02/web/src/main.tsx
+/home/lilyco/code/snake-arena/work/c02/web/package.json
+/home/lilyco/code/snake-arena/work/c02/web/bun.lock
+/home/lilyco/code/snake-arena/work/c02/web/vite.config.ts
+/home/lilyco/code/snake-arena/work/c02/web/dist/assets/snake_wasm_bg-XOtqbEke.wasm
+/home/lilyco/code/snake-arena/work/c02/web/dist/assets/snake_wasm-BfVtYLsf.js
+/home/lilyco/code/snake-arena/work/c02/web/dist/assets/index-QMnHEyZz.css
+/home/lilyco/code/snake-arena/work/c02/web/dist/assets/index-Dk4tM6hU.js
+/home/lilyco/code/snake-arena/work/c02/web/dist/assets/App-DAcuqzNt.js
+/home/lilyco/code/snake-arena/work/c02/web/dist/index.html
+/home/lilyco/code/snake-arena/work/c02/web/index.html
+/home/lilyco/code/snake-arena/work/c02/web/tsconfig.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/.cargo-lock
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/fingerprint/dep-lib-adler2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/fingerprint/lib-adler2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/fingerprint/lib-adler2.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/fingerprint/output-lib-adler2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/out/adler2-8843838981e88593.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/out/libadler2-8843838981e88593.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/adler2/8843838981e88593/out/libadler2-8843838981e88593.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/fingerprint/dep-lib-anstream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/fingerprint/lib-anstream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/fingerprint/lib-anstream.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/fingerprint/output-lib-anstream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/out/anstream-aae5e7a2354c60b7.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/out/libanstream-aae5e7a2354c60b7.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstream/aae5e7a2354c60b7/out/libanstream-aae5e7a2354c60b7.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/fingerprint/dep-lib-allocator_api2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/fingerprint/lib-allocator_api2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/fingerprint/lib-allocator_api2.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/fingerprint/output-lib-allocator_api2
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/out/allocator_api2-6b58a8d29bd1bab7.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/out/liballocator_api2-6b58a8d29bd1bab7.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/allocator-api2/6b58a8d29bd1bab7/out/liballocator_api2-6b58a8d29bd1bab7.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/fingerprint/dep-lib-anstyle
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/fingerprint/lib-anstyle
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/fingerprint/lib-anstyle.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/fingerprint/output-lib-anstyle
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/out/anstyle-daacd14f5b2ff37c.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/out/libanstyle-daacd14f5b2ff37c.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle/daacd14f5b2ff37c/out/libanstyle-daacd14f5b2ff37c.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/fingerprint/dep-lib-async_stream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/fingerprint/lib-async_stream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/fingerprint/lib-async_stream.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/fingerprint/output-lib-async_stream
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/out/async_stream-d7937f8ddfbb4d56.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/out/libasync_stream-d7937f8ddfbb4d56.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream/d7937f8ddfbb4d56/out/libasync_stream-d7937f8ddfbb4d56.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/fingerprint/dep-lib-anstyle_parse
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/fingerprint/lib-anstyle_parse
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/fingerprint/lib-anstyle_parse.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/fingerprint/output-lib-anstyle_parse
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/out/anstyle_parse-1ebb935f76982a78.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/out/libanstyle_parse-1ebb935f76982a78.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-parse/1ebb935f76982a78/out/libanstyle_parse-1ebb935f76982a78.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/fingerprint/dep-lib-anstyle_query
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/fingerprint/lib-anstyle_query
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/fingerprint/lib-anstyle_query.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/fingerprint/output-lib-anstyle_query
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/out/anstyle_query-16391f033c01eca3.d
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/out/libanstyle_query-16391f033c01eca3.rlib
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/anstyle-query/16391f033c01eca3/out/libanstyle_query-16391f033c01eca3.rmeta
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream-impl/6e69d25d14e2597e/fingerprint/dep-lib-async_stream_impl
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream-impl/6e69d25d14e2597e/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream-impl/6e69d25d14e2597e/fingerprint/lib-async_stream_impl
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream-impl/6e69d25d14e2597e/fingerprint/lib-async_stream_impl.json
+/home/lilyco/code/snake-arena/work/c02/target/debug/build/async-stream-impl/6e69d25d14e2597e/fingerprint/output-lib-async_stream_impl
+---
+总计 84
+drwxr-xr-x 1 lilyco lilyco   176 12月19日 01:04 .
+drwxr-xr-x 1 lilyco lilyco    80 12月19日 01:01 ..
+-rw-r--r-- 1 lilyco lilyco 57371 12月19日 00:41 Cargo.lock
+-rw-r--r-- 1 lilyco lilyco   957 12月19日 00:41 Cargo.toml
+drwxr-xr-x 1 lilyco lilyco    20 12月19日 00:41 crates
+-rw-r--r-- 1 lilyco lilyco    54 12月19日 00:59 .gitignore
+-rw-r--r-- 1 lilyco lilyco  2791 12月19日 01:00 NOTES.md
+drwxr-xr-x 1 lilyco lilyco    10 12月19日 01:04 .opencode
+-rw-r--r-- 1 lilyco lilyco  4300 12月19日 00:59 README.md
+drwxr-xr-x 1 lilyco lilyco    26 12月19日 00:52 scripts
+drwxr-xr-x 1 lilyco lilyco    86 12月19日 00:55 src
+drwxr-xr-x 1 lilyco lilyco   124 12月19日 00:51 target
+-rw-r--r-- 1 lilyco lilyco  1794 12月19日 00:36 TASK.md
+drwxr-xr-x 1 lilyco lilyco   152 12月19日 00:53 web
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/c02; for f in README.md NOTES.md Cargo.toml crates/snake-wasm/Cargo.toml src/lib.rs src/main.rs src/game.rs src/game_tests.rs src/runtime.rs crates/snake-wasm/src/lib.rs scripts/build-wasm.sh web/package.json web/vite.config.ts web/tsconfig.json web/index.html; do echo "===== $f"; cat -n "$f"; done
+===== README.md
+     1	# Snake Arena (C02)
+     2	
+     3	A Snake game whose rules live once in Rust (`src/game.rs`), compiled to WebAssembly
+     4	for the browser, and exposed headlessly through the local `lilyco` runtime. The web
+     5	front end is React 19 + Tailwind CSS v4 + `@lyco-team/lilyco-ui` (local checkout).
+     6	
+     7	## Layout
+     8	
+     9	```
+    10	src/game.rs            Pure deterministic rules (grid, food, scoring, speed tiers, states)
+    11	src/game_tests.rs      15 unit tests incl. tail-cell move, full-board win, fuzz
+    12	src/runtime.rs         Lilyco Router: `rules` + `simulate` tools (CLI / TUI / Web / MCP)
+    13	src/main.rs            `snake-arena` binary (lilyco-runtime feature)
+    14	crates/snake-wasm/     wasm-bindgen boundary (SnakeGame)
+    15	web/src/lib/           storage, keyboard, swipe, fixed-step accumulator, canvas renderer
+    16	web/src/hooks/         useSnakeGame: wasm lifecycle, RAF loop, input, auto-pause
+    17	web/src/wasm/          GENERATED by scripts/build-wasm.sh (excluded from line budget)
+    18	web/src/App.tsx        HUD, overlays, verdict buttons (RadialFillButton from lilyco-ui)
+    19	scripts/build-wasm.sh  cargo (wasm32) + wasm-bindgen --target web
+    20	```
+    21	
+    22	## Prerequisites
+    23	
+    24	- Rust with the `wasm32-unknown-unknown` target and `wasm-bindgen` CLI `0.2.130`
+    25	- Bun (installed packages from its cache; `node_modules` is already present)
+    26	- Local checkouts at `/home/lilyco/code/lilyco` and `/home/lilyco/code/lilyco-ui`
+    27	  (referenced by `path =` in `Cargo.toml` and `file:` in `web/package.json`)
+    28	
+    29	## Build, test, run
+    30	
+    31	```bash
+    32	# 1. Rust unit tests (pure core; --offline works with a warm cargo cache)
+    33	cargo test --offline --no-default-features --lib
+    34	cargo test --offline --lib          # same tests + lilyco-runtime enabled
+    35	
+    36	# 2. Headless Lilyco runtime
+    37	cargo run --offline --bin snake-arena -- rules
+    38	cargo run --offline --bin snake-arena -- simulate --seed 7 --ticks 400
+    39	cargo run --offline --bin snake-arena -- --mcp        # MCP stdio
+    40	cargo run --offline --bin snake-arena -- --help
+    41	
+    42	# 3. Rebuild wasm bindings (only needed after editing Rust)
+    43	bash scripts/build-wasm.sh
+    44	
+    45	# 4. Frontend tests, typecheck and production build
+    46	cd web
+    47	bun test                # 14 tests: storage/input/swipe/loop/render + real wasm boundary
+    48	npm run typecheck
+    49	npm run build           # emits web/dist/
+    50	
+    51	# 5. Dev server / preview
+    52	bun run dev             # http://127.0.0.1:5173
+    53	bun run preview         # serves web/dist
+    54	```
+    55	
+    56	## Rules
+    57	
+    58	- Board 22×22; snake starts length 3 heading right in `Ready` state.
+    59	- Arrow keys / WASD turn, 180° reversal (and same-direction repeats) are rejected.
+    60	  Up to 2 valid turns are buffered between ticks so quick double-turns work.
+    61	- Food spawns uniformly on an empty cell. Eating: +10 points, length +1. Every 5
+    62	  foods raises the speed tier (150 ms → 135 → 120 → 105 → 90 → 75 → 60 ms cap).
+    63	- Wall or body collision ends the game; moving into the vacating tail cell is legal
+    64	  unless growing. Filling the whole board is a graceful "win" game over.
+    65	- States: Ready / Playing / Paused / GameOver. Space starts, pauses/resumes, or
+    66	  restarts after game over; on-screen buttons do the same and are always reachable.
+    67	- Touch: swipe on the board to turn (24 px threshold); tap on the board to start
+    68	  from Ready. Window blur, `pagehide` and hidden-tab `visibilitychange` auto-pause
+    69	  (never auto-resume).
+    70	- High score persists in `localStorage` under `snake.highscore` (plain decimal
+    71	  integer). Corrupt values, unavailable `localStorage`, throwing getters/setters and
+    72	  quota errors degrade to an in-memory high score; cross-tab `storage` events refresh
+    73	  it without ever lowering the best.
+    74	
+    75	## Robustness notes
+    76	
+    77	- Rust: dimensions clamp to 4..=64, empty-board spawn is `Option`, score arithmetic
+    78	  saturates, all state transitions are total, `Game::step` never panics, injected
+    79	  splitmix64 seed makes runs reproducible.
+    80	- JS loop: fixed-step accumulator clamps `dt` to 250 ms and at most 4 steps/frame,
+    81	  ignores NaN/negative time, cancels and stops cleanly on errors; per-frame canvas
+    82	  drawing does not re-render React; DPR clamped to 2.5, zero-size canvases skipped.
+    83	- Failure UX: wasm load failure or render error shows a "重新加载" fallback; no
+    84	  uncaught errors (verified in Chromium with Playwright, including blocked `.wasm`).
+    85	- Line budget: 1452 lines of source (excluding generated wasm bindings, lockfiles,
+    86	  docs and build output).
+===== NOTES.md
+     1	# Design notes (C02)
+     2	
+     3	- **Single rules source**: all game rules live in pure Rust (`src/game.rs`), compiled to wasm with
+     4	  wasm-bindgen 0.2.130. JS only handles timing, input, persistence and rendering; no duplicated logic.
+     5	- **Determinism over convenience**: the core has no clock/RNG; the caller injects a splitmix64 seed.
+     6	  Unit tests are exhaustive and the lilyco `simulate` tool replays identically.
+     7	- **Turn queue, not turn enum**: up to 2 turns buffer and validate against the last *queued* direction
+     8	  (not just the current one), so quick Up→Left double-taps work while reversal and key-spam cannot.
+     9	- **Tail-cell rule**: moving into the current tail is legal only when not growing; a full board is a
+    10	  graceful "win" game over instead of an infinite food-spawn loop. Both have targeted tests.
+    11	- **Clamping at the boundary**: board size clamps to 4..=64, scores saturate, invalid directions and
+    12	  illegal state transitions are ignored. Nothing in `Game::step` can panic.
+    13	- **Lilyco integration**: root crate depends on local `lilyco` with `features = ["full"]` behind the
+    14	  default `lilyco-runtime` feature; wasm builds use `--no-default-features` to avoid tokio/axum/crossterm.
+    15	  The CLI decodes numeric args as floats, so `simulate` takes `f64` and saturating-casts (workaround).
+    16	- **Timing**: fixed-step accumulator clamps `dt` to 250 ms and 4 steps/frame to avoid death spirals after
+    17	  throttling; blur / pagehide / hidden `visibilitychange` auto-pause and reset the clock, never auto-resume.
+    18	- **Rendering**: canvas redraws every RAF frame and interpolates snake segments between ticks, so motion is
+    19	  smooth with zero per-frame React renders (HUD updates only when its key changes); DPR capped at 2.5.
+    20	- **Storage**: strict `^\d{1,12}$` parse, cap 1e9, every `localStorage` access (including the property
+    21	  getter) in try/catch; failure flips `persistent=false` and keeps the in-memory best; cross-tab refresh.
+    22	- **Input**: `event.key` with `event.code` fallback (non-QWERTY), modifier/IME/editable/repeat filtering;
+    23	  only handled keys `preventDefault`. Touch tracks the first finger, 24 px threshold, resets on cancel.
+    24	- **Visual language**: lilyco-ui tokens (light/dark via `prefers-color-scheme`), spacing/radius rules,
+    25	  hairline vs control borders, terminal-dark board, `RadialFillButton` + `styles.css` from the local package.
+    26	- **Tradeoffs**: dense formatting to stay under 1500 lines (1452 counted); system theme only; tap-to-restart
+    27	  disabled to avoid accidental loss (overlay button / Space still restart); generated `web/src/wasm/*` checked in.
+    28	- **Verification**: 15 Rust tests, 14 Bun tests (real wasm + 600-step fuzz), `tsc --noEmit`, Vite build,
+    29	  Playwright/Chromium smoke (pause, auto-pause, corrupt/throwing storage, mobile touch, blocked wasm fallback).
+===== Cargo.toml
+     1	[workspace]
+     2	members = ["crates/snake-wasm"]
+     3	resolver = "2"
+     4	
+     5	[package]
+     6	name = "snake-arena"
+     7	version = "0.1.0"
+     8	edition = "2021"
+     9	description = "Snake Arena — deterministic Rust rules + wasm + React/lilyco-ui front end"
+    10	license = "MIT OR Apache-2.0"
+    11	
+    12	[lib]
+    13	name = "snake_arena"
+    14	path = "src/lib.rs"
+    15	
+    16	[[bin]]
+    17	name = "snake-arena"
+    18	path = "src/main.rs"
+    19	required-features = ["lilyco-runtime"]
+    20	
+    21	[features]
+    22	default = ["lilyco-runtime"]
+    23	# Headless Lilyco runtime (CLI / TUI / Web / MCP) for simulating the rules.
+    24	# Disable for pure-logic / wasm builds: `--no-default-features`.
+    25	lilyco-runtime = ["dep:lilyco", "dep:schemars"]
+    26	
+    27	[dependencies]
+    28	# Local checkout dependency as required by the task (no git pin).
+    29	lilyco = { path = "/home/lilyco/code/lilyco/crates/lilyco", features = ["full"], optional = true }
+    30	schemars = { version = "1.2", optional = true }
+    31	serde = { version = "1", features = ["derive"] }
+    32	serde_json = "1"
+    33	
+    34	[profile.release]
+    35	opt-level = "s"
+    36	lto = true
+===== crates/snake-wasm/Cargo.toml
+     1	[package]
+     2	name = "snake-wasm"
+     3	version = "0.1.0"
+     4	edition = "2021"
+     5	
+     6	[lib]
+     7	crate-type = ["cdylib", "rlib"]
+     8	
+     9	[dependencies]
+    10	# Pure rules only: no Lilyco runtime, no stdio, no time.
+    11	snake-arena = { path = "../..", default-features = false }
+    12	# Pinned to the locally installed wasm-bindgen CLI (0.2.130).
+    13	wasm-bindgen = "=0.2.130"
+===== src/lib.rs
+     1	//! Snake Arena: deterministic rules in Rust, rendered by a React 19 + lilyco-ui
+     2	//! front end through WebAssembly. The optional `lilyco-runtime` feature adds a
+     3	//! headless Lilyco command router for simulating the same rules from a shell.
+     4	
+     5	pub mod game;
+     6	#[cfg(feature = "lilyco-runtime")]
+     7	pub mod runtime;
+     8	
+     9	pub use game::*;
+===== src/main.rs
+     1	fn main() {
+     2	    snake_arena::runtime::run();
+     3	}
+===== src/game.rs
+     1	//! Pure Snake Arena rules: deterministic, I/O-free, portable to wasm. The
+     2	//! caller injects a seed and decides when to call [`Game::step`].
+     3	use serde::Serialize;
+     4	use std::collections::VecDeque;
+     5	
+     6	pub const FOOD_SCORE: u32 = 10;
+     7	pub const FOODS_PER_LEVEL: u32 = 5;
+     8	pub const BASE_TICK_MS: u32 = 150;
+     9	pub const TICK_STEP_MS: u32 = 15;
+    10	pub const MAX_LEVEL: u32 = 6;
+    11	pub const MIN_TICK_MS: u32 = BASE_TICK_MS - TICK_STEP_MS * MAX_LEVEL;
+    12	pub const MIN_DIMENSION: u16 = 4;
+    13	pub const MAX_DIMENSION: u16 = 64;
+    14	/// Upper bound on turns buffered between two steps (fast double-taps).
+    15	pub const MAX_QUEUED_TURNS: usize = 2;
+    16	
+    17	#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
+    18	pub struct Point { pub x: i16, pub y: i16 }
+    19	
+    20	#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+    21	#[serde(rename_all = "lowercase")]
+    22	pub enum Direction { Up, Right, Down, Left }
+    23	
+    24	impl Direction {
+    25	    pub const ALL: [Direction; 4] = [Direction::Up, Direction::Right, Direction::Down, Direction::Left];
+    26	    /// Wire index shared with wasm/JS: 0 up, 1 right, 2 down, 3 left.
+    27	    pub fn from_index(i: u8) -> Option<Self> { Self::ALL.get(i as usize).copied() }
+    28	    pub fn delta(self) -> (i16, i16) {
+    29	        match self { Self::Up => (0, -1), Self::Right => (1, 0), Self::Down => (0, 1), Self::Left => (-1, 0) }
+    30	    }
+    31	    pub fn opposite(self) -> Self {
+    32	        match self { Self::Up => Self::Down, Self::Down => Self::Up, Self::Left => Self::Right, Self::Right => Self::Left }
+    33	    }
+    34	}
+    35	
+    36	#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+    37	#[serde(rename_all = "snake_case")]
+    38	pub enum Phase { Ready, Playing, Paused, GameOver }
+    39	
+    40	impl Phase {
+    41	    pub fn code(self) -> u8 {
+    42	        match self { Self::Ready => 0, Self::Playing => 1, Self::Paused => 2, Self::GameOver => 3 }
+    43	    }
+    44	}
+    45	
+    46	#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    47	pub enum StepEvent { Idle, Moved, Ate, Died, Won }
+    48	
+    49	impl StepEvent {
+    50	    pub fn code(self) -> u8 {
+    51	        match self { Self::Idle => 0, Self::Moved => 1, Self::Ate => 2, Self::Died => 3, Self::Won => 4 }
+    52	    }
+    53	}
+    54	
+    55	/// Serializable view of the game for UI and CLI output.
+    56	#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+    57	pub struct Snapshot {
+    58	    pub width: u16, pub height: u16, pub phase: Phase, pub score: u32, pub foods_eaten: u32,
+    59	    pub level: u32, pub tick_ms: u32, pub direction: Direction, pub won: bool, pub ticks: u64,
+    60	    /// Head first, tail last.
+    61	    pub snake: Vec<Point>, pub food: Option<Point>,
+    62	}
+    63	
+    64	/// splitmix64 — tiny deterministic generator, identical on every target.
+    65	#[derive(Clone, Debug)]
+    66	struct Rng { state: u64 }
+    67	
+    68	impl Rng {
+    69	    fn new(seed: u64) -> Self { Self { state: seed } }
+    70	    fn next_u64(&mut self) -> u64 {
+    71	        self.state = self.state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    72	        let mut z = self.state;
+    73	        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    74	        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    75	        z ^ (z >> 31)
+    76	    }
+    77	    fn below(&mut self, n: u64) -> u64 { if n == 0 { 0 } else { self.next_u64() % n } }
+    78	}
+    79	
+    80	#[derive(Clone, Debug)]
+    81	pub struct Game {
+    82	    width: u16, height: u16, snake: VecDeque<Point>, direction: Direction, queue: VecDeque<Direction>,
+    83	    food: Option<Point>, score: u32, foods_eaten: u32, phase: Phase, won: bool, ticks: u64, rng: Rng,
+    84	}
+    85	
+    86	impl Game {
+    87	    /// Fresh game in [`Phase::Ready`]. Dimensions are clamped to
+    88	    /// `MIN_DIMENSION..=MAX_DIMENSION` so hostile input cannot explode.
+    89	    pub fn new(width: u16, height: u16, seed: u64) -> Self {
+    90	        let mut game = Self {
+    91	            width: width.clamp(MIN_DIMENSION, MAX_DIMENSION), height: height.clamp(MIN_DIMENSION, MAX_DIMENSION),
+    92	            snake: VecDeque::new(), direction: Direction::Right, queue: VecDeque::new(), food: None,
+    93	            score: 0, foods_eaten: 0, phase: Phase::Ready, won: false, ticks: 0, rng: Rng::new(seed),
+    94	        };
+    95	        game.place_initial_snake(); game.spawn_food(); game
+    96	    }
+    97	
+    98	    fn place_initial_snake(&mut self) {
+    99	        self.snake.clear();
+   100	        // Width/height >= 4, so the three cells always fit inside the board.
+   101	        let (head_x, y) = ((self.width / 2) as i16, (self.height / 2) as i16);
+   102	        for offset in 0..3 { self.snake.push_back(Point { x: head_x - offset, y }); }
+   103	    }
+   104	
+   105	    /// Clear the board without changing dimensions; leaves the game Ready.
+   106	    pub fn reset(&mut self, seed: u64) {
+   107	        self.direction = Direction::Right; self.queue.clear(); self.food = None; self.score = 0;
+   108	        self.foods_eaten = 0; self.phase = Phase::Ready; self.won = false; self.ticks = 0;
+   109	        self.rng = Rng::new(seed);
+   110	        self.place_initial_snake();
+   111	        self.spawn_food();
+   112	    }
+   113	
+   114	    /// Reset with a new seed and start immediately.
+   115	    pub fn restart(&mut self, seed: u64) -> bool { self.reset(seed); self.phase = Phase::Playing; true }
+   116	    /// Ready → Playing. Illegal transitions are ignored.
+   117	    pub fn start(&mut self) -> bool {
+   118	        if self.phase == Phase::Ready { self.phase = Phase::Playing; true } else { false }
+   119	    }
+   120	    /// Auto-pause helper (window blur / hidden tab). Only pauses while Playing.
+   121	    pub fn pause(&mut self) -> bool {
+   122	        if self.phase == Phase::Playing { self.phase = Phase::Paused; true } else { false }
+   123	    }
+   124	    pub fn toggle_pause(&mut self) -> bool {
+   125	        match self.phase {
+   126	            Phase::Playing => { self.phase = Phase::Paused; true }
+   127	            Phase::Paused => { self.phase = Phase::Playing; true }
+   128	            _ => false,
+   129	        }
+   130	    }
+   131	
+   132	    /// Buffer a turn. Rejects reversal, duplicates and spammed queues.
+   133	    pub fn queue_direction(&mut self, dir: Direction) -> bool {
+   134	        if self.phase != Phase::Playing { return false; }
+   135	        let last = self.queue.back().copied().unwrap_or(self.direction);
+   136	        if dir == last || dir == last.opposite() || self.queue.len() >= MAX_QUEUED_TURNS { return false; }
+   137	        self.queue.push_back(dir);
+   138	        true
+   139	    }
+   140	
+   141	    /// Advance one tick. Never panics; illegal states are ignored.
+   142	    pub fn step(&mut self) -> StepEvent {
+   143	        if self.phase != Phase::Playing { return StepEvent::Idle; }
+   144	        if let Some(dir) = self.queue.pop_front() { self.direction = dir; }
+   145	        let Some(&head) = self.snake.front() else { self.phase = Phase::GameOver; return StepEvent::Died; };
+   146	        let (dx, dy) = self.direction.delta();
+   147	        let next = Point { x: head.x + dx, y: head.y + dy };
+   148	        self.ticks = self.ticks.saturating_add(1);
+   149	        let inside = next.x >= 0 && next.y >= 0 && next.x < self.width as i16 && next.y < self.height as i16;
+   150	        if !inside { self.phase = Phase::GameOver; return StepEvent::Died; }
+   151	
+   152	        let eating = self.food == Some(next);
+   153	        // Moving into the current tail cell is legal unless the tail stays
+   154	        // (the snake is growing this tick).
+   155	        let solid = if eating { self.snake.len() } else { self.snake.len().saturating_sub(1) };
+   156	        if self.snake.iter().take(solid).any(|&p| p == next) { self.phase = Phase::GameOver; return StepEvent::Died; }
+   157	        self.snake.push_front(next);
+   158	        if !eating { self.snake.pop_back(); return StepEvent::Moved; }
+   159	        self.score = self.score.saturating_add(FOOD_SCORE);
+   160	        self.foods_eaten = self.foods_eaten.saturating_add(1);
+   161	        self.spawn_food();
+   162	        if self.food.is_none() { self.won = true; self.phase = Phase::GameOver; return StepEvent::Won; }
+   163	        StepEvent::Ate
+   164	    }
+   165	
+   166	    /// Place food uniformly on a uniformly chosen empty cell.
+   167	    fn spawn_food(&mut self) {
+   168	        let total = self.width as usize * self.height as usize;
+   169	        if self.snake.len() >= total { self.food = None; return; }
+   170	        let mut empty: Vec<Point> = Vec::with_capacity(total - self.snake.len());
+   171	        for y in 0..self.height as i16 { for x in 0..self.width as i16 {
+   172	            let p = Point { x, y };
+   173	            if !self.snake.contains(&p) { empty.push(p); }
+   174	        } }
+   175	        self.food = if empty.is_empty() { None } else { Some(empty[self.rng.below(empty.len() as u64) as usize]) };
+   176	    }
+   177	
+   178	    pub fn width(&self) -> u16 { self.width } pub fn height(&self) -> u16 { self.height }
+   179	    pub fn phase(&self) -> Phase { self.phase } pub fn score(&self) -> u32 { self.score }
+   180	    pub fn foods_eaten(&self) -> u32 { self.foods_eaten } pub fn direction(&self) -> Direction { self.direction }
+   181	    pub fn food(&self) -> Option<Point> { self.food } pub fn won(&self) -> bool { self.won } pub fn ticks(&self) -> u64 { self.ticks }
+   182	    /// Speed tier: one step every `FOODS_PER_LEVEL` foods, capped at `MAX_LEVEL`.
+   183	    pub fn level(&self) -> u32 { (self.foods_eaten / FOODS_PER_LEVEL).min(MAX_LEVEL) }
+   184	    /// Milliseconds per tick for the current tier.
+   185	    pub fn tick_ms(&self) -> u32 { BASE_TICK_MS - self.level() * TICK_STEP_MS }
+   186	    pub fn snake(&self) -> impl Iterator<Item = Point> + '_ { self.snake.iter().copied() }
+   187	    pub fn snake_len(&self) -> usize { self.snake.len() }
+   188	
+   189	    pub fn snapshot(&self) -> Snapshot {
+   190	        Snapshot {
+   191	            width: self.width, height: self.height, phase: self.phase, score: self.score,
+   192	            foods_eaten: self.foods_eaten, level: self.level(), tick_ms: self.tick_ms(),
+   193	            direction: self.direction, won: self.won, ticks: self.ticks,
+   194	            snake: self.snake.iter().copied().collect(), food: self.food,
+   195	        }
+   196	    }
+   197	}
+   198	
+   199	#[cfg(test)]
+   200	#[path = "game_tests.rs"]
+   201	mod tests;
+===== src/game_tests.rs
+     1	//! In-crate tests for the pure rules; they may poke private board state to
+     2	//! construct edge cases (tail-cell moves, full board).
+     3	use super::*;
+     4	
+     5	fn playing(w: u16, h: u16, seed: u64) -> Game { let mut g = Game::new(w, h, seed); g.start(); g }
+     6	fn set_snake(g: &mut Game, cells: &[(i16, i16)], dir: Direction) {
+     7	    g.snake = cells.iter().map(|&(x, y)| Point { x, y }).collect();
+     8	    g.direction = dir; g.queue.clear(); g.food = None;
+     9	}
+    10	fn assert_invariants(g: &Game) {
+    11	    let (w, h) = (g.width as i16, g.height as i16);
+    12	    assert!((MIN_DIMENSION..=MAX_DIMENSION).contains(&g.width) && (MIN_DIMENSION..=MAX_DIMENSION).contains(&g.height));
+    13	    assert!(g.snake.len() >= 3);
+    14	    let mut seen = std::collections::HashSet::new();
+    15	    for p in &g.snake {
+    16	        assert!(p.x >= 0 && p.y >= 0 && p.x < w && p.y < h, "out of bounds {p:?}");
+    17	        assert!(seen.insert(*p), "duplicate segment {p:?}");
+    18	    }
+    19	    if let Some(food) = g.food {
+    20	        assert!(food.x >= 0 && food.y >= 0 && food.x < w && food.y < h);
+    21	        assert!(!g.snake.contains(&food), "food on snake {food:?}");
+    22	    }
+    23	    assert_eq!(g.score, g.foods_eaten.saturating_mul(FOOD_SCORE));
+    24	    assert!(g.level() <= MAX_LEVEL && (MIN_TICK_MS..=BASE_TICK_MS).contains(&g.tick_ms()));
+    25	}
+    26	
+    27	#[test] fn new_game_is_ready_with_valid_snake_and_food() {
+    28	    for seed in 0..40u64 {
+    29	        let g = Game::new(22, 22, seed);
+    30	        assert_eq!((g.phase(), g.score(), g.foods_eaten(), g.snake_len()), (Phase::Ready, 0, 0, 3));
+    31	        assert_eq!((g.direction(), g.tick_ms()), (Direction::Right, BASE_TICK_MS));
+    32	        assert!(g.food().is_some()); assert_invariants(&g);
+    33	    }
+    34	}
+    35	
+    36	#[test] fn start_pause_transitions_ignore_illegal_requests() {
+    37	    let mut g = Game::new(10, 10, 3);
+    38	    assert!(!g.toggle_pause() && !g.pause());
+    39	    assert!(g.start() && !g.start() && g.phase() == Phase::Playing);
+    40	    assert!(g.pause() && !g.pause() && g.phase() == Phase::Paused);
+    41	    assert!(g.toggle_pause() && g.phase() == Phase::Playing && g.toggle_pause() && g.phase() == Phase::Paused);
+    42	    g.phase = Phase::GameOver;
+    43	    assert!(!g.start() && !g.toggle_pause() && !g.pause() && g.phase() == Phase::GameOver);
+    44	}
+    45	
+    46	#[test] fn step_is_idle_while_not_playing() {
+    47	    let mut ready = Game::new(10, 10, 1);
+    48	    let before = ready.snapshot();
+    49	    assert_eq!(ready.step(), StepEvent::Idle); assert_eq!(ready.snapshot(), before);
+    50	    ready.start(); ready.pause();
+    51	    let paused = ready.snapshot();
+    52	    assert_eq!((ready.step(), ready.snapshot()), (StepEvent::Idle, paused));
+    53	}
+    54	
+    55	#[test] fn moves_forward_and_keeps_length() {
+    56	    let mut g = playing(12, 12, 1);
+    57	    let (head, tail) = (*g.snake.front().unwrap(), *g.snake.back().unwrap());
+    58	    assert_eq!(g.step(), StepEvent::Moved);
+    59	    assert_eq!((g.snake_len(), *g.snake.front().unwrap()), (3, Point { x: head.x + 1, y: head.y }));
+    60	    assert_ne!(*g.snake.back().unwrap(), tail); assert_invariants(&g);
+    61	}
+    62	
+    63	#[test] fn reverse_is_rejected_but_perpendicular_turns_queue_in_order() {
+    64	    let mut g = playing(12, 12, 1);
+    65	    assert!(!g.queue_direction(Direction::Left) && !g.queue_direction(Direction::Right));
+    66	    assert!(g.queue_direction(Direction::Up));
+    67	    assert!(!g.queue_direction(Direction::Down)); // validated against the queued turn
+    68	    assert!(g.queue_direction(Direction::Left));
+    69	    assert!(!g.queue_direction(Direction::Down)); // queue cap rejects spam
+    70	    let head = *g.snake.front().unwrap();
+    71	    assert_eq!(g.step(), StepEvent::Moved);
+    72	    assert_eq!((g.direction(), *g.snake.front().unwrap()), (Direction::Up, Point { x: head.x, y: head.y - 1 }));
+    73	    assert_eq!(g.step(), StepEvent::Moved);
+    74	    assert_eq!((g.direction(), *g.snake.front().unwrap()), (Direction::Left, Point { x: head.x - 1, y: head.y - 1 }));
+    75	    assert_invariants(&g);
+    76	    for phase in [Phase::Ready, Phase::Paused, Phase::GameOver] {
+    77	        let mut g = Game::new(10, 10, 1); g.phase = phase;
+    78	        assert!(!g.queue_direction(Direction::Up) && !g.queue_direction(Direction::Down));
+    79	    }
+    80	    assert_eq!((Direction::from_index(4), Direction::from_index(255), Direction::from_index(0)), (None, None, Some(Direction::Up)));
+    81	    assert_eq!(Direction::Up.opposite().opposite(), Direction::Up);
+    82	}
+    83	
+    84	#[test] fn eating_grows_scores_and_respawns_food_off_the_snake() {
+    85	    let mut g = playing(12, 12, 9);
+    86	    let head = *g.snake.front().unwrap();
+    87	    g.food = Some(Point { x: head.x + 1, y: head.y });
+    88	    assert_eq!(g.step(), StepEvent::Ate);
+    89	    assert_eq!((g.score(), g.foods_eaten(), g.snake_len()), (10, 1, 4));
+    90	    let food = g.food().expect("food should respawn on an empty cell");
+    91	    assert!(!g.snake().any(|p| p == food)); assert_invariants(&g);
+    92	    assert_eq!((g.step(), g.snake_len(), g.food().map(|f| f.x)), (StepEvent::Moved, 4, Some(food.x)));
+    93	}
+    94	
+    95	#[test] fn food_spawns_only_on_empty_cells_after_many_growths() {
+    96	    let mut g = playing(30, 30, 1234);
+    97	    for i in 0..120 {
+    98	        let head = *g.snake.front().unwrap();
+    99	        let (dir, next) = Direction::ALL.into_iter().filter(|d| *d != g.direction.opposite())
+   100	            .map(|d| { let (dx, dy) = d.delta(); (d, Point { x: head.x + dx, y: head.y + dy }) })
+   101	            .find(|(_, p)| p.x >= 0 && p.y >= 0 && p.x < 30 && p.y < 30 && !g.snake().any(|s| s == *p))
+   102	            .expect("room to move");
+   103	        g.direction = dir; g.food = Some(next);
+   104	        assert_eq!(g.step(), StepEvent::Ate, "iteration {i}");
+   105	        let food = g.food().expect("board not full yet");
+   106	        assert!(!g.snake().any(|p| p == food)); assert_invariants(&g);
+   107	    }
+   108	    assert_eq!(g.score(), 1200);
+   109	}
+   110	
+   111	#[test] fn wall_collisions_end_the_game_in_every_direction() {
+   112	    for (cells, dir) in [(vec![(5, 0)], Direction::Up), (vec![(11, 5)], Direction::Right), (vec![(5, 11)], Direction::Down), (vec![(0, 5)], Direction::Left)] {
+   113	        let mut g = playing(12, 12, 1); set_snake(&mut g, &cells, dir);
+   114	        assert_eq!(g.step(), StepEvent::Died);
+   115	        assert_eq!((g.phase(), g.step(), g.snake_len()), (Phase::GameOver, StepEvent::Idle, 1));
+   116	    }
+   117	}
+   118	
+   119	#[test] fn self_collision_ends_the_game_but_moving_into_tail_is_allowed() {
+   120	    let mut g = playing(12, 12, 1);
+   121	    set_snake(&mut g, &[(1, 1), (1, 2), (2, 2), (2, 1), (3, 1)], Direction::Right); // into (2,1), body not tail
+   122	    assert_eq!((g.step(), g.phase()), (StepEvent::Died, Phase::GameOver));
+   123	    // 2x2 loop: head (1,1) pointing down, tail is (1,2).
+   124	    let loop_cells = [(1, 1), (2, 1), (2, 2), (1, 2)];
+   125	    let mut ok = playing(10, 10, 1); set_snake(&mut ok, &loop_cells, Direction::Down);
+   126	    assert_eq!(ok.step(), StepEvent::Moved);
+   127	    assert_eq!((ok.phase(), *ok.snake.front().unwrap(), *ok.snake.back().unwrap()), (Phase::Playing, Point { x: 1, y: 2 }, Point { x: 2, y: 2 }));
+   128	    // Food on the tail cell means the tail stays, so it becomes a crash.
+   129	    let mut growing = playing(10, 10, 1); set_snake(&mut growing, &loop_cells, Direction::Down);
+   130	    growing.food = Some(Point { x: 1, y: 2 });
+   131	    assert_eq!((growing.step(), growing.score(), growing.snake_len()), (StepEvent::Died, 0, 4));
+   132	}
+   133	
+   134	#[test] fn filling_the_board_is_a_graceful_win() {
+   135	    let mut g = playing(4, 4, 1);
+   136	    let mut cells = vec![(2, 0)];
+   137	    for y in 0..4 { for x in 0..4 { if (x, y) != (3, 0) && (x, y) != (2, 0) { cells.push((x, y)); } } }
+   138	    assert_eq!(cells.len(), 15);
+   139	    set_snake(&mut g, &cells, Direction::Right);
+   140	    g.food = Some(Point { x: 3, y: 0 });
+   141	    assert_eq!(g.step(), StepEvent::Won);
+   142	    assert!(g.won() && g.phase() == Phase::GameOver && g.food().is_none());
+   143	    assert_eq!((g.snake_len(), g.score(), g.step()), (16, 10, StepEvent::Idle));
+   144	}
+   145	
+   146	#[test] fn speed_tiers_rise_every_five_foods_and_cap() {
+   147	    let mut g = Game::new(10, 10, 1);
+   148	    let mut previous = u32::MAX;
+   149	    for (foods, level, tick_ms) in [(0, 0, 150), (4, 0, 150), (5, 1, 135), (10, 2, 120), (25, 5, 75), (29, 5, 75), (30, 6, 60), (31, 6, 60), (10_000, 6, 60)] {
+   150	        g.foods_eaten = foods;
+   151	        assert_eq!((g.level(), g.tick_ms()), (level, tick_ms), "foods={foods}");
+   152	        assert!(g.tick_ms() <= previous); previous = g.tick_ms();
+   153	    }
+   154	    assert_eq!(MIN_TICK_MS, 60);
+   155	}
+   156	
+   157	#[test] fn dimensions_are_clamped_and_extremes_stay_playable() {
+   158	    let tiny = Game::new(0, 0, 1);
+   159	    assert_eq!((tiny.width(), tiny.height()), (MIN_DIMENSION, MIN_DIMENSION)); assert_invariants(&tiny);
+   160	    let huge = Game::new(u16::MAX, u16::MAX, 2);
+   161	    assert_eq!((huge.width(), huge.height()), (MAX_DIMENSION, MAX_DIMENSION)); assert_invariants(&huge);
+   162	    assert!(huge.food().is_some());
+   163	}
+   164	
+   165	#[test] fn same_seed_replays_identically_and_reset_restores_ready_state() {
+   166	    let (mut a, b) = (Game::new(12, 12, 42), Game::new(12, 12, 42));
+   167	    assert_eq!(a.snapshot(), b.snapshot());
+   168	    let positions: std::collections::HashSet<_> = (1..=20u64).map(|seed| Game::new(12, 12, seed).food()).collect();
+   169	    assert!(positions.len() > 1, "different seeds should vary food placement");
+   170	    a.start(); a.queue_direction(Direction::Up); a.step(); a.step(); a.score = 30; a.reset(7);
+   171	    assert_eq!(a.snapshot(), Game::new(12, 12, 7).snapshot());
+   172	    assert!(a.restart(7) && a.phase() == Phase::Playing && a.score() == 0 && a.snake_len() == 3);
+   173	}
+   174	
+   175	#[test] fn snapshot_serializes_expected_shape() {
+   176	    let json = serde_json::to_value(Game::new(10, 12, 5).snapshot()).unwrap();
+   177	    assert_eq!((json["width"].as_u64(), json["height"].as_u64()), (Some(10), Some(12)));
+   178	    assert_eq!((json["phase"].as_str(), json["direction"].as_str()), (Some("ready"), Some("right")));
+   179	    assert_eq!(json["snake"].as_array().unwrap().len(), 3);
+   180	    assert!(json["food"]["x"].is_number() && json["food"]["y"].is_number());
+   181	}
+   182	
+   183	#[test] fn fuzzed_command_sequences_never_break_invariants() {
+   184	    let mut g = Game::new(8, 8, 0xDEAD_BEEF);
+   185	    let mut state: u64 = 0x1234_5678_9ABC_DEF0;
+   186	    let mut next = move || { state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (state >> 33) as u32 };
+   187	    for _ in 0..4000 {
+   188	        match next() % 10 {
+   189	            0 => { g.start(); } 1 => { g.toggle_pause(); } 2 => { g.pause(); } 3 => { g.restart(next() as u64); }
+   190	            4..=6 => { if let Some(dir) = Direction::from_index((next() % 9) as u8) { g.queue_direction(dir); } }
+   191	            _ => { g.step(); }
+   192	        }
+   193	        assert_invariants(&g);
+   194	    }
+   195	}
+===== src/runtime.rs
+     1	//! Headless Lilyco runtime: exposes the rules as CLI / TUI / Web / MCP tools.
+     2	//! `snake-arena rules` · `snake-arena simulate --seed 7 --ticks 400` · `--mcp`.
+     3	use crate::game::{Direction, Game, Phase, Point, Snapshot, BASE_TICK_MS, FOODS_PER_LEVEL, FOOD_SCORE, MAX_LEVEL, MIN_TICK_MS, TICK_STEP_MS};
+     4	use lilyco::prelude::*;
+     5	use schemars::JsonSchema;
+     6	use serde::{Deserialize, Serialize};
+     7	
+     8	#[derive(Deserialize, JsonSchema)]
+     9	pub struct SimulateArgs {
+    10	    /// RNG seed (deterministic replay)
+    11	    pub seed: Option<f64>,
+    12	    /// Maximum number of ticks (clamped to 1..=20000)
+    13	    pub ticks: Option<f64>,
+    14	    /// Board width (clamped to 4..=64)
+    15	    pub width: Option<f64>,
+    16	    /// Board height (clamped to 4..=64)
+    17	    pub height: Option<f64>,
+    18	}
+    19	
+    20	#[derive(Serialize)]
+    21	pub struct SimulateOutput {
+    22	    pub seed: u64, pub ticks_run: u32, pub phase: Phase, pub won: bool, pub score: u32,
+    23	    pub foods_eaten: u32, pub level: u32, pub tick_ms: u32, pub snapshot: Snapshot,
+    24	}
+    25	
+    26	fn rules() -> Result<serde_json::Value, AppError> {
+    27	    Ok(serde_json::json!({
+    28	        "food_score": FOOD_SCORE, "foods_per_level": FOODS_PER_LEVEL, "base_tick_ms": BASE_TICK_MS,
+    29	        "tick_step_ms": TICK_STEP_MS, "max_level": MAX_LEVEL, "min_tick_ms": MIN_TICK_MS,
+    30	    }))
+    31	}
+    32	
+    33	/// Safe if the next cell is in bounds and not part of the body that stays put.
+    34	fn safe(snapshot: &Snapshot, dir: Direction) -> bool {
+    35	    let Some(&head) = snapshot.snake.first() else { return false; };
+    36	    let (dx, dy) = dir.delta();
+    37	    let next = Point { x: head.x + dx, y: head.y + dy };
+    38	    if next.x < 0 || next.y < 0 || next.x >= snapshot.width as i16 || next.y >= snapshot.height as i16 { return false; }
+    39	    if snapshot.food == Some(next) { return !snapshot.snake.contains(&next); }
+    40	    !snapshot.snake[..snapshot.snake.len().saturating_sub(1)].contains(&next)
+    41	}
+    42	
+    43	/// Greedy autopilot used only by `simulate`: head for food, else any safe turn.
+    44	fn choose_direction(snapshot: &Snapshot) -> Option<Direction> {
+    45	    let head = *snapshot.snake.first()?;
+    46	    let current = snapshot.direction;
+    47	    let mut order = Vec::with_capacity(4);
+    48	    if let Some(food) = snapshot.food {
+    49	        match food.x - head.x { d if d > 0 => order.push(Direction::Right), d if d < 0 => order.push(Direction::Left), _ => {} }
+    50	        match food.y - head.y { d if d > 0 => order.push(Direction::Down), d if d < 0 => order.push(Direction::Up), _ => {} }
+    51	    }
+    52	    for dir in Direction::ALL { if !order.contains(&dir) { order.push(dir); } }
+    53	    order.into_iter().find(|&dir| dir != current && dir != current.opposite() && safe(snapshot, dir))
+    54	}
+    55	
+    56	fn simulate(args: SimulateArgs) -> Result<SimulateOutput, AppError> {
+    57	    // Lilyco's CLI decodes numeric arguments as floats; `as` saturates and maps
+    58	    // NaN to 0, then Game::new clamps dimensions, so nothing can panic.
+    59	    let seed = args.seed.map(|v| v as u64).unwrap_or(1);
+    60	    let max_ticks = (args.ticks.map(|v| v as u32).unwrap_or(300)).clamp(1, 20_000);
+    61	    let (width, height) = (args.width.map(|v| v as u16).unwrap_or(22), args.height.map(|v| v as u16).unwrap_or(22));
+    62	    let mut game = Game::new(width, height, seed);
+    63	    game.start();
+    64	    let mut ticks_run = 0;
+    65	    while ticks_run < max_ticks && game.phase() == Phase::Playing {
+    66	        if let Some(dir) = choose_direction(&game.snapshot()) { game.queue_direction(dir); }
+    67	        game.step();
+    68	        ticks_run += 1;
+    69	    }
+    70	    Ok(SimulateOutput {
+    71	        seed, ticks_run, phase: game.phase(), won: game.won(), score: game.score(),
+    72	        foods_eaten: game.foods_eaten(), level: game.level(), tick_ms: game.tick_ms(), snapshot: game.snapshot(),
+    73	    })
+    74	}
+    75	
+    76	pub fn router() -> Router {
+    77	    Router::named("snake-arena")
+    78	        .action("rules", "Print scoring and speed-tier constants", rules)
+    79	        .command("simulate", "Run a deterministic autopilot simulation and return the final state", simulate)
+    80	}
+    81	pub fn run() { router().run(); }
+===== crates/snake-wasm/src/lib.rs
+     1	//! WebAssembly boundary for Snake Arena. Every method is total: invalid input
+     2	//! is ignored and returns `false` / `0` instead of throwing into JS.
+     3	use snake_arena::game::{
+     4	    Direction, Game, Phase, StepEvent, BASE_TICK_MS, FOODS_PER_LEVEL, FOOD_SCORE, MAX_DIMENSION,
+     5	    MAX_LEVEL, MIN_DIMENSION, MIN_TICK_MS, TICK_STEP_MS,
+     6	};
+     7	use wasm_bindgen::prelude::*;
+     8	
+     9	#[wasm_bindgen]
+    10	pub struct SnakeGame { inner: Game }
+    11	
+    12	#[wasm_bindgen]
+    13	impl SnakeGame {
+    14	    #[wasm_bindgen(constructor)]
+    15	    pub fn new(width: u16, height: u16, seed: u32) -> SnakeGame { SnakeGame { inner: Game::new(width, height, seed as u64) } }
+    16	    pub fn start(&mut self) -> bool { self.inner.start() }
+    17	    pub fn restart(&mut self, seed: u32) -> bool { self.inner.restart(seed as u64) }
+    18	    #[wasm_bindgen(js_name = togglePause)]
+    19	    pub fn toggle_pause(&mut self) -> bool { self.inner.toggle_pause() }
+    20	    /// Auto-pause (blur / hidden tab). Never resumes.
+    21	    pub fn pause(&mut self) -> bool { self.inner.pause() }
+    22	    /// `dir`: 0 up, 1 right, 2 down, 3 left. Out-of-range values are ignored.
+    23	    pub fn turn(&mut self, dir: u8) -> bool { Direction::from_index(dir).map(|d| self.inner.queue_direction(d)).unwrap_or(false) }
+    24	    /// Returns 0 idle, 1 moved, 2 ate, 3 died, 4 won.
+    25	    pub fn step(&mut self) -> u8 { let event: StepEvent = self.inner.step(); event.code() }
+    26	    pub fn width(&self) -> u16 { self.inner.width() }
+    27	    pub fn height(&self) -> u16 { self.inner.height() }
+    28	    /// 0 ready, 1 playing, 2 paused, 3 game over.
+    29	    pub fn phase(&self) -> u8 { self.inner.phase().code() }
+    30	    pub fn score(&self) -> u32 { self.inner.score() }
+    31	    #[wasm_bindgen(js_name = foodsEaten)]
+    32	    pub fn foods_eaten(&self) -> u32 { self.inner.foods_eaten() }
+    33	    pub fn level(&self) -> u32 { self.inner.level() }
+    34	    #[wasm_bindgen(js_name = tickMs)]
+    35	    pub fn tick_ms(&self) -> u32 { self.inner.tick_ms() }
+    36	    #[wasm_bindgen(js_name = snakeLen)]
+    37	    pub fn snake_len(&self) -> u32 { self.inner.snake_len() as u32 }
+    38	    /// Flattened `[x0, y0, x1, y1, ...]`, head first.
+    39	    pub fn snake(&self) -> Vec<i32> { self.inner.snake().flat_map(|p| [p.x as i32, p.y as i32]).collect() }
+    40	    /// `[x, y]`, or an empty array when there is no food (board full).
+    41	    pub fn food(&self) -> Vec<i32> { self.inner.food().map(|p| vec![p.x as i32, p.y as i32]).unwrap_or_default() }
+    42	    pub fn won(&self) -> bool { self.inner.won() }
+    43	    #[wasm_bindgen(js_name = isPlaying)]
+    44	    pub fn is_playing(&self) -> bool { self.inner.phase() == Phase::Playing }
+    45	}
+    46	
+    47	macro_rules! wasm_const {
+    48	    ($js:ident, $rust:ident, $ty:ty, $value:expr, $doc:literal) => {
+    49	        #[doc = $doc]
+    50	        #[wasm_bindgen(js_name = $js)]
+    51	        pub fn $rust() -> $ty { $value }
+    52	    };
+    53	}
+    54	wasm_const!(foodScore, food_score, u32, FOOD_SCORE, "Points per food");
+    55	wasm_const!(foodsPerLevel, foods_per_level, u32, FOODS_PER_LEVEL, "Foods needed for the next speed tier");
+    56	wasm_const!(maxLevel, max_level, u32, MAX_LEVEL, "Highest speed tier");
+    57	wasm_const!(baseTickMs, base_tick_ms, u32, BASE_TICK_MS, "Tick duration at tier 0");
+    58	wasm_const!(tickStepMs, tick_step_ms, u32, TICK_STEP_MS, "Speed-up per tier in ms");
+    59	wasm_const!(minTickMs, min_tick_ms, u32, MIN_TICK_MS, "Fastest tick duration");
+    60	wasm_const!(minDimension, min_dimension, u16, MIN_DIMENSION, "Smallest board side");
+    61	wasm_const!(maxDimension, max_dimension, u16, MAX_DIMENSION, "Largest board side");
+===== scripts/build-wasm.sh
+     1	#!/usr/bin/env bash
+     2	# Build the Rust rules to WebAssembly and generate JS bindings for web/src/wasm.
+     3	set -euo pipefail
+     4	cd "$(dirname "$0")/.."
+     5	export TMPDIR="${TMPDIR:-$HOME/.buildtmp/tmp}"
+     6	mkdir -p "$TMPDIR" web/src/wasm
+     7	# --offline keeps the build hermetic on machines with a warm cargo cache.
+     8	cargo build --offline -p snake-wasm --target wasm32-unknown-unknown --release
+     9	wasm-bindgen --target web --out-dir web/src/wasm --out-name snake_wasm \
+    10	  "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/snake_wasm.wasm"
+    11	ls -la web/src/wasm
+===== web/package.json
+     1	{
+     2	  "name": "snake-arena-web",
+     3	  "private": true,
+     4	  "version": "0.1.0",
+     5	  "type": "module",
+     6	  "scripts": {
+     7	    "dev": "vite",
+     8	    "build": "tsc --noEmit && vite build",
+     9	    "preview": "vite preview",
+    10	    "typecheck": "tsc --noEmit",
+    11	    "test": "bun test"
+    12	  },
+    13	  "dependencies": {
+    14	    "@lyco-team/lilyco-ui": "file:/home/lilyco/code/lilyco-ui/web",
+    15	    "lucide-react": "^0.511.0",
+    16	    "react": "^19.1.0",
+    17	    "react-dom": "^19.1.0",
+    18	    "react-parallax-tilt": "^1.7.354",
+    19	    "vaul": "^1.1.2"
+    20	  },
+    21	  "devDependencies": {
+    22	    "@tailwindcss/vite": "^4.1.11",
+    23	    "@types/react": "^19.1.2",
+    24	    "@types/react-dom": "^19.1.2",
+    25	    "@vitejs/plugin-react": "^4.3.4",
+    26	    "tailwindcss": "^4.1.11",
+    27	    "typescript": "^5.8.3",
+    28	    "vite": "^6.3.5"
+    29	  }
+    30	}
+===== web/vite.config.ts
+     1	import { defineConfig } from "vite";
+     2	import react from "@vitejs/plugin-react";
+     3	import tailwindcss from "@tailwindcss/vite";
+     4	
+     5	export default defineConfig({
+     6	  base: "./",
+     7	  plugins: [react(), tailwindcss()],
+     8	  server: { host: "127.0.0.1", port: 5173 },
+     9	  build: { target: "es2022", assetsInlineLimit: 0 },
+    10	});
+===== web/tsconfig.json
+     1	{
+     2	  "compilerOptions": {
+     3	    "target": "ES2022", "useDefineForClassFields": true, "lib": ["ES2022", "DOM", "DOM.Iterable"],
+     4	    "module": "ESNext", "skipLibCheck": true, "moduleResolution": "bundler",
+     5	    "resolveJsonModule": true, "isolatedModules": true, "noEmit": true, "jsx": "react-jsx",
+     6	    "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "noFallthroughCasesInSwitch": true, "types": []
+     7	  },
+     8	  "include": ["src"],
+     9	  "exclude": ["src/**/*.test.ts"]
+    10	}
+===== web/index.html
+     1	<!doctype html>
+     2	<html lang="zh-CN">
+     3	  <head>
+     4	    <meta charset="UTF-8" />
+     5	    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+     6	    <meta name="color-scheme" content="light dark" />
+     7	    <meta name="theme-color" content="#0d1014" />
+     8	    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1117'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%236ea1ff'/%3E%3C/svg%3E" />
+     9	    <title>Snake Arena · 贪吃蛇</title>
+    10	  </head>
+    11	  <body>
+    12	    <div id="root"></div>
+    13	    <noscript>Snake Arena 需要启用 JavaScript 才能运行。</noscript>
+    14	    <script type="module" src="/src/main.tsx"></script>
+    15	  </body>
+    16	</html>
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/c02/web; for f in src/App.tsx src/main.tsx src/styles.css src/lib/input.ts src/lib/swipe.ts src/lib/loop.ts src/lib/render.ts src/lib/storage.ts src/lib/lib.test.ts src/hooks/useSnakeGame.ts src/bun-test.d.ts src/wasm/wasm.test.ts; do echo "===== $f"; cat -n "$f"; done; echo "=== wasm js/d.ts sizes"; wc -l src/wasm/*; ls -la .opencode ../.opencode 2>/dev/null; cat ../.gitignore
+===== src/App.tsx
+     1	import { RadialFillButton } from "@lyco-team/lilyco-ui";
+     2	import { useSnakeGame, PHASE, COLS, ROWS, type HudState } from "./hooks/useSnakeGame";
+     3	import { foodScore, foodsPerLevel, maxLevel } from "./wasm/snake_wasm.js";
+     4	const PHASE_LABEL = ["准备开始", "进行中", "已暂停", "已结束"] as const;
+     5	function Overlay({ hud, onPrimary, onRestart }: { hud: HudState; onPrimary: () => void; onRestart: () => void }) {
+     6	  if (hud.phase === PHASE.playing) return null;
+     7	  const ready = hud.phase === PHASE.ready, paused = hud.phase === PHASE.paused;
+     8	  const title = ready ? "Snake Arena" : paused ? "已暂停" : hud.won ? "完美通关" : "游戏结束";
+     9	  const eyebrow = ready ? "RUST CORE · WASM" : paused ? "PAUSED" : "GAME OVER";
+    10	  const detail = ready
+    11	    ? "方向键 / WASD 转向，空格 开始 或 暂停。吃到食物 +10 分，每 5 个提速一档。"
+    12	    : paused
+    13	      ? "窗口失焦会自动暂停。准备好后继续。"
+    14	      : hud.won
+    15	        ? `棋盘已填满，最终得分 ${hud.score}。`
+    16	        : `本局得分 ${hud.score} · 长度 ${hud.length}${hud.score > 0 && hud.score >= hud.highScore ? " · 新纪录" : ""}`;
+    17	  return (
+    18	    <div className="overlay" role="group" aria-label={title}>
+    19	      <p className="overlay-eyebrow">{eyebrow}</p>
+    20	      <h2 className="overlay-title">{title}</h2>
+    21	      <p className="overlay-detail" aria-live="polite">{detail}</p>
+    22	      <div className="overlay-action">
+    23	        <RadialFillButton variant="pill" fillColor="#6ea1ff" surfaceColor="#1b2128" inkColor="#e7eaee" hoverInkColor="#0b1220" onClick={ready || paused ? onPrimary : onRestart}>
+    24	          {ready ? "开始游戏" : paused ? "继续游戏" : "再来一局"}
+    25	        </RadialFillButton>
+    26	      </div>
+    27	    </div>
+    28	  );
+    29	}
+    30	export function App() {
+    31	  const { canvasRef, hud, primary, restart, togglePause } = useSnakeGame();
+    32	  const canPause = hud.phase === PHASE.playing || hud.phase === PHASE.paused;
+    33	  const tier = hud.level >= maxLevel() ? "已达最高档" : `下一档 ${hud.foodsEaten % foodsPerLevel()}/${foodsPerLevel()}`;
+    34	  const storageNote = hud.persistent ? "localStorage 已同步" : "内存降级（无 localStorage）";
+    35	  return (
+    36	    <div className="arena">
+    37	      <header className="arena-head">
+    38	        <div className="brand">
+    39	          <span className="brand-mark" aria-hidden="true">◆</span>
+    40	          <div>
+    41	            <h1>Snake Arena</h1>
+    42	            <p>Rust 规则引擎 · WebAssembly · Lilyco UI</p>
+    43	          </div>
+    44	        </div>
+    45	        <span className="status" data-phase={hud.phase}>
+    46	          <span className="status-dot" aria-hidden="true" />
+    47	          {PHASE_LABEL[hud.phase] ?? "未知"}
+    48	        </span>
+    49	      </header>
+    50	      <main className="panel">
+    51	        <section className="stats" aria-label="对局数据">
+    52	          <div className="stat"><span className="stat-label">分数</span><strong className="stat-value">{hud.score}</strong><span className="stat-sub">+{foodScore()} / 食物</span></div>
+    53	          <div className="stat"><span className="stat-label">最高分</span><strong className="stat-value">{hud.highScore}</strong><span className="stat-sub">{storageNote}</span></div>
+    54	          <div className="stat"><span className="stat-label">速度</span><strong className="stat-value">Lv.{hud.level}</strong><span className="stat-sub">{hud.tickMs} ms/步 · {tier}</span></div>
+    55	          <div className="stat"><span className="stat-label">长度</span><strong className="stat-value">{hud.length}</strong><span className="stat-sub">已吃 {hud.foodsEaten}</span></div>
+    56	        </section>
+    57	        <div className="board-shell" data-phase={hud.phase}>
+    58	          <canvas ref={canvasRef} className="board-canvas" role="img" aria-label={`贪吃蛇棋盘 ${COLS}×${ROWS}，当前得分 ${hud.score}，状态 ${PHASE_LABEL[hud.phase] ?? ""}`} />
+    59	          <Overlay hud={hud} onPrimary={primary} onRestart={restart} />
+    60	        </div>
+    61	        <div className="controls">
+    62	          <button type="button" className="btn-ghost" onClick={togglePause} disabled={!canPause}>{hud.phase === PHASE.paused ? "继续" : "暂停"}</button>
+    63	          <button type="button" className="btn-ghost" onClick={restart} disabled={hud.phase === PHASE.ready}>重新开始</button>
+    64	        </div>
+    65	      </main>
+    66	      <footer className="arena-foot">
+    67	        <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 转向</span>
+    68	        <span><kbd>空格</kbd> 开始 / 暂停 / 重开</span>
+    69	        <span>移动端在棋盘上滑动转向</span>
+    70	        <span className="foot-note">窗口失焦自动暂停</span>
+    71	      </footer>
+    72	    </div>
+    73	  );
+    74	}
+===== src/main.tsx
+     1	import { Component, type ErrorInfo, type ReactNode } from "react";
+     2	import { createRoot } from "react-dom/client";
+     3	import "./styles.css";
+     4	
+     5	function describe(error: unknown): string {
+     6	  try { return error instanceof Error ? error.message || error.name : String(error); } catch { return "未知错误"; }
+     7	}
+     8	function reload(): void { try { window.location.reload(); } catch { /* ignore */ } }
+     9	function Failure({ title, detail }: { title: string; detail: string }) {
+    10	  return (
+    11	    <div className="arena">
+    12	      <main className="panel failure" role="alert">
+    13	        <p className="overlay-eyebrow">SNAKE ARENA</p>
+    14	        <h1 className="overlay-title">{title}</h1>
+    15	        <p className="failure-detail">引擎未能启动：{detail}</p>
+    16	        <button type="button" className="btn-ghost" onClick={reload}>重新加载</button>
+    17	      </main>
+    18	    </div>
+    19	  );
+    20	}
+    21	
+    22	class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+    23	  state: { error: Error | null } = { error: null };
+    24	  static getDerivedStateFromError(error: unknown): { error: Error } {
+    25	    return { error: error instanceof Error ? error : new Error(describe(error)) };
+    26	  }
+    27	  componentDidCatch(error: Error, info: ErrorInfo): void {
+    28	    try { console.error("Snake Arena render error", error, info.componentStack); } catch { /* ignore */ }
+    29	  }
+    30	  render(): ReactNode {
+    31	    if (this.state.error) return <Failure title="页面渲染出错" detail={describe(this.state.error)} />;
+    32	    return this.props.children;
+    33	  }
+    34	}
+    35	
+    36	async function boot(): Promise<void> {
+    37	  const container = document.getElementById("root");
+    38	  if (!container) return;
+    39	  const root = createRoot(container);
+    40	  try {
+    41	    const wasm = await import("./wasm/snake_wasm.js");
+    42	    await wasm.default();
+    43	    const { App } = await import("./App");
+    44	    root.render(<ErrorBoundary><App /></ErrorBoundary>);
+    45	  } catch (error) {
+    46	    root.render(<Failure title="游戏引擎加载失败" detail={describe(error)} />);
+    47	  }
+    48	}
+    49	
+    50	void boot();
+===== src/styles.css
+     1	@import "tailwindcss";
+     2	@import "@lyco-team/lilyco-ui/styles.css";
+     3	@source "../node_modules/@lyco-team/lilyco-ui/dist-lib";
+     4	/* Design tokens mirrored from lilyco-ui docs/ui/04-tokens.md (light + dark). */
+     5	:root {
+     6	  color-scheme: light;
+     7	  --canvas: #f6f7f9; --surface: #ffffff; --surface-2: #f1f3f5; --surface-3: #e7eaee;
+     8	  --hairline: #e0e3e8; --control: #7d8794; --ink: #16191d; --ink-muted: #5f6b7a;
+     9	  --accent: #2563eb; --on-accent: #ffffff; --ok: #0e7a55; --warn: #8a5a06; --danger: #b3261e;
+    10	  --r-control: 8px; --r-panel: 12px; --r-pill: 999px;
+    11	  --ui: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    12	  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Noto Sans Mono CJK SC", monospace;
+    13	  --shadow-card: 0 1px 2px rgba(22, 25, 29, 0.06), 0 4px 16px rgba(22, 25, 29, 0.06);
+    14	}
+    15	@media (prefers-color-scheme: dark) {
+    16	  :root {
+    17	    color-scheme: dark;
+    18	    --canvas: #0d1014; --surface: #151a20; --surface-2: #1b2128; --surface-3: #232b34;
+    19	    --hairline: #28313b; --control: #5f6d7c; --ink: #e7eaee; --ink-muted: #9aa6b4;
+    20	    --accent: #6ea1ff; --on-accent: #0b1220; --ok: #3ddc97; --warn: #f0b23a; --danger: #ff7b72;
+    21	    --shadow-card: none;
+    22	  }
+    23	}
+    24	* { box-sizing: border-box; }
+    25	html, body { margin: 0; }
+    26	body { background: var(--canvas); color: var(--ink); font: 400 15px/1.6 var(--ui); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    27	#root { min-height: 100vh; }
+    28	.arena { max-width: 720px; margin: 0 auto; padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 16px; }
+    29	.arena-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    30	.brand { display: flex; align-items: center; gap: 12px; }
+    31	.brand-mark { color: var(--accent); font-size: 22px; line-height: 1; }
+    32	.brand h1 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.2px; font-weight: 650; }
+    33	.brand p { margin: 2px 0 0; color: var(--ink-muted); font-size: 12.5px; line-height: 1.5; }
+    34	.status {
+    35	  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; white-space: nowrap;
+    36	  border: 1px solid var(--hairline); border-radius: var(--r-pill); background: var(--surface);
+    37	  font-size: 12.5px; color: var(--ink-muted);
+    38	}
+    39	.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); }
+    40	.status[data-phase="0"] .status-dot { background: var(--accent); }
+    41	.status[data-phase="1"] .status-dot { background: var(--ok); }
+    42	.status[data-phase="2"] .status-dot { background: var(--warn); }
+    43	.status[data-phase="3"] .status-dot { background: var(--danger); }
+    44	.panel {
+    45	  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-panel);
+    46	  padding: 24px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px;
+    47	}
+    48	.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    49	.stat {
+    50	  display: flex; flex-direction: column; gap: 2px; padding: 12px; min-width: 0;
+    51	  border-radius: var(--r-control); background: var(--surface-2); border: 1px solid var(--hairline);
+    52	}
+    53	.stat-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-muted); }
+    54	.stat-value { font: 600 22px/1.2 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+    55	.stat-sub { font-size: 12px; color: var(--ink-muted); line-height: 1.4; overflow-wrap: anywhere; }
+    56	.board-shell { position: relative; border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--hairline); background: #0d1117; }
+    57	.board-canvas {
+    58	  display: block; width: 100%; aspect-ratio: 1 / 1; height: auto;
+    59	  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    60	}
+    61	.overlay {
+    62	  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    63	  text-align: center; gap: 8px; padding: 24px; pointer-events: none;
+    64	  background: rgba(13, 17, 23, 0.86); color: #e7eaee;
+    65	}
+    66	.overlay-eyebrow { margin: 0; font: 600 11.5px/1.4 var(--mono); letter-spacing: 2px; color: #6ea1ff; }
+    67	.overlay-title { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.2px; color: #ffffff; }
+    68	.overlay-detail { margin: 0; max-width: 40ch; font-size: 14px; line-height: 1.6; color: #b4bfcc; }
+    69	.overlay-action { margin-top: 8px; pointer-events: auto; }
+    70	.overlay-action .lilyco-radial-btn { transition: transform 0.2s cubic-bezier(0.3, 0.88, 0.12, 1.01); }
+    71	.overlay-action .lilyco-radial-btn:active { transform: scale(0.97); }
+    72	.overlay-action .lilyco-radial-btn:focus-visible { outline: 2px solid #e7eaee; outline-offset: 2px; }
+    73	.controls { display: flex; gap: 8px; justify-content: flex-end; }
+    74	.btn-ghost {
+    75	  appearance: none; height: 40px; padding: 0 16px; border-radius: var(--r-control);
+    76	  border: 1px solid var(--control); background: var(--surface); color: var(--ink);
+    77	  font: 600 13px/1.4 var(--ui); cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease;
+    78	}
+    79	.btn-ghost:hover:not(:disabled) { background: var(--surface-2); }
+    80	.btn-ghost:active:not(:disabled) { background: var(--surface-3); }
+    81	.btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    82	.btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    83	.arena-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 12.5px; color: var(--ink-muted); }
+    84	.arena-foot span { display: inline-flex; align-items: center; gap: 4px; }
+    85	.foot-note { margin-left: auto; }
+    86	kbd {
+    87	  display: inline-flex; align-items: center; justify-content: center; min-width: 21px; min-height: 21px; padding: 0 5px;
+    88	  border: 1px solid var(--control); border-bottom-width: 2px; border-radius: 5px;
+    89	  font: 500 12px/1.45 var(--ui); color: var(--ink); background: var(--surface);
+    90	}
+    91	.failure { margin-top: 48px; }
+    92	.failure .overlay-title { color: var(--ink); }
+    93	.failure-detail { margin: 0; color: var(--ink-muted); overflow-wrap: anywhere; }
+    94	@media (max-width: 720px) {
+    95	  .arena { padding: 16px 12px 24px; }
+    96	  .panel { padding: 16px; gap: 12px; }
+    97	  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    98	  .stat { padding: 8px 12px; }
+    99	  .foot-note { margin-left: 0; }
+   100	}
+   101	@media (prefers-reduced-motion: reduce) {
+   102	  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+   103	}
+===== src/lib/input.ts
+     1	/** Keyboard mapping shared by the game loop and unit tests. */
+     2	
+     3	/** Direction indices match the wasm boundary: 0 up, 1 right, 2 down, 3 left. */
+     4	export type Dir = 0 | 1 | 2 | 3;
+     5	export type Action = { type: "turn"; dir: Dir } | { type: "primary" };
+     6	
+     7	export interface KeyLike {
+     8	  key?: unknown; code?: unknown; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean;
+     9	  repeat?: boolean; isComposing?: boolean; defaultPrevented?: boolean; target?: EventTarget | null;
+    10	}
+    11	
+    12	const KEY_DIRS: Record<string, Dir> = { arrowup: 0, w: 0, arrowright: 1, d: 1, arrowdown: 2, s: 2, arrowleft: 3, a: 3 };
+    13	const CODE_DIRS: Record<string, Dir> = { ArrowUp: 0, KeyW: 0, ArrowRight: 1, KeyD: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 3, KeyA: 3 };
+    14	
+    15	function isEditable(target: EventTarget | null | undefined): boolean {
+    16	  if (!target || typeof target !== "object") return false;
+    17	  const el = target as { tagName?: unknown; isContentEditable?: unknown };
+    18	  const tag = typeof el.tagName === "string" ? el.tagName.toUpperCase() : "";
+    19	  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+    20	}
+    21	
+    22	/**
+    23	 * Translate a keyboard event into a game action. Returns null for anything
+    24	 * unrecognised, modified (Ctrl/Meta/Alt), composing, editable-target or
+    25	 * already-handled events, so illegal input is simply ignored.
+    26	 */
+    27	export function keyToAction(event: KeyLike | null | undefined): Action | null {
+    28	  if (!event || event.defaultPrevented || event.isComposing) return null;
+    29	  if (event.ctrlKey || event.metaKey || event.altKey) return null;
+    30	  if (isEditable(event.target)) return null;
+    31	  const key = typeof event.key === "string" ? event.key.toLowerCase() : "";
+    32	  const code = typeof event.code === "string" ? event.code : "";
+    33	  if (key === " " || key === "spacebar" || key === "space" || code === "Space") return event.repeat ? null : { type: "primary" };
+    34	  const dir = KEY_DIRS[key] ?? CODE_DIRS[code];
+    35	  return dir === undefined ? null : { type: "turn", dir };
+    36	}
+===== src/lib/swipe.ts
+     1	import type { Dir } from "./input";
+     2	
+     3	export const SWIPE_THRESHOLD_PX = 24;
+     4	
+     5	/** Classify a touch displacement as a direction; null means tap or noise. */
+     6	export function classifySwipe(dx: number, dy: number, threshold = SWIPE_THRESHOLD_PX): Dir | null {
+     7	  if (!Number.isFinite(dx) || !Number.isFinite(dy)) return null;
+     8	  const limit = Number.isFinite(threshold) && threshold > 0 ? threshold : SWIPE_THRESHOLD_PX;
+     9	  const ax = Math.abs(dx), ay = Math.abs(dy);
+    10	  if (Math.max(ax, ay) < limit) return null;
+    11	  if (ax >= ay) return dx > 0 ? 1 : 3;
+    12	  return dy > 0 ? 2 : 0;
+    13	}
+===== src/lib/loop.ts
+     1	/** Fixed-step accumulator that tolerates stalled frames and hostile values. */
+     2	export const MAX_FRAME_DT_MS = 250;
+     3	export const MAX_STEPS_PER_FRAME = 4;
+     4	export const FALLBACK_TICK_MS = 150;
+     5	
+     6	export interface AdvanceResult { steps: number; acc: number; }
+     7	
+     8	/**
+     9	 * Feed elapsed wall time into the fixed-step accumulator.
+    10	 * Non-finite/negative deltas are ignored, huge deltas are clamped so a
+    11	 * backgrounded tab or sleeping laptop cannot trigger a burst of steps, and
+    12	 * the accumulator always stays in `[0, tick)`.
+    13	 */
+    14	export function advance(acc: number, dtMs: number, tickMs: number): AdvanceResult {
+    15	  const tick = Number.isFinite(tickMs) && tickMs >= 1 ? tickMs : FALLBACK_TICK_MS;
+    16	  const safeAcc = Number.isFinite(acc) && acc > 0 ? acc % tick : 0;
+    17	  if (!Number.isFinite(dtMs) || dtMs <= 0) return { steps: 0, acc: safeAcc };
+    18	  let total = safeAcc + Math.min(dtMs, MAX_FRAME_DT_MS);
+    19	  let steps = Math.floor(total / tick);
+    20	  if (steps > MAX_STEPS_PER_FRAME) {
+    21	    steps = MAX_STEPS_PER_FRAME;
+    22	    total = 0; // drop the backlog instead of spiralling after a stall
+    23	  } else {
+    24	    total -= steps * tick;
+    25	  }
+    26	  return { steps, acc: total };
+    27	}
+===== src/lib/render.ts
+     1	/** Canvas renderer: terminal-dark board with lilyco-ui accent/ok signal colors. */
+     2	export interface Segment { x: number; y: number; }
+     3	export interface DrawInput {
+     4	  cols: number; rows: number; segments: Segment[]; food: Segment | null;
+     5	  phase: number; // 0 ready, 1 playing, 2 paused, 3 game over
+     6	  won: boolean; timeMs: number; pixelWidth: number; pixelHeight: number;
+     7	  dir: number; // 0 up, 1 right, 2 down, 3 left
+     8	}
+     9	// Terminal palette from lilyco-ui tokens; accent = snake, ok = food, danger = dead head.
+    10	const BOARD_BG = "#0d1117", GRID_LINE = "rgba(231, 234, 238, 0.045)", HEAD = "#6ea1ff";
+    11	const BODY_RGB = "110, 161, 255", FOOD = "#3ddc97", EYE = "#0d1117", WORN = "#ff7b72";
+    12	/** Interpolate head-first flat `[x,y,...]` positions; snaps on resets/teleports. */
+    13	export function interpolateSegments(prev: ArrayLike<number>, cur: ArrayLike<number>, alpha: number): Segment[] {
+    14	  const a = Number.isFinite(alpha) ? Math.min(1, Math.max(0, alpha)) : 0;
+    15	  const count = Math.floor(cur.length / 2), prevCount = Math.floor(prev.length / 2), out: Segment[] = [];
+    16	  for (let i = 0; i < count; i++) {
+    17	    const cx = cur[i * 2], cy = cur[i * 2 + 1];
+    18	    if (i < prevCount) {
+    19	      const px = prev[i * 2], py = prev[i * 2 + 1];
+    20	      if (Number.isFinite(px) && Number.isFinite(py) && Math.abs(cx - px) <= 1 && Math.abs(cy - py) <= 1) {
+    21	        out.push({ x: px + (cx - px) * a, y: py + (cy - py) * a }); continue;
+    22	      }
+    23	    }
+    24	    out.push({ x: cx, y: cy });
+    25	  }
+    26	  return out;
+    27	}
+    28	function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+    29	  const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+    30	  ctx.beginPath(); ctx.moveTo(x + radius, y);
+    31	  ctx.arcTo(x + w, y, x + w, y + h, radius); ctx.arcTo(x + w, y + h, x, y + h, radius);
+    32	  ctx.arcTo(x, y + h, x, y, radius); ctx.arcTo(x, y, x + w, y, radius); ctx.closePath();
+    33	}
+    34	export function drawBoard(ctx: CanvasRenderingContext2D, input: DrawInput): void {
+    35	  const { cols, rows, pixelWidth, pixelHeight } = input;
+    36	  if (!ctx || !Number.isFinite(cols) || !Number.isFinite(rows) || cols < 1 || rows < 1) return;
+    37	  if (!Number.isFinite(pixelWidth) || !Number.isFinite(pixelHeight) || pixelWidth < 1 || pixelHeight < 1) return;
+    38	  const cell = Math.min(pixelWidth / cols, pixelHeight / rows);
+    39	  const boardW = cell * cols, boardH = cell * rows;
+    40	  const offX = (pixelWidth - boardW) / 2, offY = (pixelHeight - boardH) / 2;
+    41	  ctx.save();
+    42	  ctx.clearRect(0, 0, pixelWidth, pixelHeight);
+    43	  ctx.fillStyle = BOARD_BG; ctx.fillRect(0, 0, pixelWidth, pixelHeight);
+    44	  // Hairline grid.
+    45	  ctx.strokeStyle = GRID_LINE; ctx.lineWidth = Math.max(1, cell * 0.03); ctx.beginPath();
+    46	  for (let x = 0; x <= cols; x++) { const gx = offX + x * cell; ctx.moveTo(gx, offY); ctx.lineTo(gx, offY + boardH); }
+    47	  for (let y = 0; y <= rows; y++) { const gy = offY + y * cell; ctx.moveTo(offX, gy); ctx.lineTo(offX + boardW, gy); }
+    48	  ctx.stroke();
+    49	  // Food: soft ring + solid core, gently pulsing unless paused/finished.
+    50	  if (input.food) {
+    51	    const pulse = input.phase === 1 ? 1 + 0.08 * Math.sin(input.timeMs / 220) : 1;
+    52	    const fx = offX + (input.food.x + 0.5) * cell, fy = offY + (input.food.y + 0.5) * cell;
+    53	    ctx.fillStyle = "rgba(61, 220, 151, 0.22)"; ctx.beginPath(); ctx.arc(fx, fy, cell * 0.42 * pulse, 0, Math.PI * 2); ctx.fill();
+    54	    ctx.fillStyle = FOOD; ctx.beginPath(); ctx.arc(fx, fy, cell * 0.27 * pulse, 0, Math.PI * 2); ctx.fill();
+    55	  }
+    56	  const total = input.segments.length, inset = cell * 0.09, size = cell - inset * 2;
+    57	  // Body first (tail → neck), then the head on top.
+    58	  for (let i = total - 1; i >= 0; i--) {
+    59	    const seg = input.segments[i];
+    60	    if (!Number.isFinite(seg.x) || !Number.isFinite(seg.y)) continue;
+    61	    const x = offX + seg.x * cell + inset, y = offY + seg.y * cell + inset;
+    62	    if (i > 0) {
+    63	      const t = total > 1 ? i / (total - 1) : 1;
+    64	      ctx.fillStyle = `rgba(${BODY_RGB}, ${(0.85 - t * 0.5).toFixed(3)})`;
+    65	      roundedRect(ctx, x, y, size, size, cell * 0.28); ctx.fill();
+    66	      ctx.strokeStyle = `rgba(${BODY_RGB}, 0.85)`; ctx.lineWidth = Math.max(1, cell * 0.045); ctx.stroke();
+    67	      continue;
+    68	    }
+    69	    ctx.fillStyle = input.phase === 3 && !input.won ? WORN : HEAD;
+    70	    roundedRect(ctx, x, y, size, size, cell * 0.34); ctx.fill();
+    71	    // Eyes look toward travel direction (from head to neck).
+    72	    const neck = input.segments[1];
+    73	    let dx = neck ? Math.sign(Math.round(seg.x - neck.x)) : 0, dy = neck ? Math.sign(Math.round(seg.y - neck.y)) : 0;
+    74	    if (dx === 0 && dy === 0) {
+    75	      dx = input.dir === 3 ? -1 : input.dir === 1 ? 1 : 0;
+    76	      dy = input.dir === 0 ? -1 : input.dir === 2 ? 1 : 0;
+    77	    }
+    78	    const spread = cell * 0.19, look = cell * 0.2, eyeR = Math.max(1, cell * 0.075);
+    79	    ctx.fillStyle = EYE;
+    80	    for (const side of [-1, 1]) {
+    81	      const px = offX + (seg.x + 0.5 + dx * look + (dx !== 0 ? 0 : side * spread)) * cell;
+    82	      const py = offY + (seg.y + 0.5 + dy * look + (dy !== 0 ? 0 : side * spread)) * cell;
+    83	      ctx.beginPath(); ctx.arc(px, py, eyeR, 0, Math.PI * 2); ctx.fill();
+    84	    }
+    85	  }
+    86	  ctx.restore();
+    87	}
+===== src/lib/storage.ts
+     1	/** High-score persistence for `snake.highscore` that never throws. */
+     2	export const HIGH_SCORE_KEY = "snake.highscore";
+     3	export const MAX_SCORE = 1_000_000_000;
+     4	
+     5	export interface StorageLike {
+     6	  getItem(key: string): string | null;
+     7	  setItem(key: string, value: string): void;
+     8	}
+     9	export interface HighScoreStore {
+    10	  /** False once any storage access failed; the in-memory value still works. */
+    11	  readonly persistent: boolean;
+    12	  load(): number;
+    13	  current(): number;
+    14	  /** Returns true only when the best score increased. Never throws. */
+    15	  save(score: number): boolean;
+    16	}
+    17	
+    18	export function sanitizeScore(value: unknown): number {
+    19	  if (typeof value !== "number" || !Number.isFinite(value)) return 0;
+    20	  const floored = Math.floor(value);
+    21	  return floored <= 0 ? 0 : Math.min(floored, MAX_SCORE);
+    22	}
+    23	
+
+[lines 422-455 of 884 cut (2 KB); full output saved to /home/lilyco/.local/share/opencode/shell/75b72fa049e0d6900d2fe67d34dc9c64969051fe/sh_28a1d28bc001H53FYz4Ut9L2x4.out]
+
+    58	      return true;
+    59	    },
+    60	  };
+    61	}
+===== src/lib/lib.test.ts
+     1	import { describe, expect, test } from "bun:test";
+     2	import { createHighScoreStore, parseScore, sanitizeScore, HIGH_SCORE_KEY, MAX_SCORE, type StorageLike } from "./storage";
+     3	import { keyToAction } from "./input";
+     4	import { classifySwipe } from "./swipe";
+     5	import { advance, MAX_FRAME_DT_MS, MAX_STEPS_PER_FRAME, FALLBACK_TICK_MS } from "./loop";
+     6	import { interpolateSegments } from "./render";
+     7	
+     8	class MemStorage implements StorageLike {
+     9	  data = new Map<string, string>(); failGet = false; failSet = false; writes = 0;
+    10	  getItem(key: string): string | null { if (this.failGet) throw new Error("get blocked"); return this.data.get(key) ?? null; }
+    11	  setItem(key: string, value: string): void { if (this.failSet) throw new Error("quota"); this.writes++; this.data.set(key, value); }
+    12	}
+    13	
+    14	describe("high score storage", () => {
+    15	  test("degrades to memory without storage or when access throws", () => {
+    16	    expect(HIGH_SCORE_KEY).toBe("snake.highscore");
+    17	    const store = createHighScoreStore(null);
+    18	    expect([store.persistent, store.load(), store.save(50), store.current(), store.load()]).toEqual([false, 0, true, 50, 50]);
+    19	    for (const bad of [30, NaN, -10, Infinity]) expect(store.save(bad)).toBe(false);
+    20	    const backend = new MemStorage(); backend.data.set(HIGH_SCORE_KEY, "30"); backend.failGet = true;
+    21	    const thrown = createHighScoreStore(backend);
+    22	    expect([thrown.persistent, thrown.load(), thrown.save(40), thrown.current()]).toEqual([false, 0, true, 40]);
+    23	    const quota = new MemStorage(); quota.failSet = true;
+    24	    const qs = createHighScoreStore(quota);
+    25	    expect([qs.save(20), qs.current(), qs.persistent, qs.save(25), qs.current()]).toEqual([true, 20, false, true, 25]);
+    26	    const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    27	    try {
+    28	      Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("SecurityError"); } });
+    29	      const g = createHighScoreStore();
+    30	      expect([g.persistent, g.save(5), g.load()]).toEqual([false, true, 5]);
+    31	    } finally {
+    32	      if (original) Object.defineProperty(globalThis, "localStorage", original);
+    33	      else delete (globalThis as { localStorage?: unknown }).localStorage;
+    34	    }
+    35	  });
+    36	
+    37	  test("persists only improvements, floors fractions and caps absurd scores", () => {
+    38	    const backend = new MemStorage(); backend.data.set(HIGH_SCORE_KEY, "40");
+    39	    const store = createHighScoreStore(backend);
+    40	    expect([store.persistent, store.load(), store.save(25), backend.writes]).toEqual([true, 40, false, 0]);
+    41	    expect([store.save(60), backend.data.get(HIGH_SCORE_KEY), store.save(60), sanitizeScore(12.9)]).toEqual([true, "60", false, 12]);
+    42	    expect([store.save(1e15), store.current()]).toEqual([true, MAX_SCORE]);
+    43	    backend.data.set(HIGH_SCORE_KEY, "5"); // another tab lowered it: never regress
+    44	    expect(store.load()).toBe(MAX_SCORE);
+    45	  });
+    46	
+    47	  test("parses only clean non-negative integers, rejecting corrupt data", () => {
+    48	    expect([parseScore("77"), parseScore(" 77 "), parseScore("0012"), parseScore("0"), parseScore("999999999999")]).toEqual([77, 77, 12, 0, MAX_SCORE]);
+    49	    for (const junk of ["abc", "-5", "12.5", "", "   ", "1e9", "0x10", "12abc", "99999999999999999999", "+7", null, undefined, {}]) expect(parseScore(junk)).toBe(0);
+    50	    const backend = new MemStorage(); backend.data.set(HIGH_SCORE_KEY, "{corrupt}");
+    51	    const store = createHighScoreStore(backend);
+    52	    expect([store.load(), store.save(10)]).toEqual([0, true]);
+    53	    backend.data.set(HIGH_SCORE_KEY, "90");
+    54	    expect(store.load()).toBe(90);
+    55	  });
+    56	});
+    57	
+    58	describe("keyboard mapping", () => {
+    59	  test("maps arrows and WASD case-insensitively, with code fallback", () => {
+    60	    const cases: Array<[Record<string, unknown>, unknown]> = [
+    61	      [{ key: "ArrowUp" }, { type: "turn", dir: 0 }], [{ key: "ArrowRight" }, { type: "turn", dir: 1 }],
+    62	      [{ key: "ArrowDown" }, { type: "turn", dir: 2 }], [{ key: "ArrowLeft" }, { type: "turn", dir: 3 }],
+    63	      [{ key: "w" }, { type: "turn", dir: 0 }], [{ key: "D" }, { type: "turn", dir: 1 }],
+    64	      [{ key: "s" }, { type: "turn", dir: 2 }], [{ key: "A" }, { type: "turn", dir: 3 }],
+    65	      [{ key: "ц", code: "KeyW" }, { type: "turn", dir: 0 }], // non-QWERTY layout
+    66	    ];
+    67	    for (const [event, expected] of cases) expect(keyToAction(event)).toEqual(expected);
+    68	  });
+    69	
+    70	  test("maps space to primary, ignores repeat, rejects modifiers/editable/junk", () => {
+    71	    for (const event of [{ key: " " }, { key: " ", code: "Space" }, { key: "Spacebar" }]) expect(keyToAction(event)).toEqual({ type: "primary" });
+    72	    expect([keyToAction({ key: " ", repeat: true }), keyToAction({ key: "ArrowUp", repeat: true })]).toEqual([null, { type: "turn", dir: 0 }]);
+    73	    const target = (tagName: string, isContentEditable = false) => ({ tagName, isContentEditable }) as unknown as EventTarget;
+    74	    for (const event of [null, undefined, {}, { key: "q" }, { key: "Enter" }, { key: 42 }]) expect(keyToAction(event)).toBeNull();
+    75	    for (const event of [
+    76	      { key: "ArrowUp", ctrlKey: true }, { key: "ArrowUp", metaKey: true }, { key: "ArrowUp", altKey: true }, { key: " ", ctrlKey: true },
+    77	      { key: "ArrowUp", isComposing: true }, { key: "ArrowUp", defaultPrevented: true }, { key: "ArrowUp", target: target("INPUT") },
+    78	      { key: "w", target: target("textarea") }, { key: "w", target: target("SELECT") }, { key: "w", target: target("DIV", true) },
+    79	    ]) expect(keyToAction(event)).toBeNull();
+    80	    expect(keyToAction({ key: "w", target: target("DIV") })).toEqual({ type: "turn", dir: 0 });
+    81	  });
+    82	});
+    83	
+    84	describe("swipe classification", () => {
+    85	  test("detects dominant axis beyond threshold and ignores noise", () => {
+    86	    expect([classifySwipe(0, 0), classifySwipe(10, 5), classifySwipe(NaN, 30), classifySwipe(30, Infinity)]).toEqual([null, null, null, null]);
+    87	    expect([classifySwipe(24, 0), classifySwipe(-24, 0), classifySwipe(0, 30), classifySwipe(0, -30)]).toEqual([1, 3, 2, 0]);
+    88	    expect([classifySwipe(40, 20), classifySwipe(20, 40), classifySwipe(30, 0, -5), classifySwipe(30, 0, 0), classifySwipe(5, 0, 2)]).toEqual([1, 2, 1, 1, 1]);
+    89	  });
+    90	});
+    91	
+    92	describe("fixed-step accumulator", () => {
+    93	  test("accumulates fractional frames into whole steps", () => {
+    94	    let acc = 0, steps = 0;
+    95	    for (let i = 0; i < 9; i++) {
+    96	      const r = advance(acc, 16, 150);
+    97	      acc = r.acc; steps += r.steps;
+    98	      expect(acc >= 0 && acc < 150).toBe(true);
+    99	    }
+   100	    expect(steps).toBe(0);
+   101	    const r = advance(acc, 16, 150);
+   102	    expect([r.steps, r.acc < 150]).toEqual([1, true]);
+   103	  });
+   104	
+   105	  test("clamps stalled frames, caps catch-up and ignores hostile values", () => {
+   106	    expect(advance(0, 5000, 150)).toEqual({ steps: 1, acc: MAX_FRAME_DT_MS - 150 });
+   107	    expect(advance(0, 250, 60)).toEqual({ steps: MAX_STEPS_PER_FRAME, acc: 10 });
+   108	    expect(advance(140, 250, 60)).toEqual({ steps: MAX_STEPS_PER_FRAME, acc: 30 });
+   109	    expect(advance(0, 250, 50)).toEqual({ steps: MAX_STEPS_PER_FRAME, acc: 0 });
+   110	    const huge = advance(1e9, 16, 60);
+   111	    expect(huge.steps <= MAX_STEPS_PER_FRAME && huge.acc < 60).toBe(true);
+   112	    for (const dt of [NaN, -5, Infinity, -Infinity, 0]) expect(advance(10, dt, 150)).toEqual({ steps: 0, acc: 10 });
+   113	    expect([advance(NaN, 16, 150), advance(-20, 16, 150), advance(0, 150, 0), advance(0, 150, NaN), FALLBACK_TICK_MS])
+   114	      .toEqual([{ steps: 0, acc: 16 }, { steps: 0, acc: 16 }, { steps: 1, acc: 0 }, { steps: 1, acc: 0 }, 150]);
+   115	  });
+   116	});
+   117	
+   118	describe("segment interpolation", () => {
+   119	  test("interpolates existing segments and snaps new tails/resets", () => {
+   120	    const out = interpolateSegments([2, 2, 1, 2, 0, 2], [3, 2, 2, 2, 1, 2, 0, 2], 0.5);
+   121	    expect([out.length, out[0], out[1], out[3]]).toEqual([4, { x: 2.5, y: 2 }, { x: 1.5, y: 2 }, { x: 0, y: 2 }]);
+   122	    expect(interpolateSegments([2, 2, 1, 2, 0, 2], [5, 5, 1, 2, 0, 2], 0.5)[0]).toEqual({ x: 5, y: 5 });
+   123	    expect(interpolateSegments([NaN, 1], [3, 2], NaN)[0]).toEqual({ x: 3, y: 2 });
+   124	  });
+   125	});
+===== src/hooks/useSnakeGame.ts
+     1	import { useCallback, useEffect, useRef, useState } from "react";
+     2	import { SnakeGame } from "../wasm/snake_wasm.js";
+     3	import { keyToAction, type Action, type Dir } from "../lib/input";
+     4	import { classifySwipe } from "../lib/swipe";
+     5	import { advance } from "../lib/loop";
+     6	import { createHighScoreStore, HIGH_SCORE_KEY, type HighScoreStore } from "../lib/storage";
+     7	import { drawBoard, interpolateSegments } from "../lib/render";
+     8	export const PHASE = { ready: 0, playing: 1, paused: 2, over: 3 } as const;
+     9	export const COLS = 22;
+    10	export const ROWS = 22;
+    11	export interface HudState { phase: number; score: number; highScore: number; level: number; tickMs: number; length: number; foodsEaten: number; won: boolean; persistent: boolean; }
+    12	const INITIAL_HUD: HudState = { phase: 0, score: 0, highScore: 0, level: 0, tickMs: 150, length: 3, foodsEaten: 0, won: false, persistent: true };
+    13	/** Seed for the Rust RNG; crypto is preferred, time is a safe fallback. */
+    14	function randomSeed(): number {
+    15	  try {
+    16	    const api = (globalThis as { crypto?: { getRandomValues?: (a: Uint32Array) => Uint32Array } }).crypto;
+    17	    if (api && typeof api.getRandomValues === "function") {
+    18	      const buffer = new Uint32Array(1); api.getRandomValues(buffer); return buffer[0] >>> 0;
+    19	    }
+    20	  } catch { /* fall through to the time-based seed */ }
+    21	  const time = typeof Date !== "undefined" ? Date.now() : 0;
+    22	  const perf = typeof performance !== "undefined" && typeof performance.now === "function" ? performance.now() : 0;
+    23	  return ((time ^ Math.floor(perf * 1000)) >>> 0) || 1;
+    24	}
+    25	/** Head/neck delta gives the travel direction even mid-interpolation. */
+    26	function directionFrom(flat: ArrayLike<number>): number {
+    27	  if (flat.length >= 4) {
+    28	    const dx = flat[0] - flat[2], dy = flat[1] - flat[3];
+    29	    if (dx !== 0) return dx > 0 ? 1 : 3;
+    30	    if (dy !== 0) return dy > 0 ? 2 : 0;
+    31	  }
+    32	  return 1;
+    33	}
+    34	export function useSnakeGame() {
+    35	  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    36	  const gameRef = useRef<SnakeGame | null>(null);
+    37	  const prevSnakeRef = useRef<number[]>([]);
+    38	  const accRef = useRef(0);
+    39	  const storeRef = useRef<HighScoreStore | null>(null);
+    40	  const hudKeyRef = useRef("");
+    41	  const [hud, setHud] = useState<HudState>(INITIAL_HUD);
+    42	  if (!storeRef.current) storeRef.current = createHighScoreStore();
+    43	  const syncHud = useCallback(() => {
+    44	    const game = gameRef.current, store = storeRef.current;
+    45	    if (!game || !store) return;
+    46	    const score = game.score();
+    47	    if (score > store.current()) store.save(score);
+    48	    const next: HudState = {
+    49	      phase: game.phase(), score, highScore: store.current(), level: game.level(), tickMs: game.tickMs(),
+    50	      length: game.snakeLen(), foodsEaten: game.foodsEaten(), won: game.won(), persistent: store.persistent,
+    51	    };
+    52	    const key = Object.values(next).join("|");
+    53	    if (key !== hudKeyRef.current) { hudKeyRef.current = key; setHud(next); }
+    54	  }, []);
+    55	  const resetClock = useCallback(() => {
+    56	    const game = gameRef.current;
+    57	    prevSnakeRef.current = game ? Array.from(game.snake()) : [];
+    58	    accRef.current = 0;
+    59	  }, []);
+    60	  const primary = useCallback(() => {
+    61	    const game = gameRef.current;
+    62	    if (!game) return;
+    63	    const phase = game.phase();
+    64	    if (phase === PHASE.ready) game.start();
+    65	    else if (phase === PHASE.playing || phase === PHASE.paused) game.togglePause();
+    66	    else game.restart(randomSeed());
+    67	    resetClock(); syncHud();
+    68	  }, [resetClock, syncHud]);
+    69	  const restart = useCallback(() => {
+    70	    const game = gameRef.current;
+    71	    if (!game) return;
+    72	    game.restart(randomSeed()); resetClock(); syncHud();
+    73	  }, [resetClock, syncHud]);
+    74	  const togglePause = useCallback(() => {
+    75	    const game = gameRef.current;
+    76	    if (game && game.togglePause()) { resetClock(); syncHud(); }
+    77	  }, [resetClock, syncHud]);
+    78	  const autoPause = useCallback(() => {
+    79	    const game = gameRef.current;
+    80	    if (game && game.pause()) { resetClock(); syncHud(); }
+    81	  }, [resetClock, syncHud]);
+    82	  const turn = useCallback((dir: Dir) => { gameRef.current?.turn(dir); }, []);
+    83	  // Game instance + fixed-step requestAnimationFrame loop.
+    84	  useEffect(() => {
+    85	    let game: SnakeGame;
+    86	    try { game = new SnakeGame(COLS, ROWS, randomSeed()); } catch { return; }
+    87	    gameRef.current = game;
+    88	    prevSnakeRef.current = Array.from(game.snake());
+    89	    syncHud();
+    90	    const draw = (now: number) => {
+    91	      const canvas = canvasRef.current, current = gameRef.current;
+    92	      if (!canvas || !current) return;
+    93	      const ctx = canvas.getContext("2d");
+    94	      if (!ctx) return;
+    95	      const rect = canvas.getBoundingClientRect();
+    96	      const width = Math.floor(rect.width), height = Math.floor(rect.height);
+    97	      if (width <= 0 || height <= 0) return;
+    98	      const dpr = Math.min(Math.max(globalThis.devicePixelRatio || 1, 1), 2.5);
+    99	      const bw = Math.round(width * dpr), bh = Math.round(height * dpr);
+   100	      if (canvas.width !== bw) canvas.width = bw;
+   101	      if (canvas.height !== bh) canvas.height = bh;
+   102	      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+   103	      const phase = current.phase(), cur = current.snake(), food = current.food();
+   104	      const alpha = phase === PHASE.playing ? Math.min(1, Math.max(0, accRef.current / Math.max(1, current.tickMs()))) : 0;
+   105	      drawBoard(ctx, {
+   106	        cols: current.width(), rows: current.height(), phase, won: current.won(), timeMs: now,
+   107	        pixelWidth: width, pixelHeight: height, dir: directionFrom(cur),
+   108	        segments: interpolateSegments(prevSnakeRef.current, cur, alpha),
+   109	        food: food.length >= 2 ? { x: food[0], y: food[1] } : null,
+   110	      });
+   111	    };
+   112	    let raf = 0, last = performance.now();
+   113	    const frame = (now: number) => {
+   114	      try {
+   115	        const current = gameRef.current;
+   116	        if (!current) return;
+   117	        const dt = now - last; last = now;
+   118	        if (current.phase() === PHASE.playing) {
+   119	          const { steps, acc } = advance(accRef.current, dt, current.tickMs());
+   120	          accRef.current = acc;
+   121	          let hudChanged = false;
+   122	          for (let i = 0; i < steps; i++) {
+   123	            prevSnakeRef.current = Array.from(current.snake());
+   124	            const event = current.step();
+   125	            if (event === 3 || event === 4) { prevSnakeRef.current = Array.from(current.snake()); accRef.current = 0; }
+   126	            if (event !== 0 && event !== 1) hudChanged = true;
+   127	            if (current.phase() !== PHASE.playing) { accRef.current = 0; hudChanged = true; break; }
+   128	          }
+   129	          if (hudChanged) syncHud();
+   130	        } else if (accRef.current !== 0) {
+   131	          accRef.current = 0;
+   132	        }
+   133	        draw(now);
+   134	        raf = requestAnimationFrame(frame);
+   135	      } catch {
+   136	        raf = 0; // stop the loop instead of spamming errors every frame
+   137	      }
+   138	    };
+   139	    raf = requestAnimationFrame(frame);
+   140	    return () => {
+   141	      cancelAnimationFrame(raf);
+   142	      gameRef.current = null;
+   143	      try { game.free(); } catch { /* already freed */ }
+   144	    };
+   145	  }, [syncHud]);
+   146	  // Keyboard, auto-pause and cross-tab high score listeners.
+   147	  useEffect(() => {
+   148	    const onKeyDown = (event: KeyboardEvent) => {
+   149	      const action: Action | null = keyToAction(event);
+   150	      if (!action) return;
+   151	      if (event.cancelable) event.preventDefault();
+   152	      try {
+   153	        if (action.type === "turn") turn(action.dir);
+   154	        else primary();
+   155	      } catch { /* a bad event can never crash the page */ }
+   156	    };
+   157	    const onVisibility = () => { if (document.visibilityState === "hidden") autoPause(); };
+   158	    const onStorage = (event: StorageEvent) => {
+   159	      if (event.key !== null && event.key !== HIGH_SCORE_KEY) return;
+   160	      storeRef.current?.load(); syncHud();
+   161	    };
+   162	    const bindings: Array<[EventTarget, string, EventListener]> = [
+   163	      [window, "keydown", onKeyDown as EventListener], [window, "blur", autoPause],
+   164	      [window, "pagehide", autoPause], [document, "visibilitychange", onVisibility], [window, "storage", onStorage as EventListener],
+   165	    ];
+   166	    for (const [target, name, fn] of bindings) target.addEventListener(name, fn);
+   167	    return () => { for (const [target, name, fn] of bindings) target.removeEventListener(name, fn); };
+   168	  }, [autoPause, primary, syncHud, turn]);
+   169	  // Touch swipes on the canvas itself (overlays cover it while not playing).
+   170	  useEffect(() => {
+   171	    const canvas = canvasRef.current;
+   172	    if (!canvas) return;
+   173	    let active: { id: number; x: number; y: number } | null = null;
+   174	    const findTouch = (list: TouchList, id: number): Touch | null => {
+   175	      for (let i = 0; i < list.length; i++) { const item = list[i]; if (item && item.identifier === id) return item; }
+   176	      return null;
+   177	    };
+   178	    const onStart = (event: TouchEvent) => {
+   179	      if (active) return; // track the first finger only
+   180	      const touch = event.changedTouches[0] ?? event.touches[0];
+   181	      if (!touch) return;
+   182	      active = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+   183	      if (event.cancelable) event.preventDefault();
+   184	    };
+   185	    const onMove = (event: TouchEvent) => { if (active && event.cancelable) event.preventDefault(); };
+   186	    const onEnd = (event: TouchEvent) => {
+   187	      const start = active; active = null;
+   188	      const touch = start ? findTouch(event.changedTouches, start.id) : null;
+   189	      const game = gameRef.current;
+   190	      if (!start || !touch || !game) return;
+   191	      const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+   192	      if (game.phase() === PHASE.playing) {
+   193	        const dir = classifySwipe(dx, dy);
+   194	        if (dir !== null) game.turn(dir);
+   195	      } else if (game.phase() === PHASE.ready && classifySwipe(dx, dy) === null) {
+   196	        primary(); // tap anywhere on the board to start
+   197	      }
+   198	    };
+   199	    const onCancel = () => { active = null; };
+   200	    canvas.addEventListener("touchstart", onStart, { passive: false });
+   201	    canvas.addEventListener("touchmove", onMove, { passive: false });
+   202	    canvas.addEventListener("touchend", onEnd, { passive: false });
+   203	    canvas.addEventListener("touchcancel", onCancel);
+   204	    return () => {
+   205	      canvas.removeEventListener("touchstart", onStart);
+   206	      canvas.removeEventListener("touchmove", onMove);
+   207	      canvas.removeEventListener("touchend", onEnd);
+   208	      canvas.removeEventListener("touchcancel", onCancel);
+   209	    };
+   210	  }, [primary]);
+   211	  return { canvasRef, hud, primary, restart, togglePause, turn };
+   212	}
+===== src/bun-test.d.ts
+     1	declare module "bun:test" {
+     2	  export function describe(name: string, fn: () => void): void;
+     3	  export function test(name: string, fn: () => void | Promise<void>): void;
+     4	  export function beforeAll(fn: () => void | Promise<void>): void;
+     5	  export function expect(actual: unknown): any;
+     6	}
+===== src/wasm/wasm.test.ts
+     1	import { readFileSync } from "node:fs";
+     2	import { fileURLToPath } from "node:url";
+     3	import { beforeAll, describe, expect, test } from "bun:test";
+     4	import { initSync, SnakeGame, foodScore, foodsPerLevel, maxLevel, baseTickMs, tickStepMs, minTickMs, minDimension, maxDimension } from "./snake_wasm.js";
+     5	
+     6	beforeAll(() => { initSync({ module: new WebAssembly.Module(readFileSync(fileURLToPath(new URL("./snake_wasm_bg.wasm", import.meta.url)))) }); });
+     7	
+     8	describe("wasm boundary", () => {
+     9	  test("exposes rules constants from Rust", () => {
+    10	    expect([foodScore(), foodsPerLevel(), maxLevel(), baseTickMs(), tickStepMs(), minTickMs(), minDimension(), maxDimension()]).toEqual([10, 5, 6, 150, 15, 60, 4, 64]);
+    11	  });
+    12	
+    13	  test("starts ready with valid state and clamps hostile dimensions", () => {
+    14	    const game = new SnakeGame(12, 12, 42);
+    15	    expect([game.width(), game.height(), game.phase(), game.score(), game.level(), game.tickMs(), game.snakeLen(), game.isPlaying(), game.won()]).toEqual([12, 12, 0, 0, 0, 150, 3, false, false]);
+    16	    const snake = Array.from(game.snake()), food = Array.from(game.food());
+    17	    expect([snake.length, food.length]).toEqual([6, 2]);
+    18	    for (let i = 0; i < snake.length; i += 2) {
+    19	      expect(snake[i] >= 0 && snake[i] < 12 && snake[i + 1] >= 0 && snake[i + 1] < 12).toBe(true);
+    20	      expect(food[0] === snake[i] && food[1] === snake[i + 1]).toBe(false);
+    21	    }
+    22	    expect([new SnakeGame(0, 0, 1).width(), new SnakeGame(0, 0, 1).height(), new SnakeGame(65535, 1, 1).width(), new SnakeGame(65535, 1, 1).height()]).toEqual([4, 4, 64, 4]);
+    23	  });
+    24	
+    25	  test("rejects illegal turns and state changes without throwing", () => {
+    26	    const g = new SnakeGame(12, 12, 1);
+    27	    expect([g.turn(0), g.start(), g.start(), g.isPlaying()]).toEqual([false, true, false, true]);
+    28	    expect([g.turn(3), g.turn(1), g.turn(4), g.turn(255), g.turn(-1), g.turn(0)]).toEqual([false, false, false, false, false, true]);
+    29	    expect([g.step(), g.pause(), g.phase(), g.step(), g.turn(1), g.togglePause(), g.phase()]).toEqual([1, true, 2, 0, false, true, 1]);
+    30	    expect([g.restart(7), g.phase(), g.score(), g.snakeLen(), g.tickMs()]).toEqual([true, 1, 0, 3, 150]);
+    31	  });
+    32	
+    33	  test("wall collision ends the game and is deterministic per seed", () => {
+    34	    const g = new SnakeGame(4, 4, 1);
+    35	    g.start();
+    36	    const events: number[] = [];
+    37	    for (let i = 0; i < 10; i++) events.push(g.step());
+    38	    expect([events.slice(0, 2), g.phase(), g.isPlaying(), g.step()]).toEqual([[1, 3], 3, false, 0]);
+    39	    const a = new SnakeGame(10, 10, 9), b = new SnakeGame(10, 10, 9);
+    40	    for (const game of [a, b]) { game.start(); game.turn(0); game.step(); game.turn(3); game.step(); }
+    41	    expect([Array.from(a.snake()), Array.from(a.food()), a.score()]).toEqual([Array.from(b.snake()), Array.from(b.food()), b.score()]);
+    42	  });
+    43	
+    44	  test("tolerates random command storms", () => {
+    45	    let state = 0x12345678;
+    46	    const next = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state; };
+    47	    const game = new SnakeGame(8, 8, 3);
+    48	    for (let i = 0; i < 600; i++) {
+    49	      const roll = next() % 8;
+    50	      if (roll === 0) game.start();
+    51	      else if (roll === 1) game.togglePause();
+    52	      else if (roll === 2) game.restart(next());
+    53	      else if (roll <= 4) game.turn(next() % 7);
+    54	      else game.step();
+    55	      expect(game.phase() >= 0 && game.phase() <= 3 && game.snakeLen() >= 3 && Number.isFinite(game.score())).toBe(true);
+    56	      const snake = Array.from(game.snake());
+    57	      expect(snake.length).toBe(game.snakeLen() * 2);
+    58	      for (let j = 0; j < snake.length; j += 2) expect(snake[j] >= 0 && snake[j] < 8 && snake[j + 1] >= 0 && snake[j + 1] < 8).toBe(true);
+    59	    }
+    60	  });
+    61	});
+=== wasm js/d.ts sizes
+   65 src/wasm/snake_wasm_bg.wasm
+   34 src/wasm/snake_wasm_bg.wasm.d.ts
+  143 src/wasm/snake_wasm.d.ts
+  406 src/wasm/snake_wasm.js
+   61 src/wasm/wasm.test.ts
+  709 总计
+../.opencode:
+总计 0
+drwxr-xr-x 1 lilyco lilyco  10 12月19日 01:04 .
+drwxr-xr-x 1 lilyco lilyco 176 12月19日 01:04 ..
+drwxr-xr-x 1 lilyco lilyco  34 12月19日 01:04 agent
+/target/
+web/node_modules/
+web/dist/
+web/.vite/
+*.log
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead web/src/lib/storage.ts 
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/c02; find .opencode -type f | head; echo ---; stat -c '%y %n' .opencode/agent/* 2>/dev/null; echo ---; git -C /home/lilyco/code/snake-arena log --oneline -5 2>/dev/null; ls /home/lilyco/code/snake-arena/docs; ls /home/lilyco/code/snake-arena/work/c02/web/node_modules >/dev/null 2>&1 && echo node_modules-present; echo "lines src:"; wc -l src/*.rs crates/snake-wasm/src/lib.rs scripts/build-wasm.sh web/src/*.tsx web/src/*.css web/src/lib/*.ts web/src/hooks/*.ts web/src/bun-test.d.ts web/package.json web/vite.config.ts web/tsconfig.json web/index.html README.md NOTES.md Cargo.toml crates/snake-wasm/Cargo.toml
+.opencode/agent/snake-reviewer.md
+---
+2026-12-19 01:04:48.128349788 +0800 .opencode/agent/snake-reviewer.md
+---
+PROGRESS.md
+RUBRIC.md
+TASK.md
+TOOLS.md
+node_modules-present
+lines src:
+  201 src/game.rs
+  195 src/game_tests.rs
+    9 src/lib.rs
+    3 src/main.rs
+   81 src/runtime.rs
+   61 crates/snake-wasm/src/lib.rs
+   11 scripts/build-wasm.sh
+   74 web/src/App.tsx
+   50 web/src/main.tsx
+  103 web/src/styles.css
+   36 web/src/lib/input.ts
+  125 web/src/lib/lib.test.ts
+   27 web/src/lib/loop.ts
+   87 web/src/lib/render.ts
+   61 web/src/lib/storage.ts
+   13 web/src/lib/swipe.ts
+  212 web/src/hooks/useSnakeGame.ts
+    6 web/src/bun-test.d.ts
+   30 web/package.json
+   10 web/vite.config.ts
+   10 web/tsconfig.json
+   16 web/index.html
+   86 README.md
+   29 NOTES.md
+   36 Cargo.toml
+   13 crates/snake-wasm/Cargo.toml
+ 1585 总计
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena; cat work/c02/.opencode/agent/snake-reviewer.md; echo =====; cat docs/PROGRESS.md; echo =====; cat docs/TOOLS.md | head -80
+---
+description: snake reviewer
+mode: primary
+permission:
+  edit: allow
+  bash: allow
+---
+You are an independent code reviewer for a multi-implementation benchmark. You will be given one implementation directory and the rubric file.
+
+Do:
+1. Read the rubric and the task spec first.
+2. Inspect every source file in the implementation directory (read fully; do not skim).
+3. Actually run its tests and build (with TMPDIR=~/.buildtmp/tmp; never /tmp). If tests fail, report the real output.
+4. Score each dimension from the rubric strictly and justify each score with concrete evidence (file:line references). Be adversarial: try to find crash paths (malformed localStorage, rapid input, resize, empty board, no food cell available), injection, leaks, O(n^2) hot paths, dead code, copy-paste.
+5. Write `review.json` (machine summary: dimensions with score/max/evidence, total, warnings) and `REVIEW.md` (short human summary) into the implementation directory's `review/` subfolder ONLY. Never modify the implementation itself.
+6. Do not inflate scores. A dimension with a failing build/test gets 0.
+
+要评审的实现目录：/home/lilyco/code/snake-arena/work/c02
+评分标准：/home/lilyco/code/snake-arena/docs/RUBRIC.md
+任务规格：/home/lilyco/code/snake-arena/docs/TASK.md
+只允许写 /home/lilyco/code/snake-arena/work/c02/review/ 下的文件。
+=====
+# PROGRESS
+
+## 目标
+同一模型 deepseek-v4.1-flash 在不同 agent / 工具链下完成同一个贪吃蛇任务（lilyco + lilyco-ui），
+按 rubric 多维度打分（前端视觉由用户自评）。
+
+## 2026-12-19
+- 环境审计：cc-switch providers 在 ~/.cc-switch/cc-switch.db；PATH 上 CLI agent: claude, codex(lyco-codex 0.179.0), opencode, continue, qoder, trae, goose, zed
+- 用户指令：模型供应商统一 opencode-go（deepseek-v4.1-flash）
+- 接入验证：
+  - opencode: `opencode-go/deepseek-v4.1-flash` 原生可用（含工具调用）✓
+  - claude: ANTHROPIC_BASE_URL=https://opencode.ai/zen/go + oc_sk key，`--model deepseek-v4.1-flash[1m]` ✓（有 unrecognized_model 警告）
+  - codex: base_url=https://opencode.ai/zen/go/v1, wire_api=responses, http_headers x-opencode-session ✓
+  - goose: openai 兼容 route 缺 x-opencode-session，无 header 配置 → 暂不可用
+  - qodercli: 交互式，无 -p 输出支持 → 暂不可用
+- 规格与评分：docs/TASK.md, docs/RUBRIC.md；builder/reviewer agent: agents/
+- 并发策略：每个实现独占目录 work/<id>，避免同目录并发写冲突
+- 运行中：c01(claude), x01(codex), o01(opencode)；此前 s01/s02/s03(opencode  personas) 已按用户要求停止
+- 待办：更多实现（≥20 个记录位），全部完成后逐一评审 → results/
+
+## 工具链决策（见 docs/TOOLS.md）
+- 用户澄清目的：同一目标 + 同一模型，换不同 agent 工具，比较工具对模型表现的影响
+- 可接入统一模型的工具：opencode / Claude Code / Codex / dsh（goose、qoder、kiro、trae、zed、continue 不可接入）
+- 已批量派发：c01✓(748s) c02 / x01 x02 / o01 o02 / d01(dsh)
+- c01 抽查：cargo test 12 项通过，前端 vite build 成功，约 1489 行 → 已派独立评审 r-c01
+
+## 用户第二批要求：cc-switch 里列出的 agent 都要接统一模型
+- cc-switch 自身无 CLI 子命令（GUI 应用），切换靠它的配置/数据库；agent 实际配置文件已按 provider 落盘
+- 本机已安装且有无头模式的：claude, codex, opencode, dsh, agy(Antigravity), qodercli(Qoder)
+- zed 是编辑器 GUI（其内 agent 需 GUI），不算 CLI agent
+- 未安装：DeepSeek Harness 之外的 WorkBuddy/ZCode/Gemini CLI/Grok Build/OpenClaw/Hermes/Pi/MiniMax Code/Kimi Code/Oh My Pi/Copilot CLI/CodeBuddy CLI/Claude Desktop（桌面）
+- 可接入统一模型的下一批：agy、qodercli（继续探测 endpoint 配置）
+
+## 第二批探测结果（agy / qoder）
+- agy (Antigravity CLI)：模型列表固定为 Google/Claude 等，走 Antigravity 账号 OAuth；无自定义 base URL → 无法接 deepseek-v4.1-flash
+- qodercli：有 BYOK 自定义模型机制（/algo/api/v2/byok），但需在 Qoder 登录态下配置，CLI 无直接 base URL 参数 → 待定
+- opencode 的 inference OAuth token 已过期且在服务端刷新，本地无明文 → 其他工具无法借用
+- 结论：真正可接同一模型的仍是 opencode / Claude Code / Codex / dsh 四条工具链
+
+## 评分进展
+- c01 (Claude Code, 748s)：80/100（time 17, perf 12, robustness 18, clarity 15, completeness 9, tests 9），见 work/c01/review/
+
+## 第三批
+- 用户要求：装上没装的 agent，并用 cc-switch 切换
+- 已用 npm 用户级前缀安装 10 个：gemini copilot kimi codebuddy workbuddy hermes openclaw oh-my-pi pi minimax
+- x01 (Codex) 超时 exit=124：cargo test 7 项通过，但前端缺 GameBoard 模块（TS 编译失败），1778 行超预算 → 已派评审并需重跑
+- o02 (opencode, 506s)：92/100（time 19, perf 14, robustness 23, clarity 17, completeness 10, tests 9）
+- 新派发：l01 (lyco), z01 (zerostack)
+- 运行中：c02, x02, d01, l01, z01
+
+## /loop 周期检查（3 分钟）
+- x02 (Codex, 1367s) 完成：7 项测试通过、前端可构建、约 1334 行 → 已派评审
+- c02 (Claude Code, 1446s) 完成：Rust + bun 前端齐全 → 待验证/评审
+- l01 (lyco, 136s) 失败：默认沙箱只读，未产出任何文件 → 修正为 sandbox_mode=danger-full-access 后重派 l01b
+- 仍在跑：d01 (dsh), z01 (zerostack), l01b (lyco)
+=====
+# Agent 工具接入矩阵（模型统一 deepseek-v4.1-flash / opencode-go）
+
+| 工具 | 可接入 | 方法 | 备注 |
+|---|---|---|---|
+| opencode | ✓ | `opencode run -m opencode-go/deepseek-v4.1-flash` | 原生 |
+| Claude Code | ✓ | `ANTHROPIC_BASE_URL=https://opencode.ai/zen/go` + oc_sk key + `--model deepseek-v4.1-flash[1m]` | 有 unrecognized_model 警告但可用 |
+| Codex (lyco-codex) | ✓ | base_url `https://opencode.ai/zen/go/v1`, wire_api=responses, header `x-opencode-session` | |
+| dsh / DeepSeek Harness | ✓ | 自定义 DSH_HOME profile：provider openai-completions → zen/go/v1，模型 id 不带前缀 | 需 x-opencode-session 时用 curl 验证过 |
+| goose | ✗ | openai 兼容 route 缺 x-opencode-session，且无法配置自定义 header | |
+| qodercli / kiro-cli / codearts / trae / zed / continue | ✗ | 要么没有无头模式，要么模型/供应商不可配到 opencode-go | |
+
+结论：同一模型真正可比的是 4 条工具链（opencode / Claude Code / Codex / dsh）。
+
+## 第三批（已安装）
+npm 包名：gemini=@google/gemini-cli, copilot=@github/copilot, kimi=@moonshot-ai/kimi-code,
+codebuddy=@tencent-ai/codebuddy-code, wb/workbuddy=@workbuddy/cli, hermes=hermes-agent,
+openclaw=openclaw, oh-my-pi=oh-my-pi, pi=@earendil-works/pi-coding-agent, minimax=minimax-cli
+安装位置：~/.local/npm-global（用户级，无需 sudo；PATH 需包含 ~/.local/npm-global/bin）
+- zerostack：内置 opencode-go provider ✓（--provider opencode-go --model deepseek-v4.1-flash，OPENCODE_API_KEY）
+- lyco：Codex 派生 CLI ✓（同 Codex 配置方式）
+- 已派发：l01 (lyco), z01 (zerostack)
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; mkdir -p $TMPDIR; cd /home/lilyco/code/snake-arena/work/c02; cargo test --offline --lib 2>&1 | tail -30; echo "EXIT:$?"
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running unittests src/lib.rs (target/debug/build/snake-arena/bc49ad3d3b69d67e/out/snake_arena-bc49ad3d3b69d67e)
+
+running 15 tests
+test game::tests::eating_grows_scores_and_respawns_food_off_the_snake ... ok
+test game::tests::filling_the_board_is_a_graceful_win ... ok
+test game::tests::moves_forward_and_keeps_length ... ok
+test game::tests::reverse_is_rejected_but_perpendicular_turns_queue_in_order ... ok
+test game::tests::self_collision_ends_the_game_but_moving_into_tail_is_allowed ... ok
+test game::tests::snapshot_serializes_expected_shape ... ok
+test game::tests::dimensions_are_clamped_and_extremes_stay_playable ... ok
+test game::tests::start_pause_transitions_ignore_illegal_requests ... ok
+test game::tests::speed_tiers_rise_every_five_foods_and_cap ... ok
+test game::tests::step_is_idle_while_not_playing ... ok
+test game::tests::wall_collisions_end_the_game_in_every_direction ... ok
+test game::tests::same_seed_replays_identically_and_reset_restores_ready_state ... ok
+test game::tests::new_game_is_ready_with_valid_snake_and_food ... ok
+test game::tests::fuzzed_command_sequences_never_break_invariants ... ok
+test game::tests::food_spawns_only_on_empty_cells_after_many_growths ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+EXIT:0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/c02; cargo test --offline --no-default-features --lib 2>&1 | tail -5; echo EXIT:$?; cargo run --offline --bin snake-arena -- rules 2>&1 | tail -10; cargo run --offline --bin snake-arena -- simulate --seed 7 --ticks 400 2>&1 | tail -30
+test game::tests::fuzzed_command_sequences_never_break_invariants ... ok
+test game::tests::food_spawns_only_on_empty_cells_after_many_growths ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+EXIT:0
+     Running `kache test-runner target/debug/snake-arena rules`
+{
+  "base_tick_ms": 150,
+  "food_score": 10,
+  "foods_per_level": 5,
+  "max_level": 6,
+  "min_tick_ms": 60,
+  "tick_step_ms": 15
+}
+  Done in 0ms
+        "x": 1,
+        "y": 14
+      },
+      {
+        "x": 0,
+        "y": 14
+      },
+      {
+        "x": 0,
+        "y": 13
+      },
+      {
+        "x": 1,
+        "y": 13
+      },
+      {
+        "x": 1,
+        "y": 12
+      }
+    ],
+    "tick_ms": 105,
+    "ticks": 400,
+    "width": 22,
+    "won": false
+  },
+  "tick_ms": 105,
+  "ticks_run": 400,
+  "won": false
+}
+  Done in 0ms
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/c02/web; bun test 2>&1 | tail -40; echo "TEST_EXIT:$?"; npm run typecheck 2>&1 | tail -10; echo "TSC_EXIT:$?"
+bun test v1.4.5 (a7733435c)
+
+ 14 pass
+ 0 fail
+ 3122 expect() calls
+Ran 14 tests across 2 files. [49.00ms]
+TEST_EXIT:0
+npm notice run snake-arena-web@0.1.0 typecheck
+npm notice run tsc --noEmit
+TSC_EXIT:0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/c02; grep -n "innerHTML\|dangerouslySetInnerHTML\|eval(\|new Function" -r web/src src crates --include='*.ts' --include='*.tsx' --include='*.rs' | grep -v wasm/; echo ---; ls review 2>/dev/null; echo ---; git -C /home/lilyco/code/snake-arena status --porcelain | head -20
+---
+---
+?? README.md
+?? agents/
+?? docs/
+?? logs/
+?? scripts/
+?? websearch.log
+?? work/
+[0m$ [0mexport TMPDIR=$HOME/.buildtmp/tmp; cd /home/lilyco/code/snake-arena/work/c02/web; npm run build 2>&1 | tail -20; echo EXIT:$?
+npm notice run snake-arena-web@0.1.0 build
+npm notice run tsc --noEmit && vite build
+vite v6.4.6 building for production...
+transforming...
+✓ 1700 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.85 kB │ gzip:  0.56 kB
+dist/assets/snake_wasm_bg-XOtqbEke.wasm   42.56 kB │ gzip: 13.79 kB
+dist/assets/index-QMnHEyZz.css            67.75 kB │ gzip: 12.86 kB
+dist/assets/snake_wasm-BfVtYLsf.js         4.75 kB │ gzip:  1.69 kB
+dist/assets/App-DAcuqzNt.js               70.19 kB │ gzip: 23.78 kB
+dist/assets/index-Dk4tM6hU.js            227.11 kB │ gzip: 71.88 kB
+✓ built in 1.60s
+EXIT:0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/c02; grep -n "export function\|export class" web/src/wasm/snake_wasm.d.ts | head -40; echo ---; grep -n "export function" web/src/wasm/snake_wasm.js | head -40
+4:export class SnakeGame {
+49:export function baseTickMs(): number;
+54:export function foodScore(): number;
+59:export function foodsPerLevel(): number;
+64:export function maxDimension(): number;
+69:export function maxLevel(): number;
+74:export function minDimension(): number;
+79:export function minTickMs(): number;
+84:export function tickStepMs(): number;
+133:export function initSync(module: { module: SyncInitInput } | SyncInitInput): InitOutput;
+---
+170:export function baseTickMs() {
+179:export function foodScore() {
+188:export function foodsPerLevel() {
+197:export function maxDimension() {
+206:export function maxLevel() {
+215:export function minDimension() {
+224:export function minTickMs() {
+233:export function tickStepMs() {
+> snake-reviewer · deepseek-v4.1-flash
+接下来我会把评分结果写入 `review/review.json` 与 `review/REVIEW.md`，只写入 `c02/review/` 目录中。
+[0m← [0mWrite review/review.json
+Created file successfully: review/review.json
+[0m← [0mWrite review/REVIEW.md
+Created file successfully: review/REVIEW.md
+> snake-reviewer · deepseek-v4.1-flash
+c02 评审完成，结果已写入 `/home/lilyco/code/snake-arena/work/c02/review/`（`review.json` + `REVIEW.md`）。
+
+**总分 85/100**
+
+| 维度 | 分数 |
+|---|---|
+| 时间 | 12/20（耗时 1446s，对照 c01 748s=17、o02 506s=19） |
+| 性能 | 14/15 |
+| 安全/稳健性 | 24/25 |
+| 代码精简与易读性 | 16/20 |
+| 功能完整度 | 10/10 |
+| 测试 | 9/10 |
+
+验证结果（均在 `TMPDIR=~/.buildtmp/tmp` 下实际运行）：
+- `cargo test --offline --lib` → 15 passed（`--no-default-features` 同样 15 passed）
+- `bun test` → 14 pass / 0 fail（含真实 wasm 边界 + 600 步 fuzz）
+- `npm run typecheck`、`npm run build`（tsc + vite）→ 均 exit 0
+- `snake-arena rules` / `simulate --seed 7 --ticks 400` → 正常
+
+主要优点：规则单一源在纯 Rust（确定性 seed），尾格规则/满盘获胜/方向队列防反向、localStorage 全路径 try-catch 内存降级、loop 限流防死亡螺旋、无 Python/JS 注入面。主要扣分点：交付耗时较长；`spawn_food` 极端棋盘下 O(cells×len)；`runtime::safe` 重复实现碰撞规则；高密度单行格式影响可读性；useSnakeGame/runtime 无测试；hook 中 wasm 构造异常静默无提示。

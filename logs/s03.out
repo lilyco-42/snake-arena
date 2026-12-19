@@ -1,0 +1,2252 @@
+[0m
+> snake-builder · deepseek-v4.1-flash
+[0m→ [0mRead TASK.md 
+[0m$ [0mls -la /home/lilyco/code/snake-arena/work/s03/ && ls -la /home/lilyco/code/snake-arena/ && ls -la /home/lilyco/code/lilyco/crates/lilyco/ 2>/dev/null | head -30
+总计 4
+drwxr-xr-x 1 lilyco lilyco   32 12月19日 00:19 .
+drwxr-xr-x 1 lilyco lilyco   18 12月19日 00:19 ..
+drwxr-xr-x 1 lilyco lilyco   10 12月19日 00:19 .opencode
+-rw-r--r-- 1 lilyco lilyco 1794 12月19日 00:19 TASK.md
+总计 4
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 .
+drwxr-xr-x 1 lilyco lilyco 2356 12月19日 00:11 ..
+drwxr-xr-x 1 lilyco lilyco  112 12月19日 00:18 agents
+drwxr-xr-x 1 lilyco lilyco   54 12月19日 00:19 docs
+drwxr-xr-x 1 lilyco lilyco   82 12月19日 00:11 .git
+drwxr-xr-x 1 lilyco lilyco  144 12月19日 00:19 logs
+-rw-r--r-- 1 lilyco lilyco   14 12月19日 00:11 README.md
+drwxr-xr-x 1 lilyco lilyco    0 12月19日 00:11 results
+drwxr-xr-x 1 lilyco lilyco   20 12月19日 00:18 scripts
+drwxr-xr-x 1 lilyco lilyco   18 12月19日 00:19 work
+总计 4
+drwxrwxr-x+ 1 lilyco lilyco   52 12月13日 20:56 .
+drwxrwxr-x+ 1 lilyco lilyco  334 12月13日 20:56 ..
+-rw-rw-r--+ 1 lilyco lilyco 2976 12月13日 20:56 Cargo.toml
+drwxrwxr-x+ 1 lilyco lilyco   64 12月13日 20:56 examples
+drwxrwxr-x+ 1 lilyco lilyco   56 12月13日 20:56 src
+drwxrwxr-x+ 1 lilyco lilyco   68 12月13日 20:56 tests
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcat /home/lilyco/code/lilyco/crates/lilyco/Cargo.toml; echo ---; ls -R /home/lilyco/code/lilyco/crates/lilyco/src /home/lilyco/code/lilyco/crates/lilyco/examples | head -80; echo ---; cat /home/lilyco/code/lilyco/crates/lilyco/src/lib.rs | head -120
+[package]
+name = "lilyco"
+version = "0.3.2"
+edition = "2021"
+description = "Lilyco facade — one dependency, auto backend selection (CLI / TUI / Web / MCP)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Lyco-team/lilyco"
+keywords = ["cli", "tui", "web", "mcp", "ai"]
+categories = ["command-line-interface", "development-tools"]
+
+[dependencies]
+# 永远可用（纯 Rust，任何平台）：CLI / MCP / core / 宏
+lilyco-core = { version = "0.3.2", path = "../lilyco-core" }
+lilyco-cli = { version = "0.3", path = "../lilyco-cli" }
+lilyco-mcp = { version = "0.3.2", path = "../lilyco-mcp" }
+lilyco-ultra-ui = { version = "0.3", path = "../lilyco-ultra-ui", optional = true }
+# 精确锁版：宏展开引用 ::lilyco::__core，facade 与 macros 必须同版本发布（semver 不可见边 → 显式锁定）
+lilyco-macros = { version = "=0.3.1", path = "../lilyco-macros" }
+schemars = { version = "1.2", default-features = false, features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 可选后端：TUI（crossterm 不支持 android，cfg(unix) 不含 android）、Web
+lilyco-tui = { version = "0.3", path = "../lilyco-tui", optional = true }
+lilyco-gui = { version = "0.3.2", path = "../lilyco-gui", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"], optional = true }
+crossterm = { version = "0.28", optional = true }
+ratatui = { version = "0.29", optional = true }
+rapid-server = { version = "0.1.6", path = "../rapid-server", optional = true }
+axum = { version = "0.8", optional = true }
+serde_urlencoded = { version = "0.7", optional = true }
+percent-encoding = { version = "2", optional = true }
+thiserror = { version = "2", optional = true }
+tower = { version = "0.5", features = ["util"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[example]]
+name = "rapid_bridge"
+required-features = ["rapid", "web"]
+
+[features]
+# 默认 headless（CLI + MCP）：平台重依赖（crossterm/ratatui/tokio/axum）一律显式启用
+# —— 内聚/耦合守则 3（见 docs/ECOSYSTEM_ROADMAP.md）；要 TUI/Web 用 features = ["tui","web"] 或 "full"
+default = []
+# 全功能别名（lilyco-brush 的 full 特性引用）
+full = ["tui", "web", "ultra"]
+# Android/Termux 等无 crossterm 平台：
+#   --no-default-features（只剩 CLI + MCP，纯 Rust，aarch64-linux-android 可编）
+tui = ["dep:lilyco-tui", "dep:crossterm", "dep:ratatui"]
+# TUI 图片图形渲染（可选）：Kitty/Sixel 终端下启用 ratatui-image
+tui-image = ["tui", "lilyco-tui/image"]
+web = ["dep:lilyco-gui", "dep:tokio"]
+# Ultra UI：JSON → React 生成器 playground（--ultra）
+# run_ultra 自建 tokio runtime，所以单开 ultra 也必须带 dep:tokio
+ultra = ["dep:lilyco-ultra-ui", "dep:tokio"]
+# Register selected, typed Rapid routes as Lilyco commands.
+rapid = ["dep:rapid-server", "dep:axum", "dep:serde_urlencoded", "dep:percent-encoding", "dep:thiserror", "dep:tower", "dep:tokio"]
+---
+/home/lilyco/code/lilyco/crates/lilyco/examples:
+modular_router.rs
+rapid_bridge.rs
+
+/home/lilyco/code/lilyco/crates/lilyco/src:
+lib.rs
+rapid
+rapid.rs
+router.rs
+
+/home/lilyco/code/lilyco/crates/lilyco/src/rapid:
+discovery.rs
+request.rs
+---
+//! # Lilyco — 门面（facade）
+//!
+//! 一个依赖搞定四端：**CLI / TUI / Web / MCP(AI)**。
+//!
+//! 借鉴 mininterface 的接口工厂设计：按运行环境自动选择后端，
+//! 显式参数 > 环境变量 > 自动探测，TUI 起不来时回退 CLI。
+//!
+//! ## 用法（零样板）
+//!
+//! ```ignore
+//! use lilyco::prelude::*;
+//!
+//! #[derive(App)]
+//! #[app(run = "run_hello")]
+//! struct Hello {
+//!     /// 问候对象
+//!     name: String,
+//! }
+//!
+//! fn run_hello(app: &Hello, ctx: &Context) -> Result<serde_json::Value, AppError> {
+//!     let r = serde_json::json!({ "msg": format!("hello {}", app.name) });
+//!     ctx.done(r.clone(), 0);
+//!     Ok(r)
+//! }
+//!
+//! fn main() {
+//!     lilyco::run::<Hello>();
+//! }
+//! ```
+//!
+//! 同一份二进制：
+//! ```bash
+//! hello --name world        # CLI（非交互终端 / 管道）
+//! hello                      # 交互终端 → TUI 表单
+//! hello --gui                # Web GUI（SSE 进度）
+//! hello --mcp                # MCP stdio 服务器（Agent 直接调用）
+//! LILYCO_UI=web hello        # 环境变量强制后端
+//! ```
+//!
+//! ## 多命令（一个二进制 = 一个域）
+//!
+//! ```ignore
+//! fn main() {
+//!     let mut reg = Registry::new();
+//!     reg.register(RegisteredCommand::from_app::<Find>()).unwrap();
+//!     reg.register(RegisteredCommand::from_app::<Dedup>()).unwrap();
+//!     lilyco::run_registry("lfiles", reg);   // 四端自动分发
+//! }
+//! ```
+//!
+//! ```bash
+//! lfiles find --pattern '*.jpg'   # CLI 子命令
+//! lfiles --gui                    # Web 控制台（?cmd= 下拉切换）
+//! lfiles --tui                    # TUI 命令选择页
+//! lfiles --mcp                    # MCP：tools/list 一次返回全部命令
+//! ```
+
+use std::io::IsTerminal;
+
+use lilyco_core::registry::Registry;
+use lilyco_core::App;
+
+#[cfg(feature = "rapid")]
+pub mod rapid;
+
+// TUI 后端专属导入（crossterm 不支持 Android，按 feature 门控）
+#[cfg(feature = "tui")]
+use lilyco_core::action::UiAction;
+#[cfg(feature = "tui")]
+use lilyco_core::executor;
+#[cfg(feature = "tui")]
+use lilyco_core::progress::LogLevel;
+#[cfg(feature = "tui")]
+use lilyco_core::registry::Handler;
+#[cfg(feature = "tui")]
+use lilyco_core::{AppError, Progress};
+#[cfg(any(feature = "tui", test))]
+use std::sync::Arc;
+
+/// 宏展开的后端路径：`#[derive(App)]` 生成的代码引用 `::lilyco::__core::…`
+///
+/// 用户只需依赖 `lilyco` 一个 crate（doc hidden，不进文档/IDE 提示）。
+#[doc(hidden)]
+pub use lilyco_core as __core;
+
+pub mod router;
+pub use router::{CommandInput, CommandOutput, Router};
+
+/// 常用导入（trait + 类型 + 无宏路由 + derive 宏）
+pub mod prelude {
+    pub use crate::router::{CommandInput, CommandOutput, Router};
+    pub use lilyco_core::prelude::*;
+    pub use lilyco_macros::{App, ValueEnum};
+}
+
+/// 可用的后端
+///
+/// `Tui` / `Web` / `Ultra` 由特性门控（crossterm 不支持 Android 目标；
+/// `--no-default-features` 时只剩 `Cli` + `Mcp`，纯 Rust 全平台可编；
+/// 平台重依赖一律显式 feature —— 内聚/耦合守则 3）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Backend {
+    Cli,
+    #[cfg(feature = "tui")]
+    Tui,
+    #[cfg(feature = "web")]
+    Web,
+    Mcp,
+    /// JSON → React 生成器 playground（`--ultra` / LILYCO_UI=ultra）
+    #[cfg(feature = "ultra")]
+    Ultra,
+}
+
+/// 环境快照（注入式，便于单元测试）
+pub struct Env<'a> {
+    /// 命令行参数（不含程序名）
+    pub args: &'a [String],
+    /// 环境变量读取器
+    pub env: &'a dyn Fn(&str) -> Option<String>,
+    /// stdin 是否为终端
+[0m$ [0mls -la /home/lilyco/code/lilyco-ui/ /home/lilyco/code/lilyco-ui/web 2>/dev/null; echo ---; cat /home/lilyco/code/lilyco-ui/web/package.json 2>/dev/null; echo ---; find /home/lilyco/code/lilyco-ui/web/src -maxdepth 2 | head -60; echo ---; which node npm cargo rustc; node -v; cargo -V
+/home/lilyco/code/lilyco-ui/:
+总计 8
+drwxrwxrwx 1 lilyco lilyco  144 12月18日 18:49 .
+drwxr-xr-x 1 lilyco lilyco 2356 12月19日 00:11 ..
+drwxr-xr-x 1 lilyco lilyco   58 12月18日 18:46 artifacts
+drwxr-xr-x 1 lilyco lilyco  164 12月18日 18:49 docs
+drwxrwxrwx 1 lilyco lilyco  166 12月18日 23:29 .git
+drwxr-xr-x 1 lilyco lilyco   18 11月26日 18:18 .github
+-rw-r--r-- 1 lilyco lilyco  149 12月18日 18:49 .gitignore
+drwxr-xr-x 1 lilyco lilyco   20 12月17日 10:41 lilyco-gui
+drwxr-xr-x 1 lilyco lilyco   20 12月17日 10:41 lilyco-native-ui
+-rw-r--r-- 1 lilyco lilyco 2553 12月18日 18:49 README.md
+drwxr-xr-x 1 lilyco lilyco  304 12月18日 22:44 web
+
+/home/lilyco/code/lilyco-ui/web:
+总计 180
+drwxr-xr-x 1 lilyco lilyco    304 12月18日 22:44 .
+drwxrwxrwx 1 lilyco lilyco    144 12月18日 18:49 ..
+-rw-r--r-- 1 lilyco lilyco 129568 12月18日 18:42 bun.lock
+-rw-r--r-- 1 lilyco lilyco  13222 12月18日 18:49 COMPONENTS.md
+drwxr-xr-x 1 lilyco lilyco     32 12月18日 18:46 dist
+drwxr-xr-x 1 lilyco lilyco    810 12月18日 22:45 dist-lib
+-rw-r--r-- 1 lilyco lilyco   6226 12月18日 18:49 guide.toml
+-rw-r--r-- 1 lilyco lilyco    400 12月17日 10:41 index.html
+-rw-r--r-- 1 lilyco lilyco    930 12月17日 10:41 locale-build.ts
+drwxr-xr-x 1 lilyco lilyco   7258 12月18日 18:44 node_modules
+-rw-r--r-- 1 lilyco lilyco   3513 12月18日 18:49 package.json
+-rw-r--r-- 1 lilyco lilyco   2230 12月18日 18:49 README.md
+drwxr-xr-x 1 lilyco lilyco    104 12月18日 18:49 scripts
+drwxr-xr-x 1 lilyco lilyco    166 12月18日 18:49 src
+-rw-r--r-- 1 lilyco lilyco    331 12月17日 10:41 tsconfig.json
+-rw-r--r-- 1 lilyco lilyco    649 12月18日 18:49 tsup.config.ts
+-rw-r--r-- 1 lilyco lilyco    489 12月18日 18:49 vite.config.ts
+---
+{
+  "name": "@lyco-team/lilyco-ui",
+  "version": "0.6.0",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
+  "homepage": "https://lyco-team.github.io/lilyco-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lyco-team/lilyco-ui.git",
+    "directory": "web"
+  },
+  "keywords": [
+    "lilyco",
+    "lyco-team",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "ui-components",
+    "metallic-card"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "files": [
+    "dist-lib",
+    "COMPONENTS.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./cowardly-witch": {
+      "types": "./dist-lib/cowardly-witch.d.ts",
+      "import": "./dist-lib/cowardly-witch.js"
+    },
+    "./openui": {
+      "types": "./dist-lib/openui.d.ts",
+      "import": "./dist-lib/openui.js"
+    },
+    "./openui.css": "./dist-lib/openui.css",
+    "./styles.css": "./dist-lib/styles.css",
+    "./iris.css": "./dist-lib/iris.css",
+    "./cowardly-witch.css": "./dist-lib/cowardly-witch.css",
+    "./moonlight": {
+      "types": "./dist-lib/moonlight.d.ts",
+      "import": "./dist-lib/moonlight.js"
+    },
+    "./moonlight.css": "./dist-lib/moonlight.css",
+    "./clarity": {
+      "types": "./dist-lib/clarity.d.ts",
+      "import": "./dist-lib/clarity.js"
+    },
+    "./clarity.css": "./dist-lib/clarity.css",
+    "./plans": {
+      "types": "./dist-lib/plans.d.ts",
+      "import": "./dist-lib/plans.js"
+    },
+    "./plans.css": "./dist-lib/plans.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "node scripts/moonlight-css.mjs && vite",
+    "check:showcase": "npm run build:lib && npm run build && node scripts/check-showcase.cjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/moonlight-css.mjs && tsc --noEmit && vite build",
+    "build:lib": "node scripts/moonlight-css.mjs && tsup && sed 's|@source \"./components\"|@source \"./index.js\"|' src/styles.css > dist-lib/styles.css && cat src/iris/iris.css src/iris/record.css > dist-lib/iris.css && cp node_modules/@openuidev/react-ui/dist/styles/index.css dist-lib/openui.css && cp src/components/cowardly-witch/moonlight.generated.css dist-lib/moonlight.css && cp src/components/plans.css dist-lib/plans.css && cp src/clarity/clarity.css dist-lib/clarity.css",
+    "prepublishOnly": "npm run typecheck && npm run build:lib",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.450.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-parallax-tilt": ">=1.7.0",
+    "tailwindcss": ">=4.0.0",
+    "vaul": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@openuidev/react-lang": "^1.3.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.511.0",
+    "playwright-core": "^1.66.0",
+    "postcss": "^8.5.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-parallax-tilt": "^1.7.354",
+    "smol-toml": "1.9.1",
+    "tailwindcss": "^4.1.11",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vaul": "^1.1.2",
+    "vite": "^6.3.5",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@openuidev/react-ui": "^0.20.3",
+    "cmdk": "1.1.1"
+  }
+}
+---
+/home/lilyco/code/lilyco-ui/web/src
+/home/lilyco/code/lilyco-ui/web/src/components
+/home/lilyco/code/lilyco-ui/web/src/components/EntitlementMatrix.tsx
+/home/lilyco/code/lilyco-ui/web/src/components/MetallicPassCard.tsx
+/home/lilyco/code/lilyco-ui/web/src/components/ResponsiveCheckoutModal.tsx
+/home/lilyco/code/lilyco-ui/web/src/components/cowardly-witch
+/home/lilyco/code/lilyco-ui/web/src/components/motion
+/home/lilyco/code/lilyco-ui/web/src/components/PlanTierCard.tsx
+/home/lilyco/code/lilyco-ui/web/src/components/plans.css
+/home/lilyco/code/lilyco-ui/web/src/index.ts
+/home/lilyco/code/lilyco-ui/web/src/iris
+/home/lilyco/code/lilyco-ui/web/src/iris/IrisRecord.tsx
+/home/lilyco/code/lilyco-ui/web/src/iris/IrisScene.tsx
+/home/lilyco/code/lilyco-ui/web/src/iris/RouteSignal.tsx
+/home/lilyco/code/lilyco-ui/web/src/iris/iris.css
+/home/lilyco/code/lilyco-ui/web/src/iris/record.css
+/home/lilyco/code/lilyco-ui/web/src/openui
+/home/lilyco/code/lilyco-ui/web/src/openui/HarnessSsePanel.tsx
+/home/lilyco/code/lilyco-ui/web/src/openui/index.ts
+/home/lilyco/code/lilyco-ui/web/src/openui/lilycoLibrary.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground
+/home/lilyco/code/lilyco-ui/web/src/playground/ExactComponentInspector.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/MojiGuide.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/OpenUIShowcase.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/moji.css
+/home/lilyco/code/lilyco-ui/web/src/playground/playground.css
+/home/lilyco/code/lilyco-ui/web/src/playground/exactGuide.ts
+/home/lilyco/code/lilyco-ui/web/src/playground/motionGuide.ts
+/home/lilyco/code/lilyco-ui/web/src/playground/PlansGuide.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/App.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/ClarityGuide.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/QuickstartTutorial.tsx
+/home/lilyco/code/lilyco-ui/web/src/playground/clarity-guide.css
+/home/lilyco/code/lilyco-ui/web/src/playground/main.tsx
+/home/lilyco/code/lilyco-ui/web/src/preferences.tsx
+/home/lilyco/code/lilyco-ui/web/src/styles.css
+/home/lilyco/code/lilyco-ui/web/src/clarity
+/home/lilyco/code/lilyco-ui/web/src/clarity/clarity.css
+/home/lilyco/code/lilyco-ui/web/src/clarity/index.tsx
+/home/lilyco/code/lilyco-ui/web/src/vite-env.d.ts
+---
+/usr/bin/node
+/usr/bin/npm
+/home/lilyco/.local/lib/kache/shims/cargo
+/usr/bin/rustc
+v26.15.0
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mls -la /home/lilyco/code/snake-arena/docs /home/lilyco/code/snake-arena/scripts /home/lilyco/code/snake-arena/agents; cat /home/lilyco/code/snake-arena/README.md; ls /home/lilyco/code/snake-arena/work/s03/.opencode; echo ---; ls /home/lilyco/code/lilyco/crates; ls /home/lilyco/code/lilyco/crates/lilyco-core/src | head -50; grep -n "pub mod prelude" -A40 /home/lilyco/code/lilyco/crates/lilyco-core/src/lib.rs
+/home/lilyco/code/snake-arena/agents:
+总计 16
+drwxr-xr-x 1 lilyco lilyco  112 12月19日 00:18 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rw-r--r-- 1 lilyco lilyco 1537 12月19日 00:18 builder.md
+-rw-r--r-- 1 lilyco lilyco 1247 12月19日 00:18 builder.md.prompt
+-rw-r--r-- 1 lilyco lilyco 1291 12月19日 00:18 reviewer.md
+-rw-r--r-- 1 lilyco lilyco 1005 12月19日 00:18 reviewer.md.prompt
+
+/home/lilyco/code/snake-arena/docs:
+总计 12
+drwxr-xr-x 1 lilyco lilyco   54 12月19日 00:19 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rw-r--r-- 1 lilyco lilyco  692 12月19日 00:19 PROGRESS.md
+-rw-r--r-- 1 lilyco lilyco 1262 12月19日 00:18 RUBRIC.md
+-rw-r--r-- 1 lilyco lilyco 1794 12月19日 00:18 TASK.md
+
+/home/lilyco/code/snake-arena/scripts:
+总计 4
+drwxr-xr-x 1 lilyco lilyco   20 12月19日 00:18 .
+drwxr-xr-x 1 lilyco lilyco   90 12月19日 00:18 ..
+-rwxr-xr-x 1 lilyco lilyco 1693 12月19日 00:18 run_one.sh
+# Snake Arena
+agent
+---
+lilyco
+lilyco-cli
+lilyco-core
+lilyco-dev
+lilyco-example
+lilyco-game
+lilyco-gui
+lilyco-macros
+lilyco-mcp
+lilyco-no_std
+lilyco-rapid
+lilyco-tui
+lilyco-ultra-ui
+rapid-core
+rapid-server
+action.rs
+app.rs
+context.rs
+error.rs
+executor.rs
+lib.rs
+progress.rs
+registry.rs
+safety.rs
+schema.rs
+theme.rs
+view.rs
+web_ui.rs
+510:pub mod prelude {
+511-    pub use crate::action::UiAction;
+512-    #[cfg(feature = "std")]
+513-    pub use crate::app::{App, Renderer};
+514-    #[cfg(feature = "std")]
+515-    pub use crate::context::{Context, HostBridge, OutputFormat};
+516-    pub use crate::error::AppError;
+517-    #[cfg(feature = "std")]
+518-    pub use crate::executor::{
+519-        execute, execute_with, spawn, spawn_with, spawn_with_actions, RunOutcome, Task,
+520-    };
+521-    pub use crate::progress::{LogLevel, Progress};
+522-    #[cfg(feature = "std")]
+523-    pub use crate::registry::{Handler, RegisteredCommand, Registry, RegistryError};
+524-    pub use crate::safety::{
+525-        DenyElevated, GateDecision, GateRequest, Interactive, SafetyPolicy, SafetyTier,
+526-        Unrestricted,
+527-    };
+528-    pub use crate::schema::{ArgKind, ArgSchema, CommandSchema, ValueEnum};
+529-    pub use crate::view::{
+530-        AccordionItem, ButtonVariant, CarouselItem, ChartKind, CommandItem, Component,
+531-        ComposerMode, KeyValueItem, LogLine, MenuGroup, MenuItem, MessageEntry, NavItem, SheetSide,
+532-        TabItem, Tone, ViewSlot,
+533-    };
+534-}
+[0m$ [0mcat /home/lilyco/code/lilyco-ui/README.md; echo ---; head -80 /home/lilyco/code/lilyco-ui/web/COMPONENTS.md; echo ---; head -60 /home/lilyco/code/lilyco-ui/web/src/index.ts; echo ---; head -60 /home/lilyco/code/lilyco-ui/web/src/styles.css
+# lilyco-ui
+
+[Clarity 设计参考与命令面板](docs/clarity.md) · 在本地组件工坊按 Ctrl + K 或 ⌘ + K。
+[组件选型与接入指南](web/COMPONENTS.md) · 月光折射分层、精确版章节、轻量动效、会员组件与 OpenUI。
+
+> **在线交互式组件工坊（实时调参 + 一键复制 TSX / 完整源码）**：👉 **[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)**
+
+`@lyco-team/lilyco-ui` — 面向 **高效信息展示** 与 **高级感商业 UI** 的 React 19 + Tailwind v4 + shadcn/ui 组件库。
+
+本仓库只做两件事：**组件源码** 与 **GitHub Pages 交互式展示**。
+
+## 内容型界面设计
+
+[墨页设计指南与验收清单](./docs/moji.md) · [桌面预览](./docs/moji-1280.png) · [手机预览](./docs/moji-390.png)
+
+以 [墨页漫画](https://moji.lilyco42.top/) 为参考，覆盖搜索、列表、阅读、异常恢复与会员入口。工坊中选择「墨页设计规范」可切换交互状态。通过 `data-lilyco-theme="moji"` 在局部启用深灰主题。
+
+## 在线预览
+
+- **交互式工坊（GitHub Pages）**：[https://lyco-team.github.io/lilyco-ui/](https://lyco-team.github.io/lilyco-ui/)
+- **生产落地示例（Lain42 会员中心）**：[https://dev.lain42.top/membership](https://dev.lain42.top/membership)
+
+## 组件
+
+| 组件 | 说明 |
+|---|---|
+| `MetallicPassCard` | X-Money / Apple Pay 风格 3D 视差金属质感会员卡（`black` / `gold` / `silver` / `white` 四档，流光扫射，零业务耦合） |
+| `ResponsiveCheckoutModal` | 桌面端垂直居中双栏弹窗 + 移动端紧凑金属卡一屏直达支付抽屉（内置 `safe-area-inset-bottom`） |
+| `EntitlementMatrix` | 桌面端高密度对比表 + 移动端零横向溢出堆叠卡片，展示套餐权益差异 |
+
+## 安装
+
+```bash
+npm install @lyco-team/lilyco-ui react-parallax-tilt lucide-react vaul
+```
+
+```tsx
+import { MetallicPassCard } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
+```
+
+也可以在工坊里点「完整源码」直接复制到自己的 `src/components/ui/`，零依赖接入。
+
+## 本地开发
+
+```bash
+cd web
+bun install
+bun run dev        # 启动交互式工坊
+bun run typecheck  # 类型检查
+bun run build      # 构建 GitHub Pages 站点
+bun run build:lib  # 构建 npm 发布产物
+```
+
+组件源码在 [`web/src/components/`](./web/src/components)，工坊在 [`web/src/playground/`](./web/src/playground)，更多说明见 [`web/README.md`](./web/README.md)。
+
+## 许可证
+
+MIT OR Apache-2.0
+---
+# Lilyco UI 组件选型与接入
+
+需要为现有封面添加放射光，先试 `MoonlightBeams`。需要连同原有的海报、遮罩和收尾一起播放，使用 `Version2`。需要替换两段标题和品牌配色，使用 `LightBeamStage`。
+
+## 1 · 安装与入口
+
+在库的 `web/` 下执行以下命令，生成可供其他项目安装的本地包。已有安装包可以跳过这一步。
+
+```sh
+npm install
+npm run build:lib
+npm pack
+```
+
+把生成的压缩包放入 React 19 项目根目录，执行以下命令。首次接入建议先使用本地包验证新入口。
+
+```sh
+npm install ./lyco-team-lilyco-ui-0.6.0.tgz lucide-react react-parallax-tilt vaul
+```
+
+| 需要的内容 | 从哪里导入组件 | 样式 |
+| --- | --- | --- |
+| 命令面板、快捷键、三栏布局 | `@lyco-team/lilyco-ui/clarity` | `@lyco-team/lilyco-ui/clarity.css` |
+| 单独的月光图层 | `@lyco-team/lilyco-ui/moonlight` | `@lyco-team/lilyco-ui/moonlight.css` |
+| 精确版章节、菜单、微特效 | `@lyco-team/lilyco-ui/cowardly-witch` | `@lyco-team/lilyco-ui/cowardly-witch.css` |
+| 轻量动效、会员卡、结算、对比表 | `@lyco-team/lilyco-ui` | `@lyco-team/lilyco-ui/styles.css` |
+| 门户插画和导航 | `@lyco-team/lilyco-ui` | `@lyco-team/lilyco-ui/iris.css` |
+| 生成式界面和用量面板 | `@lyco-team/lilyco-ui/openui` | `@lyco-team/lilyco-ui/openui.css` |
+
+单独月光图层使用普通 CSS。使用带 Tailwind 类的播放器控件、轻量组件、商业组件时，在应用样式中引入 Tailwind v4 并让它扫描发布包。以下路径假定样式文件在项目的 `src` 目录中。不要重复引入相同的样式。
+
+```css
+@import "tailwindcss";
+@import "@lyco-team/lilyco-ui/styles.css";
+@source "../node_modules/@lyco-team/lilyco-ui/dist-lib";
+```
+
+组件有交互时，在 Next.js 等框架中将使用组件的文件设为客户端组件。大型活动页宜按路由延迟加载。完整精确版含内嵌图像和全局选择器，与宿主样式冲突时，可像独立舞台一样放进有明确尺寸的 iframe，并把样式也引入 iframe 内。
+
+## 2 · 先做一个可暂停、可重播的音乐封面
+
+```tsx
+import { useState } from "react";
+import { MoonlightBeams } from "@lyco-team/lilyco-ui/moonlight";
+import "@lyco-team/lilyco-ui/moonlight.css";
+
+export function AlbumCover() {
+  const [take, replay] = useState(0);
+  const [paused, pause] = useState(false);
+  return (
+    <section>
+      <div style={{ position: "relative", height: 320, background: "#30214e" }}>
+        <MoonlightBeams replayKey={take} paused={paused} />
+        <h2 style={{ position: "relative", color: "white" }}>月夜来信</h2>
+      </div>
+      <button type="button" onClick={() => pause(!paused)}>
+        {paused ? "继续" : "暂停"}
+      </button>
+      <button type="button" onClick={() => { pause(false); replay(n => n + 1); }}>
+        重播
+      </button>
+    </section>
+  );
+}
+```
+
+三个图层都铺满最近的定位容器。父级必须有高度。图层不接收点击，也不承载语义内容。把标题和按钮放在图层外，减少动态效果时依然能读到。三个图层支持相同的 `paused`、`replayKey`、`className`。改变 `replayKey` 只重建该层。系统选择减少动态效果时，这些装饰层会隐藏。
+
+| 组件 | 适用场景 | 接入建议 |
+| --- | --- | --- |
+| `MoonlightShutters` | 封面之间的百叶遮罩 | 两排各十条，约 1.5 秒。放在封面上层，宿主负责切换封面 |
+| `MoonlightPoster` | 有固定图案的预告片 | 三层海报约 4.9 秒。自有封面通常只需另两层 |
+| `MoonlightBeams` | 暗色海报、专辑解锁 | 12 束光分三轮，约 4.55 秒。白底容易看不清 |
+
+独立图层从自身第一个关键帧开始。将三层同时挂载会同时起播。需要原来的先后顺序时直接挂载完整章节，避免手动估算定时器。
+
+## 3 · 播放完整的月光折射
+
+```tsx
+import { Version2 } from "@lyco-team/lilyco-ui/cowardly-witch";
+---
+export {
+  MetallicPassCard,
+  type MetallicPassCardProps,
+  type PassCardTier,
+} from "./components/MetallicPassCard";
+
+export {
+  EntitlementMatrix,
+  type EntitlementColumn,
+  type EntitlementMatrixProps,
+  type EntitlementRow,
+} from "./components/EntitlementMatrix";
+
+export {
+  ResponsiveCheckoutModal,
+  type ResponsiveCheckoutModalProps,
+} from "./components/ResponsiveCheckoutModal";
+
+export {
+  Preferences,
+  usePreferences,
+  type PreferenceLabels,
+} from "./preferences";
+
+export { IrisScene, type IrisTone } from "./iris/IrisScene";
+export { PortalLink, RouteSignal } from "./iris/RouteSignal";
+export { IrisRecord } from "./iris/IrisRecord";
+
+export {
+  ChapterStage,
+  CowardlyWitchShowcase,
+  CrossFlashBurst,
+  KineticCurtain,
+  LightBeamStage,
+  MagicBoxStage,
+  PaintBounceStage,
+  PolkaDrawer,
+  PrologueSearchHero,
+  QuadrantCollideStage,
+  RadialFillButton,
+  RadialOrbStage,
+  RadialSparkBurst,
+  RingRippleBurst,
+  ShutterWipe,
+  SplitShutterStage,
+  StitchedFrame,
+  ViewfinderReveal,
+  type ChapterDefinition,
+  type ChapterStageProps,
+  type CowardlyWitchShowcaseProps,
+  type CrossFlashBurstProps,
+  type HangingOrnamentItem,
+  type KineticCurtainProps,
+  type LightBeamStageProps,
+  type MagicBoxStageProps,
+  type PaintBounceStageProps,
+  type PolkaDrawerItem,
+  type PolkaDrawerProps,
+  type PrologueSearchHeroProps,
+  type QuadrantCollideStageProps,
+---
+/* @lyco-team/lilyco-ui shared styles — import "@lyco-team/lilyco-ui/styles.css" in host apps */
+@source "./components";
+
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.animate-card-sheen {
+  animation: card-sheen 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-sheen {
+    animation: none;
+  }
+}
+
+/* Opt-in content surfaces. No global theme overrides. */
+[data-lilyco-theme="moji"] {
+  color-scheme: dark;
+  --moji-rail: #171717;
+  --moji-inset: #1c1c1c;
+  --moji-canvas: #212121;
+  --moji-control: #262626;
+  --moji-hover: #2a2a2a;
+  --moji-active: #303030;
+  --moji-line: #3f3f3f;
+  --moji-muted: #b4b4b4;
+  --moji-text: #ececec;
+  --moji-column: 768px;
+  --moji-sidebar: 264px;
+  --moji-gutter: 16px;
+  --moji-radius: 12px;
+  --moji-font: "Inter", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--moji-font);
+  background: var(--moji-canvas);
+  color: var(--moji-text);
+}
+
+[data-lilyco-theme="moji"] :focus-visible {
+  outline: 2px solid var(--moji-text);
+  outline-offset: 2px;
+}
+
+[data-lilyco-theme="moji"][data-mode="light"] {
+  color-scheme: light;
+  --moji-rail: #f5f5f5;
+  --moji-inset: #f8f8f8;
+  --moji-canvas: #ffffff;
+  --moji-control: #f2f2f2;
+  --moji-hover: #ededed;
+  --moji-active: #e1e1e1;
+  --moji-line: #cecece;
+  --moji-muted: #535353;
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mcat /home/lilyco/code/snake-arena/docs/RUBRIC.md; echo ---; cat /home/lilyco/code/snake-arena/docs/PROGRESS.md; echo ---; cat /home/lilyco/code/snake-arena/scripts/run_one.sh; echo ---; diff /home/lilyco/code/snake-arena/docs/TASK.md /home/lilyco/code/snake-arena/work/s03/TASK.md && echo same
+# 评分标准 (Snake Arena) — 总分 100
+
+| 维度 | 权重 | 说明 |
+|---|---|---|
+| 时间 (Time) | 20 | 从派发到 agent 交付的墙钟耗时（含构建/测试）。越快越高。 |
+| 性能 (Performance) | 15 | 帧率稳定性、无泄漏、渲染与逻辑分离、无明显 O(n²) 热路径。 |
+| 安全性/稳健性 (Security & Robustness) | 25 | 对极端异常环境的稳健性：非法输入、localStorage 缺失/损坏、窗口失焦、超大分数、快速连按、窗口缩放、空食物可选格；无 panic/崩溃；无不安全 eval/innerHTML 注入。 |
+| 代码精简与易读性 (Clarity) | 20 | 行数、命名、单一职责、注释质量、无复制粘贴、类型清晰。 |
+| 功能完整度 (Completeness) | 10 | 规格 9 条需求逐条命中。 |
+| 测试 (Tests) | 10 | 单元测试覆盖核心逻辑，能实际跑通。 |
+
+## 扣分项
+- 构建或测试失败：测试维度 0 分，并在总表中标记 ⚠
+- 超时未交付：时间维度按上限计，其余按已有产物评
+- 修改共享文件 / 越界写别人的目录：重罚（-20 起）
+
+## 评审分工
+- 自动评分：由评审 agent 按以上维度评分，产出 `results/<impl>/review.json`
+- 前端/视觉：用户本人打分（不进入本表）
+---
+# PROGRESS
+
+## 2026-12-19
+- 环境审计：cc-switch providers(11 类 app @ ~/.cc-switch/cc-switch.db)；PATH 上 CLI agent: claude, codex(lyco-codex 0.179.0), opencode, continue, qoder, trae, goose, zed
+- 用户指令：模型供应商统一 opencode-go → `opencode-go/deepseek-v4.1-flash`（opencode run 已验证可调工具 shell）
+- codex 直连 lain42 relay 的 /responses 返回 503（Pingap 无可用 upstream）→ codex 本轮无法用统一模型
+- 已定：任务规格 docs/TASK.md、评分标准 docs/RUBRIC.md、builder/reviewer agent、scripts/run_one.sh
+- 并发策略：每个实现独占目录 work/<id>，避免同目录并发写冲突
+- 已派发：s01（稳健派）
+---
+#!/usr/bin/env bash
+# Runs one contender: prepares its private dir and invokes opencode headlessly.
+# Usage: run_one.sh <id> <persona-title> <focus> [timeout-seconds]
+set -uo pipefail
+export TMPDIR="$HOME/.buildtmp/tmp"
+mkdir -p "$TMPDIR"
+
+ID="${1:?id}"; TITLE="${2:-}"; FOCUS="${3:-}"; TIMEOUT="${4:-1800}"
+ROOT="$HOME/code/snake-arena"
+WORK="$ROOT/work/$ID"
+MODEL="opencode-go/deepseek-v4.1-flash"
+
+mkdir -p "$WORK/.opencode/agent" "$ROOT/logs"
+cp "$ROOT/docs/TASK.md" "$WORK/TASK.md"
+
+# Builder agent: shared template + this contender's persona/focus.
+{
+  cat "$ROOT/agents/builder.md.prompt"
+  printf '\n## 你的身份\n你是 %s。\n' "$TITLE"
+  if [ -n "$FOCUS" ]; then printf '\n## 本次侧重点\n%s\n' "$FOCUS"; fi
+  printf '\n工作目录（只允许在这里写）：%s\n任务规格：%s/TASK.md\n' "$WORK" "$WORK"
+} > "$WORK/.opencode/agent/snake-builder.md"
+
+START=$(date +%s)
+{
+  echo "id=$ID"
+  echo "title=$TITLE"
+  echo "model=$MODEL"
+  echo "started=$START"
+} > "$ROOT/logs/$ID.meta"
+
+cd "$WORK" || exit 1
+timeout --signal=TERM --kill-after=60 "$TIMEOUT" \
+  opencode run -m "$MODEL" --agent snake-builder --auto --title "$ID" \
+  "开始工作。先读 $WORK/TASK.md，然后在这个目录里完成实现。" \
+  > "$ROOT/logs/$ID.out" 2>&1
+CODE=$?
+END=$(date +%s)
+
+{
+  echo "exit=$CODE"
+  echo "ended=$END"
+  echo "duration_s=$((END - START))"
+} >> "$ROOT/logs/$ID.meta"
+
+# Consolidate into the persistent record.
+printf '{"id":"%s","title":%s,"exit":%d,"start":%d,"end":%d,"duration_s":%d,"ts":"%s"}\n' \
+  "$ID" "$(printf '%s' "$TITLE" | sed 's/"/\\"/g; s/^/"/; s/$/"/')" "$CODE" "$START" "$END" "$((END - START))" \
+  "$(date -Iseconds)" >> "$ROOT/logs/state.jsonl"
+---
+same
+[0m$ [0mls -R /home/lilyco/code/lilyco/crates/lilyco-game | head -60; echo ---; cat /home/lilyco/code/lilyco/crates/lilyco-game/Cargo.toml; echo ---; ls /home/lilyco/code/lilyco/crates/lilyco-gui; ls /home/lilyco/code/lilyco/crates/lilyco-gui/src | head; cat /home/lilyco/code/lilyco/crates/lilyco-gui/Cargo.toml
+/home/lilyco/code/lilyco/crates/lilyco-game:
+Cargo.toml
+engine
+src
+web
+
+/home/lilyco/code/lilyco/crates/lilyco-game/engine:
+bridge.rb
+
+/home/lilyco/code/lilyco/crates/lilyco-game/src:
+game_list.rs
+launch.rs
+main.rs
+native
+rgss3a.rs
+status.rs
+stop.rs
+unpack.rs
+util.rs
+
+/home/lilyco/code/lilyco/crates/lilyco-game/src/native:
+data.rs
+engine.rs
+model.rs
+mod.rs
+play.rs
+web.rs
+
+/home/lilyco/code/lilyco/crates/lilyco-game/web:
+app.js
+index.html
+style.css
+---
+[package]
+name = "lilyco-game"
+version = "0.1.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Lilyco tools for local RPG Maker games, with CLI, MCP and a browser console"
+repository = "https://github.com/Lyco-team/lilyco"
+
+[[bin]]
+name = "lgame"
+path = "src/main.rs"
+
+[dependencies]
+lilyco = { version = "0.3.2", path = "../lilyco", default-features = false }
+rapid-core = { version = "0.1.0", path = "../rapid-core", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+alox-48 = { version = "0.7.1", default-features = false, optional = true }
+axum = { version = "0.8", optional = true }
+rusqlite = { version = "0.41", optional = true }
+schemars = { version = "1.2", features = ["derive"], optional = true }
+thiserror = { version = "2", optional = true }
+tokio = { version = "1", features = ["net", "rt-multi-thread", "signal"], optional = true }
+toml = { version = "0.8", optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+uuid = { version = "1", features = ["v4"], optional = true }
+
+[features]
+default = ["full"]
+full = ["lilyco/full"]
+android = []
+native = ["lilyco/rapid", "lilyco/web", "dep:rapid-core", "dep:alox-48", "dep:axum", "dep:rusqlite", "dep:schemars", "dep:thiserror", "dep:tokio", "dep:toml", "dep:tower-http", "dep:uuid"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp"] }
+
+[dev-dependencies]
+tempfile = "3"
+---
+AGENTS.md
+assets
+Cargo.lock
+Cargo.toml
+DESIGN.md
+src
+web
+ai_web.rs
+files.rs
+i18n.rs
+lib.rs
+render.rs
+run.rs
+security.rs
+shadcn.rs
+state.rs
+util.rs
+[package]
+name = "lilyco-gui"
+version = "0.3.2"
+edition = "2021"
+description = "Lilyco Web GUI — axum server with embedded HTML, Gradio-like experience"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Lyco-team/lilyco"
+keywords = ["web", "gui", "axum", "sse"]
+categories = ["web-programming", "gui"]
+
+[dependencies]
+lilyco-core = { version = "0.3.2", path = "../lilyco-core" }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+async-stream = "0.3"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+webbrowser = "1"
+rand = "0.8"
+toml = "0.8"
+# 原生文件选择器：页面里「用系统选择器挑本机文件」那个按钮走这条路径。
+# 只要 xdg-portal 后端 —— rfd 的 default 还带 wayland，会拉 wayland-sys 的 pkg-config 构建脚本，
+# 交叉编译到 Linux 直接编不动。
+rfd = { version = "0.17", optional = true, default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(windows)'.dependencies]
+# 只需要三个入口点：按标题找窗口、闪任务栏、试一次抢前台。0.61 与 tokio/mio 已有那份对齐。
+windows-sys = { version = "0.61", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# 默认开原生选择器；关掉就不画那个按钮（Android/Termux 的特性组合本来就不启用 lilyco-gui）
+default = ["pick"]
+pick = ["dep:rfd", "dep:windows-sys"]
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mls /home/lilyco/code/lilyco-ui/web/src/components; sed -n '1,80p' /home/lilyco/code/lilyco-ui/web/src/clarity/index.tsx; echo ---; sed -n '1,80p' /home/lilyco/code/lilyco-ui/web/src/iris/iris.css; echo ---; cat /home/lilyco/code/lilyco-ui/web/vite.config.ts; cat /home/lilyco/code/lilyco-ui/web/tsconfig.json
+cowardly-witch
+EntitlementMatrix.tsx
+MetallicPassCard.tsx
+motion
+plans.css
+PlanTierCard.tsx
+ResponsiveCheckoutModal.tsx
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Command } from "cmdk";
+import { CornerDownLeft, Search, X } from "lucide-react";
+
+export interface ClarityCommand {
+  id: string;
+  label: string;
+  group?: string;
+  keywords?: string[];
+  hint?: string;
+  icon?: ReactNode;
+  disabled?: boolean;
+  run: () => void;
+}
+
+export const commandLabels = {
+  zh: {
+    search: "搜索页面或执行命令",
+    empty: "没有匹配的命令",
+    recent: "最近使用",
+    navigate: "选择",
+    run: "执行",
+    close: "关闭",
+  },
+  en: {
+    search: "Search pages or run a command",
+    empty: "No matching commands",
+    recent: "Recently used",
+    navigate: "Navigate",
+    run: "Run",
+    close: "Close",
+  },
+};
+export type CommandLabels = typeof commandLabels.en;
+type Mode = "light" | "dark";
+
+export function Kbd({ children }: { children: ReactNode }) {
+  return <kbd className="lc-key">{children}</kbd>;
+}
+
+export function useCommandShortcut(toggle: () => void, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return;
+    function key(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.altKey ||
+        event.shiftKey ||
+        event.metaKey === event.ctrlKey ||
+        event.key.toLowerCase() !== "k"
+      )
+        return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
+        ) &&
+        !event.target.closest(".lc-dialog")
+      )
+        return;
+      if (
+        document.querySelector(
+          'dialog[open]:not(.lc-dialog), [role="dialog"][aria-modal="true"]:not(.lc-dialog)',
+        )
+      )
+        return;
+      event.preventDefault();
+      toggle();
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [toggle, enabled]);
+}
+
+interface MenuProps {
+  commands: readonly ClarityCommand[];
+  labels: CommandLabels;
+---
+.ly-iris {
+  --iris-top: #252750;
+  --iris-mid: #ab698b;
+  --iris-glow: #ffb789;
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.ly-iris[data-tone="tide"] {
+  --iris-top: #263465;
+  --iris-mid: #38889f;
+  --iris-glow: #a8e1c2;
+}
+.ly-iris[data-tone="rose"] {
+  --iris-top: #5a346f;
+  --iris-mid: #e47279;
+  --iris-glow: #ffd197;
+}
+.ly-iris stop {
+  transition: stop-color 0.65s ease;
+}
+.ly-route {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+  z-index: 2147483600;
+  text-align: center;
+}
+.ly-route span {
+  display: inline-block;
+  margin: 14px auto;
+  padding: 10px 19px;
+  border: 1px solid #fde3aa;
+  border-radius: 32px;
+  background: #192547;
+  color: #fff6df;
+  font: 500 14px/1.5 system-ui;
+}
+.ly-trail {
+  height: 4px;
+  background: #192547;
+  overflow: hidden;
+}
+.ly-trail:after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(95deg, #f38b88, #ffdf94, #9ddacc);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ly-iris {
+    animation: ly-open 0.72s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+  .ly-orb {
+    animation: ly-rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .ly-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ly-glint 1.85s ease-in-out 2;
+  }
+  .ly-trail:after {
+    width: 55%;
+    animation: ly-pass 1.1s ease-in-out infinite;
+  }
+  .ly-route span {
+    animation: ly-enter 0.18s ease-out;
+  }
+  @keyframes ly-open {
+    from {
+      clip-path: circle(4%);
+    }
+    to {
+      clip-path: circle(80%);
+    }
+  }
+  @keyframes ly-rise {
+    from {
+      transform: translateY(95px);
+    }
+---
+import { version } from "./package.json";
+import { dictionary } from "./locale-build";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  base: "./",
+  define: {
+    __LYCO_VERSION__: JSON.stringify(version),
+    __GUIDE__: dictionary(new URL("./guide.toml", import.meta.url)),
+  },
+  plugins: [react(), tailwindcss()],
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+  },
+});
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
+[0m$ [0mrustup target list --installed 2>/dev/null; which wasm-pack wasm-bindgen bun pnpm deno 2>/dev/null; echo ---; ls ~/.cargo/registry/cache/*/ 2>/dev/null | head -20; echo ---; cat /home/lilyco/code/lilyco/crates/lilyco/examples/modular_router.rs | head -80; echo ---; sed -n '1,120p' /home/lilyco/code/lilyco/crates/lilyco-core/src/app.rs
+aarch64-apple-darwin
+aarch64-apple-ios
+aarch64-linux-android
+aarch64-unknown-linux-gnu
+aarch64-unknown-linux-musl
+aarch64-unknown-linux-ohos
+thumbv7em-none-eabi
+wasm32-unknown-unknown
+x86_64-apple-darwin
+x86_64-linux-android
+x86_64-pc-windows-gnu
+x86_64-pc-windows-gnullvm
+x86_64-pc-windows-msvc
+x86_64-unknown-linux-gnu
+x86_64-unknown-linux-musl
+x86_64-unknown-linux-ohos
+wasm-pack not found
+/home/lilyco/.local/bin/wasm-bindgen
+/usr/bin/bun
+/home/lilyco/.local/share/pnpm/bin/pnpm
+deno not found
+---
+/home/lilyco/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/:
+ab_glyph-0.2.32.crate
+ab_glyph_rasterizer-0.1.10.crate
+accesskit-0.24.1.crate
+accesskit_atspi_common-0.19.1.crate
+accesskit_consumer-0.38.0.crate
+accesskit_ohos_pre-0.0.2.crate
+accesskit_unix-0.22.1.crate
+addr2line-0.25.1.crate
+addr2line-0.26.1.crate
+addr2line-0.27.1.crate
+adler2-2.0.1.crate
+adler32furious-0.1.1.crate
+aead-0.5.2.crate
+aegis-0.9.22.crate
+aes-0.8.4.crate
+aes-gcm-0.10.3.crate
+ahash-0.8.12.crate
+ahash-0.8.13.crate
+ahash-0.8.14.crate
+---
+//! 无自研宏、100% 编译器推导、适合大型项目分模块组织的完整示例。
+//!
+//! 运行示例：
+//! ```bash
+//! cargo run -p lilyco --example modular_router -- --schema
+//! cargo run -p lilyco --example modular_router -- apk.build --app demo --release
+//! cargo run -p lilyco --example modular_router -- media.transcode --input in.mp4 --video '{"codec":"h265","crf":23}' --json
+//! ```
+
+use lilyco::prelude::*;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+
+mod apk {
+    use super::*;
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct BuildReq {
+        /// 应用名称
+        pub app: String,
+        /// 目标架构（默认 arm64-v8a）
+        pub abi: Option<String>,
+        /// 是否启用 release 优化
+        #[serde(default)]
+        pub release: bool,
+    }
+
+    #[derive(Serialize)]
+    pub struct BuildResp {
+        pub artifact: String,
+        pub abi: String,
+        pub release: bool,
+    }
+
+    fn build(req: BuildReq, ctx: &Context) -> Result<BuildResp, AppError> {
+        let abi = req.abi.unwrap_or_else(|| "arm64-v8a".to_string());
+        let artifact = format!("dist/{}-{abi}.apk", req.app);
+        ctx.open_ui(
+            "build-card",
+            format!("root = ResultCard(\"Built {artifact}\", [])"),
+            false,
+        );
+        Ok(BuildResp {
+            artifact,
+            abi,
+            release: req.release,
+        })
+    }
+
+    pub fn router() -> Router {
+        Router::new()
+            .action("doctor", "检查本机纯 Rust APK 构建环境", || {
+                Ok(serde_json::json!({ "jdk_required": false, "gradle_required": false }))
+            })
+            .command_ctx("build", "打包签名 Android APK", build)
+            .safety("build", SafetyTier::Confirm)
+    }
+}
+
+mod media {
+    use super::*;
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct VideoOpts {
+        /// 编码器（如 h264 / h265 / av1）
+        pub codec: String,
+        /// 画质 CRF（0-51）
+        pub crf: Option<u8>,
+    }
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct TranscodeReq {
+        /// 输入文件
+        pub input: String,
+        /// 视频编码子选项（嵌套结构体）
+        pub video: Option<VideoOpts>,
+    }
+
+    fn transcode(req: TranscodeReq) -> Result<serde_json::Value, AppError> {
+        let codec = req
+---
+use std::collections::HashMap;
+
+use crate::context::Context;
+use crate::error::AppError;
+use crate::schema::CommandSchema;
+
+/// 用户需要实现的唯一 trait
+///
+/// 后续 `#[derive(App)]` 过程宏会自动实现，手动实现也支持。
+pub trait App: Sized {
+    /// 返回这个命令的完整 schema（用于 CLI 生成、AI schema 导出）
+    fn schema() -> CommandSchema;
+
+    /// 从解析后的参数 map 构造自身（CLI 调用路径）
+    fn from_args(args: &HashMap<String, serde_json::Value>) -> Result<Self, AppError>;
+
+    /// 执行
+    fn run(&self, ctx: &Context) -> Result<serde_json::Value, AppError>;
+
+    /// 静态视图槽位（`#[view(id = "...", title = "...", kind = "...")]`）
+    ///
+    /// 默认无槽位。运行时用 [`Context::view`] 按同一 id 填充。
+    fn views() -> Vec<crate::view::ViewSlot> {
+        Vec::new()
+    }
+
+    /// Optional command and argument descriptions packaged as a TOML language catalog.
+    fn ui_messages() -> Option<&'static str> {
+        None
+    }
+}
+
+/// 渲染器：把 CommandSchema 转换成各端的表示
+pub trait Renderer {
+    /// 各端各自的输出类型
+    type Output;
+
+    /// 从 CommandSchema 渲染出该端的表示
+    fn render(&self, schema: &CommandSchema) -> Self::Output;
+}
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0mls /home/lilyco/code/lilyco/crates/lilyco/examples; sed -n '1,100p' /home/lilyco/code/lilyco/crates/lilyco/src/router.rs; echo ---; grep -n "pub fn run\|pub fn run_registry\|pub enum Backend" -A20 /home/lilyco/code/lilyco/crates/lilyco/src/lib.rs | head -100
+modular_router.rs
+rapid_bridge.rs
+//! 无自研宏、100% 编译器推导、支持大型项目模块化的命令路由（`Router`）。
+//!
+//! 设计目标：
+//! 1. **零 `#[app]` / 零 `#[arg]` 过程宏**：业务代码只写普通 Rust 函数与标准
+//!    `#[derive(serde::Deserialize, schemars::JsonSchema)]` 结构体，IDE 补全、跳转、重构 100% 可用。
+//! 2. **固定具体 `Fn` 签名（不做多维 Trait 重载）**：`action` / `command` / `command_ctx`
+//!    各自固定签名，编译器直接精确报错到行，彻底消除 Axum 式 `Handler<_, _>` 天书报错。
+//! 3. **大型项目友好**：通过 [`Router::merge`] 与 [`Router::nest`] 按业务域拆分子模块，
+//!    入参结构体天然支持嵌套子结构（如 `VideoOpts` / `AudioOpts`），不再受位置参数上限限制。
+
+use std::sync::Arc;
+
+use lilyco_core::registry::{Handler, RegisteredCommand, Registry, RegistryError};
+use lilyco_core::{AppError, ArgKind, ArgSchema, CommandSchema, Context, SafetyPolicy, SafetyTier};
+use schemars::JsonSchema;
+use serde::de::DeserializeOwned;
+use serde::Serialize;
+use serde_json::{Map, Value};
+
+/// 命令入参契约：任意实现 `DeserializeOwned + JsonSchema + 'static` 的类型自动满足。
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` 不能作为 Lilyco 命令入参",
+    label = "缺少 Deserialize 或 JsonSchema 实现",
+    note = "请为 `{Self}` 添加 `#[derive(serde::Deserialize, schemars::JsonSchema)]`"
+)]
+pub trait CommandInput: DeserializeOwned + JsonSchema + 'static {}
+
+impl<T: DeserializeOwned + JsonSchema + 'static> CommandInput for T {}
+
+/// 命令返回值契约：任意实现 `Serialize + 'static` 的类型自动满足。
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` 不能作为 Lilyco 命令返回值",
+    label = "缺少 Serialize 实现",
+    note = "请为 `{Self}` 添加 `#[derive(serde::Serialize)]`，或返回 String / serde_json::Value / ()"
+)]
+pub trait CommandOutput: Serialize + 'static {}
+
+impl<T: Serialize + 'static> CommandOutput for T {}
+
+struct PendingCommand {
+    name: String,
+    schema: CommandSchema,
+    handler: Handler,
+}
+
+/// 面向大型项目的无宏命令路由器。
+///
+/// ```no_run
+/// use lilyco::prelude::*;
+/// use schemars::JsonSchema;
+/// use serde::Deserialize;
+///
+/// #[derive(Deserialize, JsonSchema)]
+/// struct Greet {
+///     /// 问候对象
+///     name: String,
+///     /// 重复次数
+///     repeat: Option<u8>,
+/// }
+///
+/// fn greet(req: Greet) -> Result<String, AppError> {
+///     Ok(format!("Hello, {}!", req.name).repeat(req.repeat.unwrap_or(1) as usize))
+/// }
+///
+/// Router::named("demo")
+///     .action("ping", "健康检查", || Ok("pong"))
+///     .command("greet", "打个招呼", greet)
+///     .run();
+/// ```
+#[must_use]
+pub struct Router {
+    app_name: String,
+    commands: Vec<PendingCommand>,
+    default_command: Option<String>,
+    policy: Option<Arc<dyn SafetyPolicy>>,
+}
+
+impl Default for Router {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Router {
+    /// 创建一个匿名子路由（适合在业务子模块中构造，再用 [`Router::merge`] / [`Router::nest`] 挂载）。
+    pub fn new() -> Self {
+        Self {
+            app_name: String::from("lilyco-app"),
+            commands: Vec::new(),
+            default_command: None,
+            policy: None,
+        }
+    }
+
+    /// 创建一个具名应用路由（应用名用于 CLI / TUI / Web / MCP 标识）。
+    pub fn named(name: impl Into<String>) -> Self {
+        Self {
+            app_name: name.into(),
+            ..Self::new()
+        }
+---
+102:pub enum Backend {
+103-    Cli,
+104-    #[cfg(feature = "tui")]
+105-    Tui,
+106-    #[cfg(feature = "web")]
+107-    Web,
+108-    Mcp,
+109-    /// JSON → React 生成器 playground（`--ultra` / LILYCO_UI=ultra）
+110-    #[cfg(feature = "ultra")]
+111-    Ultra,
+112-}
+113-
+114-/// 环境快照（注入式，便于单元测试）
+115-pub struct Env<'a> {
+116-    /// 命令行参数（不含程序名）
+117-    pub args: &'a [String],
+118-    /// 环境变量读取器
+119-    pub env: &'a dyn Fn(&str) -> Option<String>,
+120-    /// stdin 是否为终端
+121-    pub stdin_is_terminal: bool,
+122-}
+--
+182:pub fn run<A: App + Send + 'static>() {
+183-    run_with::<A>(detect());
+184-}
+185-
+186-/// 显式指定后端
+187:pub fn run_with<A: App + Send + 'static>(backend: Backend) {
+188-    match backend {
+189-        Backend::Cli => run_cli::<A>(),
+190-        #[cfg(feature = "tui")]
+191-        Backend::Tui => {
+192-            // mininterface 借鉴点：TUI 起不来（非终端/CI）时回退 CLI，绝不裸崩
+193-            if run_tui::<A>().is_err() {
+194-                run_cli::<A>();
+195-            }
+196-        }
+197-        #[cfg(feature = "web")]
+198-        Backend::Web => run_web::<A>(),
+199-        #[cfg(feature = "ultra")]
+200-        Backend::Ultra => run_ultra(),
+201-        Backend::Mcp => serve_mcp(single_registry::<A>()),
+202-    }
+203-}
+204-
+205-/// 以 MCP 服务器形态暴露整个注册表（多命令场景）
+206-pub fn serve_mcp(registry: Registry) {
+207-    lilyco_mcp::McpServer::new(registry)
+--
+223:pub fn run_cli_registry(app_name: &str, registry: Registry) {
+224-    lilyco_cli::run_registry(app_name, registry);
+225-}
+226-
+227-/// 以 CLI 多命令形态从显式参数列表运行注册表（供 `web2cli serve` 等转发使用）
+228:pub fn run_cli_registry_from<I, T>(app_name: &str, registry: Registry, args: I)
+229-where
+230-    I: IntoIterator<Item = T>,
+231-    T: Into<std::ffi::OsString> + Clone,
+232-{
+233-    lilyco_cli::run_registry_from(app_name, registry, args);
+234-}
+235-
+236-/// 以 TUI 多命令形态运行整个注册表（命令选择页 → 表单 → 执行）
+237-///
+238-/// 借鉴 mininterface 的 subcommand picker：交互终端先列出可见命令
+239-/// （隐藏命令不显示，语义与 CLI help / MCP tools/list 一致），
+240-/// 选中后进入该命令的表单；任务结束后返回选择页继续导航。
+241-/// TUI 起不来（非终端/CI/无 crossterm 平台）时回退 [`run_cli_registry`]。
+242-///
+243-/// ```ignore
+244-/// lilyco::run_tui_registry("imgtool", registry);
+245-/// ```
+246:pub fn run_tui_registry(app_name: &str, registry: Registry) {
+247-    #[cfg(feature = "tui")]
+248-    {
+249-        if run_tui_registry_impl(app_name, &registry).is_err() {
+250-            run_cli_registry(app_name, registry);
+251-        }
+252-        return;
+253-    }
+254-    #[cfg(not(feature = "tui"))]
+255-    run_cli_registry(app_name, registry);
+256-}
+257-
+258-/// 以 Web 控制台形态运行整个注册表（多命令，页头下拉 + `?cmd=` 切换）
+259-///
+260-/// 与 [`run_tui_registry`] 对称：四端（CLI / TUI / Web / MCP）对同一份
+261-/// `Registry` 各有一个多命令入口。命令可见性（`hidden`）在三端语义一致：
+262-/// 不出现在 CLI help、不在 TUI 选择页、不在 Web 下拉、不在 MCP `tools/list`。
+263-///
+264-/// 监听端口取 `LILYCO_PORT`（默认 8080），只绑 127.0.0.1 并自动开浏览器。
+265-///
+266-/// ```ignore
+--
+269:pub fn run_web_registry(app_name: &str, registry: Registry) {
+270-    #[cfg(feature = "web")]
+271-    {
+272-        let port: u16 = std::env::var("LILYCO_PORT")
+273-            .ok()
+274-            .and_then(|p| p.parse().ok())
+[0m$ [0mgrep -rn "wasm" /home/lilyco/code/lilyco --include=*.toml --include=*.md -l | head -20; echo ---; ls /home/lilyco/code/lilyco/crates/lilyco-gui/src; sed -n '1,120p' /home/lilyco/code/lilyco/crates/lilyco-gui/src/lib.rs; echo ---; grep -rn "web\|spawn\|App" /home/lilyco/code/lilyco/crates/lilyco-gui/src/run.rs | head -40
+/home/lilyco/code/lilyco/apps/lilyco-manager/frontend/node_modules/long/README.md
+/home/lilyco/code/lilyco/apps/lilyco-manager/frontend/node_modules/@huggingface/transformers/README.md
+/home/lilyco/code/lilyco/apps/lilyco-manager/frontend/node_modules/onnxruntime-web/README.md
+/home/lilyco/code/lilyco/apps/lain42-portal/web/node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads/README.md
+/home/lilyco/code/lilyco/apps/lain42-portal/web/node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util/README.md
+/home/lilyco/code/lilyco/apps/lain42-portal/web/node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/README.md
+/home/lilyco/code/lilyco/docs/WASM-TOOLS.md
+/home/lilyco/code/lilyco/docs/CODEGRAPH.md
+/home/lilyco/code/lilyco/docs/archive/GRAPHITE_EVALUATION.md
+/home/lilyco/code/lilyco/docs/archive/TINY-AGENT-MVP.md
+/home/lilyco/code/lilyco/docs/archive/WEBUI_EVALUATION.md
+/home/lilyco/code/lilyco/lilyco-gui/web/node_modules/.pnpm/prettier@3.10.1/node_modules/prettier/THIRD-PARTY-NOTICES.md
+/home/lilyco/code/lilyco/crates/lilyco-no_std/Cargo.toml
+/home/lilyco/code/lilyco/crates/lilyco-no_std/README.md
+/home/lilyco/code/lilyco/crates/lilyco-no_std/tests/fixtures/wasm_tool/Cargo.toml
+---
+ai_web.rs
+files.rs
+i18n.rs
+lib.rs
+render.rs
+run.rs
+security.rs
+shadcn.rs
+state.rs
+util.rs
+//! # Lilyco Web GUI — axum 服务器 + 内嵌单页控制台
+//!
+//! 设计基调（取值与组件目录一律看 `DESIGN.md`，那里是唯一一张表；
+//! `docs/WEBUI_EVALUATION.md` 是 2026-09-19 的预研记录，其 Pico.css 结论已被自研令牌取代）：
+//! - **零外部 UI 依赖**：自研 ~20 KB 设计系统 CSS（明暗两套令牌 + 组件级 container query +
+//!   七态），Layui（480KB，95% 能力闲置）退役；vanilla JS 架构保留，按组件拆成 `init*`
+//! - **文件输入组件**：Path 参数支持拖拽 / 点击选择，也可让服务端弹本机选择器
+//!   （见 `files`）
+//! - **安全**：html_escape 全插值点、CSP/nosniff 响应头、动态内容一律 textContent 渲染；
+//!   受保护 POST 全部要求 token + 回环 Origin（见 `security`）
+//! - **取消**：`POST /cancel/{sid}` 置取消标志（命令侧经 ctx.is_cancelled() 响应）。
+//!   句柄只有走 `Registry` 那条执行路才登记得到，所以 `serve_app` 内部就是单命令注册表；
+//!   自己传 `RunnerFn` 的 `serve` 没有句柄，页面相应地不画「取消」按钮
+//!
+//! 端点（与 scripts/acceptance/web_probe.py 验收契约兼容）：
+//! - `GET  /`                首页（?cmd= 多命令切换）
+//! - `POST /run`             执行 → `{session_id}`
+//! - `GET  /progress/{sid}`  SSE 进度流（started/tick/log/telemetry/done/error）
+//! - `POST /upload`          文件暂存 → `{path,name,size}`
+//! - `POST /pick`            本机原生选择器 → `{path}`
+//! - `POST /cancel/{sid}`    请求取消
+//!
+//! 模块划分（一处一职）：
+//! - `security` 回环 Host + Origin + 一次性令牌
+//! - `state`    跨端点共享的那一份状态
+//! - `render`   schema → HTML 表单（转义纪律集中在此）
+//! - `run`      分发、SSE 进度流、取消
+//! - `files`    拖拽上传与本机选择器两条取文件的路
+//! - `util`     无领域含义的纯函数
+//!
+//! 对外只有三个符号：[`GuiRenderer`]、[`RunnerFn`]、[`TOKEN_HEADER`]。
+
+mod ai_web;
+mod files;
+mod i18n;
+mod render;
+mod run;
+mod security;
+mod shadcn;
+mod state;
+mod util;
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use axum::extract::DefaultBodyLimit;
+use axum::middleware;
+use axum::routing::{get, post};
+use axum::Router;
+use tokio::sync::Mutex;
+
+use lilyco_core::registry::{Handler, RegisteredCommand, Registry};
+use lilyco_core::schema::CommandSchema;
+use lilyco_core::web_ui::UiCli;
+use lilyco_core::{App, AppError};
+
+pub use crate::run::RunnerFn;
+pub use crate::security::TOKEN_HEADER;
+
+use crate::ai_web::{agent_card_handler, llms_txt_handler, openapi_handler};
+use crate::files::{pick_handler, upload_handler};
+use crate::render::{index, themes_handler};
+use crate::run::{cancel_handler, progress_handler, run_handler};
+use crate::security::security_mw;
+use crate::state::AppState;
+use crate::util::generate_id;
+
+// ── GuiRenderer ───────────────────────────────────────────
+
+pub struct GuiRenderer {
+    port: u16,
+}
+
+impl GuiRenderer {
+    pub fn new(port: u16) -> Self {
+        Self { port }
+    }
+
+    /// 单命令形态：自己给一个 `RunnerFn`。
+    ///
+    /// 注意这条路的取消：GUI 拿不到 handler 的取消句柄（它藏在 runner 里），
+    /// 所以页面的「取消」按钮不会出现。要取消请用 [`Self::serve_app`] / [`Self::serve_registry`]。
+    pub async fn serve(&self, schema: CommandSchema, runner: RunnerFn) {
+        let state = Arc::new(AppState {
+            schema: Arc::new(schema),
+            registry: None,
+            sessions: Mutex::new(HashMap::new()),
+            cancels: Mutex::new(HashMap::new()),
+            runner,
+            token: generate_id(),
+            cli: None,
+        });
+        self.serve_state(state).await;
+    }
+
+    /// 多命令形态：把整个 `Registry` 暴露为 Web 控制台
+    ///
+    /// `GET /?cmd=xxx` 按命令渲染表单（页头下拉切换）；隐藏命令不在下拉中，
+    /// 与 CLI help / MCP tools/list 语义一致。执行走 Registry 内的 handler。
+    pub async fn serve_registry(&self, registry: Registry) {
+        self.serve_registry_inner(registry, true).await;
+    }
+
+    async fn serve_registry_inner(&self, registry: Registry, uses_subcommand: bool) {
+        let default_schema = registry
+            .visible()
+            .next()
+            .expect("serve_registry: registry has no visible commands")
+            .schema
+            .clone();
+        let state = Arc::new(AppState {
+            schema: Arc::new(default_schema),
+            registry: Some(Arc::new(registry)),
+            sessions: Mutex::new(HashMap::new()),
+            cancels: Mutex::new(HashMap::new()),
+            // registry 模式的执行路径在 run_handler 内按 ?cmd 分发，不走这里
+            runner: Arc::new(|_, _| Box::pin(async {})),
+            token: generate_id(),
+            cli: std::env::current_exe()
+                .ok()
+---
+5://! `AppState::cancels`。自定义 `RunnerFn`（`serve`）自己 spawn 任务，GUI 手里
+27:use crate::state::AppState;
+51:    state: &'a AppState,
+66:    let task = executor::spawn(handler, args);
+94:use lilyco_core::web_ui::UiRunRequest as RunRequest;
+97:    State(state): State<Arc<AppState>>,
+133:        tokio::spawn(async move {
+166:    tokio::spawn(async move {
+179:    State(state): State<Arc<AppState>>,
+193:    State(state): State<Arc<AppState>>,
+275:        let state2 = Arc::new(AppState {
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0msed -n '1,160p' /home/lilyco/code/lilyco/docs/WASM-TOOLS.md
+# WASM 工具宿主
+
+> 原则：**grep / glob / 结构搜索 / 重写这类能力，不自己写**。
+> 别人已经做得更好（ast-grep、ripgrep、formatter、language server），
+> 框架只负责**加载和调用**它们。
+
+## 现状
+
+| 层 | 谁实现 | 说明 |
+| :--- | :--- | :--- |
+| 工具宿主 | 我们，约 100 行 | `agent/wasm_tool.rs`：extism 加载 `.wasm`，调用 `run(input) -> output` |
+| 工具本体 | **别人** | 任何 extism-pdk 插件；ast-grep 是目标 |
+| 沙箱层 | 我们，三个小工具 | `read_file` / `list_dir` / `edit_file` —— 它们不该被"外包"，因为**路径越权与唯一锚点**是 agent 的安全边界 |
+
+## 用法
+
+```bash
+tiny-agent <workspace> --apply \
+  --wasm-tool ast_grep=/path/to/ast_grep.wasm \
+  --call "ast_grep:pattern=console.log($A);lang=ts"
+```
+
+插件名由 `--wasm-tool name=path` 指定，调用时用同一个名字。
+插件默认被视为 **mutating**，因此需要 `--apply`（它们可能改写文件）。
+
+## 插件 ABI
+
+遵循 [Extism PDK](https://extism.org)：导出 `run`，输入输出都是字符串。
+
+```rust
+use extism_pdk::*;
+
+#[plugin_fn]
+pub fn run(input: String) -> FnResult<String> {
+    Ok(do_the_work(&input))
+}
+```
+
+仓库里的 [`tests/fixtures/wasm_tool`](../tiny_lilyco/tests/fixtures/wasm_tool) 就是最小样例，
+CI 会真的编译成 `wasm32-unknown-unknown` 并调用它。
+
+## 接 ast-grep 的实际障碍（诚实记录）
+
+ast-grep 本体是 Rust，但它的解析器依赖 **tree-sitter 的 C 代码**。因此：
+
+| 目标 | 可行性 |
+| :--- | :--- |
+| `ast-grep-core` → `wasm32-unknown-unknown` | ❌ 卡在 C 依赖 |
+| `ast-grep-core` → `wasm32-wasi` + 带 C 的交叉工具链 | ⚠️ 需要预编译 tree-sitter 语法 |
+| 用 gh 上第三方 [`nounder/ast-grep-wasm`](https://github.com/nounder/ast-grep-wasm) 产物 | ⚠️ 非官方，需自行审计 |
+| 先用 CLI 形态：宿主执行 `ast-grep` 可执行文件 | ✅ 立即可用（`run_command` 白名单加 `ast-grep` 即可） |
+
+**短期最省事的路线**：把 `ast-grep` 加进 `run_command` 的白名单，让 agent 直接调 CLI；
+等有人产出可信的 wasm 构建再切过去。宿主接口已经就位，切换不需要改调用方。
+
+## 为什么不把 `grep`/`glob` 删掉
+
+它们是**离线兜底**：没有网络、没有插件文件时，agent 仍要能读文件。
+但它们的定位是"最小可用"，不是"最终形态"——有插件时优先插件。
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/s03 && export TMPDIR=~/.buildtmp/tmp && mkdir -p $TMPDIR && timeout 20 npm view vite version 2>&1 | tail -3; ls ~/.npm/_cacache 2>/dev/null | head; ls /home/lilyco/code/lilyco-ui/web/node_modules | head -20; du -sh /home/lilyco/code/lilyco-ui/web/node_modules
+8.4.4
+CACHEDIR.TAG
+content-v2
+index-v5
+tmp
+acorn
+@ag-ui
+any-promise
+@babel
+bail
+baseline-browser-mapping
+browserslist
+bundle-require
+cac
+caniuse-lite
+ccount
+character-entities
+character-entities-html4
+character-entities-legacy
+character-reference-invalid
+char-regex
+chokidar
+clsx
+cmdk
+commander
+523M	/home/lilyco/code/lilyco-ui/web/node_modules
+> snake-builder · deepseek-v4.1-flash
+[0m$ [0msed -n '1,120p' /home/lilyco/code/lilyco-ui/web/COMPONENTS.md | tail -40; echo ---; sed -n '120,320p' /home/lilyco/code/lilyco-ui/web/COMPONENTS.md
+import "@lyco-team/lilyco-ui/cowardly-witch.css";
+
+export function ReleaseFilm({ onDone }: { onDone: () => void }) {
+  return (
+    <div className="cowardly-witch"
+      style={{ position: "relative", height: 480, overflow: "hidden" }}>
+      <Version2 onChangeChapter={onDone} />
+    </div>
+  );
+}
+```
+
+替换导入和 JSX 中的名称即可试用下表中的其他章节。V1 至 V6 接收 `onChangeChapter`，由外层决定切换、卸载或改变 React 的 `key` 重播。V2 的百叶在约 4.8 秒开始，光束在 6 秒开始，约 11.9 秒结束。避免让动画回调承担支付确认、权益发放或必须完成的导航。含闪光的页面应提供跳过和静态替代。
+
+| 组件 | 使用场景 | 参数与注意点 |
+| --- | --- | --- |
+| `CowardlyWitchExact` | 展台或整段专题 | 独立渲染，无需上例的包裹层。设置 `initialChapter="Version_2"`、`autoAdvance`、`showControls` |
+| `Prologue` | 第一次访问时的开场 | 用 `onSkipChapter` 与 `onChangeChapter` 接到正文 |
+| `VersionView` | 单独的编号过场 | 传 `version="2"`，支持字符串 1 到 6 |
+| `Version1` | 角色剪影和品牌登场 | 需要自定义落字时换用 RadialOrbStage |
+| `Version2` | 百叶、海报和光束的完整编排 | 保留内置图案，按上例调用 |
+| `Version3` | 礼盒和奖励展示 | 确认解锁后播放，结束进入奖品详情 |
+| `Version4` | 四主题切换 | 动画完成后再展示可操作的目录 |
+| `Version5` | 绘画专题和调色工具 | 快速变色，避免重复出现于常规操作中 |
+| `Version6` | 多作品介绍收尾 | 四栏闭合后跳转作品列表 |
+| `Effect1` | 确认操作的同心波纹 | `<Effect1 standalone color1="#fff" color2="#283c5f" />`，第二色匹配底色 |
+| `Effect2` | 收藏成功时的烟花 | `<Effect2 standalone color="#fff" />`，操作完成后挂载一次 |
+| `Effect3` | 成就解锁时的交叉光线 | `<Effect3 standalone color="#ffdf94" />`，深色容器中播放 |
+| `ExactMenu` | 专题站导航 | 传 `state="open"`，在 `onClose` 中改为 `close`，在 `onNavigate` 中接管路由 |
+| `LastChapter` | 终章展示与导航 | 用 `onNavigate` 处理菜单。上线前检查内置链接和素材 |
+
+微特效独立播放时传 `standalone`，嵌入原章节时省略它，沿用原时序。使用浏览器减少动态效果偏好时独立播放不启动。
+
+## 4 · 可定制的轻量组件
+
+从根入口按名称导入。舞台组件通常使用父容器的全部高度。先为外层设置 `position: relative`、明确的高度和 `overflow: hidden`。
+
+```tsx
+import { LightBeamStage } from "@lyco-team/lilyco-ui";
+import "@lyco-team/lilyco-ui/styles.css";
+---
+import "@lyco-team/lilyco-ui/styles.css";
+
+export function Launch() {
+  return <div style={{position:"relative", height:420, overflow:"hidden"}}>
+    <LightBeamStage title="新作" stage2Title="现已发布" beamColor="#96dfcb" />
+  </div>;
+}
+```
+
+| 组件 | 场景与选型 | 接入要点 |
+| --- | --- | --- |
+| `ChapterStage` | 自定义章节顺序 | 传 `chapters`、`activeId` 和 `onChange`。在 render 中把 next 交给章节的 onComplete |
+| `CowardlyWitchShowcase` | 可换文案的整场演示 | 用 `brandTitle`、`brandTagline` 和 `autoAdvance` 控制 |
+| `PrologueSearchHero` | 搜索主题开场 | 传 `caption` 和 `onSkip`，实际搜索框另行实现 |
+| `ViewfinderReveal` | 短标题发布 | 传 `title`，可配 `subtitle`，长正文放在舞台外 |
+| `RadialOrbStage` | 头像或头像框揭示 | 在 children 放头像，`kineticWord` 取前八个字符 |
+| `LightBeamStage` | 品牌双标题切换 | 用上例替换两段文案和色彩 |
+| `MagicBoxStage` | 自定义礼盒内容 | 在 children 放奖品，`boxColor` 设置盒色 |
+| `QuadrantCollideStage` | 四主题对撞 | `colors` 传四种颜色，完成时触发 `onComplete` |
+| `PaintBounceStage` | 多彩创作引导 | 用四种颜色组成 `palette`，配合 `title` |
+| `SplitShutterStage` | 四栏作品导览 | `panels` 每项提供 id、label、tag、color。静态停留设 `closeShutter={false}` |
+| `KineticCurtain` | 章节尾部盖幕 | 用 `strips`、`delayMs`、`staggerMs` 控制盖幕时机 |
+| `ShutterWipe` | 两幅图切换 | 传 `direction="vertical"` 和条数 `strips`，将内容放在 children |
+| `RingRippleBurst` | 点击波纹 | 设置 color1、color2 和 size，频繁操作避免循环 |
+| `RadialSparkBurst` | 收藏和奖励反馈 | 用 color、size 控制烟花范围 |
+| `CrossFlashBurst` | 关键解锁 | 在定位容器内用 color 指定激光颜色 |
+| `RadialFillButton` | 主行动按钮 | 用 `variant="pill"`、`onClick` 和按钮文字。纯图标需 aria-label |
+| `StitchedFrame` | 作品卡装饰 | `ornaments` 每项传 id、left、length，可选 kind。给正文留出空白 |
+| `PolkaDrawer` | 活动目录抽屉 | 传 open、onClose 和 items，项目用 id、label、onSelect 定义 |
+
+## 5 · 会员、门户与 OpenUI
+
+| 组件 | 使用场景与接入 |
+| --- | --- |
+| `MetallicPassCard` | 会员身份展示。传 tier、title、holder、cardNo、expiresText，移动预览可用 compact。卡号仅传脱敏展示值 |
+| `EntitlementMatrix` | 套餐对比。传 featureHeader、columns 和 rows，每行 values 顺序对齐列定义 |
+| `ResponsiveCheckoutModal` | 支付确认页。由 open 和 onClose 控制，传 title、desktopPreview，移动端可加 mobilePreview。表单置于 children |
+| `Preferences` | 语言和主题选择。用 `usePreferences()` 返回值作 state，labels 提供语言和主题选项文案 |
+| `IrisScene` | 门户背景。用 `tone="dusk"` 等色调，不在插画内放重要说明 |
+| `IrisRecord` | 播放状态装饰。把 playing 绑定到真实播放器状态 |
+| `PortalLink` | 导航链接。像锚点一样传 href 和子节点 |
+| `RouteSignal` | 门户跳转等待提示。与 PortalLink 配合，在布局中挂载一次，传 loading 和 slow 文案 |
+| `Renderer` | 服务端动态界面。使用 `lilycoOnlyOpenUILibrary` 限制到自有组件，或选择 `lilycoOpenUILibrary` 使用扩展集合 |
+| `HarnessSseTurn` | 流式对话回合。传 content、streaming，可附带 tools 和 usage |
+| `HarnessToolCallTree` | 展示嵌套的工具调用。传 items，用 defaultExpanded 控制展开 |
+| `HarnessTurnUsagePanel` | 展示用量和延迟。传 usage 和 streaming，缺失的统计值保持未知 |
+
+OpenUI 项目可额外安装 `@openuidev/react-lang` 和 `zod@4`。从 `@lyco-team/lilyco-ui/openui` 引入 `useHarnessSseStream` 或需要的组件，配套导入 `@lyco-team/lilyco-ui/openui.css`。完整目录和事件格式见仓库 `docs/OPENUI_REFERENCE.md`。静态业务页面优先按需引入普通组件，避免将整个动态渲染库放进首屏。
+
+## 6 · 在工坊验证
+
+运行 `npm run dev`，在终端给出的本地地址后追加 `?component=Version2` 或 `?component=MoonlightBeams`。选择组件后，右侧查看场景和边界，左侧复制「使用代码 (TSX)」。源码标签展示实现细节，涉及相对导入的组件需要同时保留依赖。
+
+在有 Chromium 的环境执行 `npm run check:showcase`。默认浏览器路径为 `/usr/bin/chromium`，可用环境变量 `CHROMIUM` 指向其他位置。
+
+## 套餐卡片
+
+在组件预览页打开 `?guide=plans`。同一应用的多个套餐放进一个 PlanTierGrid。单个商品也可以使用同一个容器。
+
+```tsx
+import "@lyco-team/lilyco-ui/styles.css";
+import "@lyco-team/lilyco-ui/plans.css";
+import { PlanTierCard, PlanTierGrid } from "@lyco-team/lilyco-ui/plans";
+
+export function PlanExample({ onSelect }: { onSelect: () => void }) {
+  return <section data-lilyco-theme="moji" data-mode="dark">
+    <PlanTierGrid>
+      <PlanTierCard title="Go" price="¥30" period="/ 30 天"
+        features={["220 GB 流量", "峰值速率 300 Mbps"]}
+        action={<button type="button" onClick={onSelect}>选择 Go</button>} />
+    </PlanTierGrid>
+  </section>;
+}
+```
+
+示例价格仅供演示。实际接入时用服务端报价填充 price，折扣前价格填入 previousPrice。积分商品在 period 中标明积分单位与周期。通过 action 传入登录、选择或确认入口，宿主负责校验和支付。
+
+## Clarity
+
+在应用根部挂载一次。按 Ctrl + K 或 ⌘ + K，输入「文档」或 docs，使用方向键选择，回车执行，Esc 关闭并恢复焦点。触屏点击搜索按钮打开。将相同的 commands 传给 CommandMenu 即可内嵌显示。
+
+```tsx
+import { CommandPalette, commandLabels, type ClarityCommand } from "@lyco-team/lilyco-ui/clarity";
+import "@lyco-team/lilyco-ui/clarity.css";
+
+export function AppSearch() {
+  const commands: ClarityCommand[] = [
+    {
+      id: "docs",
+      label: "接口文档",
+      group: "导航",
+      keywords: ["docs", "api"],
+      run: () => location.assign("/docs"),
+    },
+  ];
+  return <CommandPalette commands={commands} labels={commandLabels.zh} />;
+}
+```
+
+快捷键仅作用于当前网页。默认不存储历史。可选 historyKey 用于按应用和账户记录最近三条命令 ID。宿主传入完整的 labels 即可自定义语言。内嵌菜单和弹窗可以复用命令数据，ClarityShell 通过 sidebar、children、inspector 接收三个区域。
+[0m$ [0msed -n '100,360p' /home/lilyco/code/lilyco/crates/lilyco/src/router.rs; echo ---; tail -50 /home/lilyco/code/lilyco/crates/lilyco/examples/modular_router.rs; echo ---; nproc; ls /home/lilyco/code/lilyco/target 2>/dev/null | head; echo "CARGO_TARGET_DIR=$CARGO_TARGET_DIR"; free -g | head -2
+}
+    }
+
+    /// 注册 0 参数命令（纯函数/闭包，返回值自动序列化为 JSON）。
+    pub fn action<O, F>(mut self, name: impl Into<String>, about: impl Into<String>, f: F) -> Self
+    where
+        O: CommandOutput,
+        F: Fn() -> Result<O, AppError> + Send + Sync + 'static,
+    {
+        let name = name.into();
+        let schema = CommandSchema {
+            name: name.clone(),
+            about: about.into(),
+            args: Vec::new(),
+            subcommands: Vec::new(),
+            safety: SafetyTier::default(),
+        };
+        let handler: Handler = Arc::new(move |_ctx, _args| {
+            let out = f()?;
+            Ok(serde_json::to_value(out)?)
+        });
+        self.commands.push(PendingCommand {
+            name,
+            schema,
+            handler,
+        });
+        self
+    }
+
+    /// 注册带 [`Context`] 的 0 参数命令（可上报进度、日志或 `ctx.open_ui(...)`）。
+    pub fn action_ctx<O, F>(
+        mut self,
+        name: impl Into<String>,
+        about: impl Into<String>,
+        f: F,
+    ) -> Self
+    where
+        O: CommandOutput,
+        F: Fn(&Context) -> Result<O, AppError> + Send + Sync + 'static,
+    {
+        let name = name.into();
+        let schema = CommandSchema {
+            name: name.clone(),
+            about: about.into(),
+            args: Vec::new(),
+            subcommands: Vec::new(),
+            safety: SafetyTier::default(),
+        };
+        let handler: Handler = Arc::new(move |ctx, _args| {
+            let out = f(ctx)?;
+            Ok(serde_json::to_value(out)?)
+        });
+        self.commands.push(PendingCommand {
+            name,
+            schema,
+            handler,
+        });
+        self
+    }
+
+    /// 注册强类型入参命令：编译器直接从 `f` 的签名推导 `I` 与 `O`，零宏属性。
+    pub fn command<I, O, F>(
+        mut self,
+        name: impl Into<String>,
+        about: impl Into<String>,
+        f: F,
+    ) -> Self
+    where
+        I: CommandInput,
+        O: CommandOutput,
+        F: Fn(I) -> Result<O, AppError> + Send + Sync + 'static,
+    {
+        let name = name.into();
+        let (args, object_fields) = args_from_schema::<I>();
+        let schema = CommandSchema {
+            name: name.clone(),
+            about: about.into(),
+            args,
+            subcommands: Vec::new(),
+            safety: SafetyTier::default(),
+        };
+        let handler: Handler = Arc::new(move |_ctx, raw| {
+            let input: I = decode_input(raw, &object_fields)?;
+            let out = f(input)?;
+            Ok(serde_json::to_value(out)?)
+        });
+        self.commands.push(PendingCommand {
+            name,
+            schema,
+            handler,
+        });
+        self
+    }
+
+    /// 注册强类型入参 + [`Context`] 命令（适合需要进度条、取消检查或 OpenUI 流式视图的长任务）。
+    pub fn command_ctx<I, O, F>(
+        mut self,
+        name: impl Into<String>,
+        about: impl Into<String>,
+        f: F,
+    ) -> Self
+    where
+        I: CommandInput,
+        O: CommandOutput,
+        F: Fn(I, &Context) -> Result<O, AppError> + Send + Sync + 'static,
+    {
+        let name = name.into();
+        let (args, object_fields) = args_from_schema::<I>();
+        let schema = CommandSchema {
+            name: name.clone(),
+            about: about.into(),
+            args,
+            subcommands: Vec::new(),
+            safety: SafetyTier::default(),
+        };
+        let handler: Handler = Arc::new(move |ctx, raw| {
+            let input: I = decode_input(raw, &object_fields)?;
+            let out = f(input, ctx)?;
+            Ok(serde_json::to_value(out)?)
+        });
+        self.commands.push(PendingCommand {
+            name,
+            schema,
+            handler,
+        });
+        self
+    }
+
+    /// 为已注册命令设置安全分级（T0–T3）。
+    pub fn safety(mut self, name: &str, tier: SafetyTier) -> Self {
+        if let Some(cmd) = self.commands.iter_mut().find(|c| c.name == name) {
+            cmd.schema.safety = tier;
+        }
+        self
+    }
+
+    /// 设置无参数启动时的默认命令。
+    pub fn default_command(mut self, name: impl Into<String>) -> Self {
+        self.default_command = Some(name.into());
+        self
+    }
+
+    /// 注入安全策略（在构建 [`Registry`] 注册命令前生效）。
+    pub fn with_policy(mut self, policy: Arc<dyn SafetyPolicy>) -> Self {
+        self.policy = Some(policy);
+        self
+    }
+
+    /// 扁平合并一个子路由的所有命令（大型项目按模块拆分）。
+    pub fn merge(mut self, other: Router) -> Self {
+        self.commands.extend(other.commands);
+        self
+    }
+
+    /// 带命名空间前缀挂载子路由（例如 `.nest("apk", apk::router())` → `apk.build`、`apk.sign`）。
+    pub fn nest(mut self, prefix: &str, other: Router) -> Self {
+        let prefix = prefix.trim_end_matches('.');
+        for mut cmd in other.commands {
+            let full = if prefix.is_empty() {
+                cmd.name
+            } else {
+                format!("{prefix}.{}", cmd.name)
+            };
+            cmd.name = full.clone();
+            cmd.schema.name = full;
+            self.commands.push(cmd);
+        }
+        self
+    }
+
+    /// 转为标准 [`Registry`]（可直接接入 CLI / TUI / GUI / MCP / Rapid）。
+    pub fn try_into_registry(self) -> Result<Registry, RegistryError> {
+        let mut reg = Registry::new();
+        if let Some(policy) = self.policy {
+            reg = reg.with_policy(policy);
+        }
+        if let Some(default_cmd) = self.default_command {
+            reg = reg.with_default_command(default_cmd);
+        }
+        for cmd in self.commands {
+            reg.register(RegisteredCommand::new(cmd.name, cmd.schema).with_handler(cmd.handler))?;
+        }
+        Ok(reg)
+    }
+
+    /// 启动应用（自动按环境分派 CLI / TUI / Web / MCP）。
+    pub fn run(self) {
+        let app_name = self.app_name.clone();
+        let reg = self
+            .try_into_registry()
+            .unwrap_or_else(|e| panic!("构建 Lilyco Router `{app_name}` 失败: {e}"));
+        crate::run_registry(&app_name, reg);
+    }
+}
+
+/// 将 CLI/HTTP/MCP 传入的 JSON 对象解码为强类型入参 `I`；
+/// 对嵌套对象字段（CLI 上常以 JSON 字符串传入）自动尝试二次解析。
+fn decode_input<I: DeserializeOwned>(raw: &Value, object_fields: &[String]) -> Result<I, AppError> {
+    if object_fields.is_empty() {
+        return serde_json::from_value(raw.clone())
+            .map_err(|e| AppError::InvalidArg(format!("参数解析失败: {e}")));
+    }
+    let mut normalized = raw.clone();
+    if let Some(map) = normalized.as_object_mut() {
+        for field in object_fields {
+            if let Some(Value::String(s)) = map.get(field) {
+                if let Ok(parsed) = serde_json::from_str::<Value>(s) {
+                    map.insert(field.clone(), parsed);
+                }
+            }
+        }
+    }
+    serde_json::from_value(normalized)
+        .map_err(|e| AppError::InvalidArg(format!("参数解析失败: {e}")))
+}
+
+/// 从 `schemars::schema_for!(I)` 提取 `CommandSchema.args` 以及需要支持 JSON 字符串透传的嵌套对象字段名。
+fn args_from_schema<I: JsonSchema>() -> (Vec<ArgSchema>, Vec<String>) {
+    let root = serde_json::to_value(schemars::schema_for!(I)).unwrap_or(Value::Null);
+    let defs = root
+        .get("$defs")
+        .or_else(|| root.get("definitions"))
+        .and_then(Value::as_object);
+    let required: Vec<&str> = root
+        .get("required")
+        .and_then(Value::as_array)
+        .map(|arr| arr.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    let Some(props) = root.get("properties").and_then(Value::as_object) else {
+        return (Vec::new(), Vec::new());
+    };
+
+    let mut args = Vec::with_capacity(props.len());
+    let mut object_fields = Vec::new();
+    for (name, prop) in props {
+        let resolved = resolve_schema(prop, defs);
+        let (kind, is_object) = schema_to_kind(resolved, defs);
+        if is_object {
+            object_fields.push(name.clone());
+        }
+        let about = prop
+            .get("description")
+            .or_else(|| resolved.get("description"))
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let default = prop.get("default").cloned();
+        args.push(ArgSchema {
+            name: name.clone(),
+            about,
+            kind,
+            required: required.contains(&name.as_str()) && default.is_none(),
+            default,
+        });
+    }
+    (args, object_fields)
+}
+
+fn resolve_schema<'a>(schema: &'a Value, defs: Option<&'a Map<String, Value>>) -> &'a Value {
+    if let Some(reference) = schema.get("$ref").and_then(Value::as_str) {
+        if let Some(key) = reference
+---
+            })
+            .command_ctx("build", "打包签名 Android APK", build)
+            .safety("build", SafetyTier::Confirm)
+    }
+}
+
+mod media {
+    use super::*;
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct VideoOpts {
+        /// 编码器（如 h264 / h265 / av1）
+        pub codec: String,
+        /// 画质 CRF（0-51）
+        pub crf: Option<u8>,
+    }
+
+    #[derive(Deserialize, JsonSchema)]
+    pub struct TranscodeReq {
+        /// 输入文件
+        pub input: String,
+        /// 视频编码子选项（嵌套结构体）
+        pub video: Option<VideoOpts>,
+    }
+
+    fn transcode(req: TranscodeReq) -> Result<serde_json::Value, AppError> {
+        let codec = req
+            .video
+            .as_ref()
+            .map(|v| v.codec.as_str())
+            .unwrap_or("copy");
+        let crf = req.video.as_ref().and_then(|v| v.crf);
+        Ok(serde_json::json!({
+            "input": req.input,
+            "codec": codec,
+            "crf": crf,
+        }))
+    }
+
+    pub fn router() -> Router {
+        Router::new().command("transcode", "按嵌套参数转码视频", transcode)
+    }
+}
+
+fn main() {
+    Router::named("lapk")
+        .nest("apk", apk::router())
+        .nest("media", media::router())
+        .run();
+}
+---
+16
+CACHEDIR.TAG
+debug
+CARGO_TARGET_DIR=
+                总计        已用        空闲        共享   缓冲/缓存        可用
+内存：            22          17           1           0           4           4
+> snake-builder · deepseek-v4.1-flash
+received SIGTERM again during shutdown; exiting. Still pending:
+  nothing tracked; the stuck finalizer is outside any LayerNode layer

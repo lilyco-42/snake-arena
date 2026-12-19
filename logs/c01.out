@@ -1,0 +1,19 @@
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+Language server "plugin:typescript-lsp:typescript" couldn't start. Start claude --debug in a terminal and have Claude work on a file that server handles. The debug log may have the reason.
+Built the full task in `/home/lilyco/code/snake-arena/work/c01`.
+
+**What's there**
+- `src/lib.rs` — panic-free, deterministic Rust engine (grid movement, food/spawn, scoring, wall/self collision, reversal rejection with a capped 2-turn buffer validated against the queued direction, 5 speed tiers capped, Ready/Playing/Paused/Over, win on full board) + 12 unit tests including a 16k-step input fuzzer.
+- `src/wasm.rs` — `wasm-bindgen` facade emitting validated JSON snapshots.
+- `src/main.rs` — headless CLI hosted by lilyco `Router` (`sim`, `version`), lenient numeric parsing for lilyco's f64 CLI args.
+- `web/` — React 19 + Tailwind v4 frontend styled from lilyco-ui "moji" tokens and the MetallicPassCard gold/black palette: canvas rendering with per-segment interpolation between ticks, rAF loop with dt clamping and catch-up cap, WASM engine with automatic pure-TS fallback, `snake.highscore` localStorage wrapper with memory fallback and sanitization, keyboard (Arrows/WASD/Space/Enter/P/Esc), touch swipe + on-screen D-pad, auto-pause on blur/visibilitychange/pagehide, error boundary, reduced-motion support.
+- `scripts/build-wasm.sh`, `README.md`, `NOTES.md` (22 lines).
+
+**Verified**
+- `cargo test`: 12 passed, 0 failed.
+- `bash scripts/build-wasm.sh`: succeeds (wasm-bindgen 0.2.130).
+- `cd web && npm run build`: `tsc --noEmit` + Vite build succeed.
+- 26 Playwright browser checks passed: WASM engine path, wall collision/restart, blur & visibility auto-pause, localStorage persistence/corruption/fully-blocked fallback, touch swipe on a mobile viewport, illegal keys, and WASM-blocked JS fallback — zero page errors.
+- `cargo run -- sim ...` works through lilyco; `version` returns JSON.
+
+Total hand-written code: 1490 lines (generated wasm bindings, lockfiles, `node_modules`, `dist`, `target` excluded). No files outside the assigned directory were modified.

@@ -1,0 +1,8 @@
+agent=minimax
+id=m01
+title=M01 · MiniMax CLI harness
+model=deepseek-v4.1-flash
+started=1797615204
+exit=0
+ended=1797615716
+duration_s=512

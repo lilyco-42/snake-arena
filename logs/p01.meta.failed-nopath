@@ -1,0 +1,8 @@
+agent=pi
+id=p01
+title=P01 · pi harness
+model=deepseek-v4.1-flash
+started=1797615137
+exit=127
+ended=1797615137
+duration_s=0

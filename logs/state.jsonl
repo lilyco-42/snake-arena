@@ -1,0 +1,18 @@
+{"id":"c01","agent":"claude","title":"C01 · Claude Code harness","exit":0,"start":1797611011,"end":1797611759,"duration_s":748,"ts":"2026-12-19T00:35:59+08:00"}
+{"id":"o01","agent":"opencode","title":"O01 · opencode harness","exit":0,"start":1797611015,"end":1797611958,"duration_s":943,"ts":"2026-12-19T00:39:18+08:00"}
+{"id":"o02","agent":"opencode","title":"O02 · opencode harness","exit":0,"start":1797611783,"end":1797612289,"duration_s":506,"ts":"2026-12-19T00:44:49+08:00"}
+{"id":"x01","agent":"codex","title":"X01 · Codex (lyco-codex) harness","exit":124,"start":1797611013,"end":1797612819,"duration_s":1806,"ts":"2026-12-19T00:53:39+08:00"}
+{"id":"x02","agent":"codex","title":"X02 · Codex harness","exit":0,"start":1797611783,"end":1797613150,"duration_s":1367,"ts":"2026-12-19T00:59:10+08:00"}
+{"id":"c02","agent":"claude","title":"C02 · Claude Code harness","exit":0,"start":1797611783,"end":1797613229,"duration_s":1446,"ts":"2026-12-19T01:00:29+08:00"}
+{"id":"l01","agent":"lyco","title":"L01 · lyco CLI harness","exit":0,"start":1797613122,"end":1797613258,"duration_s":136,"ts":"2026-12-19T01:00:58+08:00"}
+{"id":"z01","agent":"zerostack","title":"Z01 · zerostack harness","exit":0,"start":1797613122,"end":1797613644,"duration_s":522,"ts":"2026-12-19T01:07:24+08:00"}
+{"id":"l01b","agent":"lyco","title":"L01b · lyco CLI harness（重跑，全权限沙箱）","exit":0,"start":1797613318,"end":1797613755,"duration_s":437,"ts":"2026-12-19T01:09:15+08:00"}
+{"id":"l01c","agent":"lyco","title":"L01c · lyco CLI harness（全权限沙箱）","exit":0,"start":1797613857,"end":1797614427,"duration_s":570,"ts":"2026-12-19T01:20:27+08:00"}
+{"id":"p01","agent":"pi","title":"P01 · pi harness","exit":127,"start":1797615137,"end":1797615137,"duration_s":0,"ts":"2026-12-19T01:32:17+08:00"}
+{"id":"m01","agent":"minimax","title":"M01 · MiniMax CLI harness","exit":127,"start":1797615137,"end":1797615137,"duration_s":0,"ts":"2026-12-19T01:32:17+08:00"}
+{"id":"cp01","agent":"copilot","title":"CP01 · GitHub Copilot CLI harness","exit":127,"start":1797615137,"end":1797615137,"duration_s":0,"ts":"2026-12-19T01:32:17+08:00"}
+{"id":"p01","agent":"pi","title":"P01 · pi harness","exit":0,"start":1797615204,"end":1797615543,"duration_s":339,"ts":"2026-12-19T01:39:03+08:00"}
+{"id":"m01","agent":"minimax","title":"M01 · MiniMax CLI harness","exit":0,"start":1797615204,"end":1797615716,"duration_s":512,"ts":"2026-12-19T01:41:56+08:00"}
+{"id":"m01b","agent":"minimax","title":"M01b · MiniMax CLI harness（重跑，更明确指令）","exit":0,"start":1797615736,"end":1797615796,"duration_s":60,"ts":"2026-12-19T01:43:16+08:00"}
+{"id":"m01c","agent":"minimax","title":"M01c · MiniMax CLI harness（第 3 次）","exit":0,"start":1797615838,"end":1797615983,"duration_s":145,"ts":"2026-12-19T01:46:23+08:00"}
+{"id":"cp01","agent":"copilot","title":"CP01 · GitHub Copilot CLI harness","exit":0,"start":1797615204,"end":1797616422,"duration_s":1218,"ts":"2026-12-19T01:53:42+08:00"}

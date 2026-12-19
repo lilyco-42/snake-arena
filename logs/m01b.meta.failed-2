@@ -1,0 +1,8 @@
+agent=minimax
+id=m01b
+title=M01b · MiniMax CLI harness（重跑，更明确指令）
+model=deepseek-v4.1-flash
+started=1797615736
+exit=0
+ended=1797615796
+duration_s=60

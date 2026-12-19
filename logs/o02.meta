@@ -1,0 +1,8 @@
+agent=opencode
+id=o02
+title=O02 · opencode harness
+model=deepseek-v4.1-flash
+started=1797611783
+exit=0
+ended=1797612289
+duration_s=506

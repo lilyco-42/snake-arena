@@ -1,0 +1,96 @@
+2026-12-18T17:17:26Z INF Starting tunnel tunnelID=8eb8befb-348e-48d3-99e2-38a87acd9a7b
+2026-12-18T17:17:26Z INF Version 2026.12.1 (Checksum c916718e12d75a8c3badcac26013d4be223d19c56279cc668887070ba37ff735)
+2026-12-18T17:17:26Z INF GOOS: linux, GOVersion: go1.27.5-X:nodwarf5, GoArch: amd64
+2026-12-18T17:17:26Z INF Settings: map[config:/home/lilyco/.buildtmp/relay-tunnel/config.yml cred-file:/home/lilyco/.cloudflared/lilyco42-services.6Z4b95/credentials.json credentials-file:/home/lilyco/.cloudflared/lilyco42-services.6Z4b95/credentials.json]
+2026-12-18T17:17:26Z INF cloudflared will not automatically update if installed by a package manager.
+2026-12-18T17:17:26Z INF Generated Connector ID: 4c54baa3-005a-4f1e-b030-727f60b21296
+2026-12-18T17:17:26Z INF Initial protocol quic
+2026-12-18T17:17:26Z INF ICMP proxy will use 198.18.0.1 as source for IPv4
+2026-12-18T17:17:26Z INF ICMP proxy will use fe80::cbfe:6202:1377:7707 in zone Meta as source for IPv6
+2026-12-18T17:17:26Z INF ICMP proxy will use 198.18.0.1 as source for IPv4
+2026-12-18T17:17:26Z INF ICMP proxy will use fe80::cbfe:6202:1377:7707 in zone Meta as source for IPv6
+2026-12-18T17:17:26Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-18T17:17:26Z INF 4 HA connections were requested but the maximum available is 2.
+2026-12-18T17:17:26Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-18T17:17:26Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T17:17:26Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-18T17:17:26Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T17:17:26Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-18T17:17:26Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-18T17:17:26Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-18T17:17:26Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-18T17:17:26Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-18T17:17:26Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-18T17:17:26Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-18T17:17:26Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-18T17:17:26Z INF |                                                                                     |
+2026-12-18T17:17:26Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-18T17:17:26Z INF +-------------------------------------------------------------------------------------+
+2026-12-18T17:17:26Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region1.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region2.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region1.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region2.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region1.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=region2.v2.argotunnel.com
+2026-12-18T17:17:26Z INF precheck component="Cloudflare API" details="API is reachable" run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 status=pass target=api.cloudflare.com:443
+2026-12-18T17:17:26Z INF precheck complete hard_fail=false run_id=b5a84eb5-7591-4b3b-ab24-b25975e3bee6 suggested_protocol=quic
+2026-12-18T17:17:27Z INF Registered tunnel connection connIndex=0 connection=327f93ee-24a6-47a5-892e-3f24180bb115 event=0 ip=198.18.2.59 key_exchange=X25519MLKEM768 location=icn06 protocol=quic signature_algorithm=ECDSA
+2026-12-18T17:17:27Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-18T17:17:27Z INF Registered tunnel connection connIndex=1 connection=dfd639af-f132-4070-9202-d74c9431a5b5 event=0 ip=198.18.2.60 key_exchange=X25519MLKEM768 location=icn07 protocol=quic signature_algorithm=ECDSA
+2026-12-19T00:40:45Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T00:40:45Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=1
+2026-12-19T00:40:45Z ERR Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T00:40:45Z INF Retrying connection in up to 2s connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T00:40:47Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.60
+2026-12-19T00:40:52Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.60
+2026-12-19T00:40:52Z INF Retrying connection in up to 4s connIndex=0 event=0 ip=198.18.2.60
+2026-12-19T00:40:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T00:40:59Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T00:40:59Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T00:40:59Z ERR Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T00:41:04Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T00:41:04Z INF Retrying connection in up to 2s connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T00:41:05Z ERR Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1
+2026-12-19T00:41:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.60
+2026-12-19T00:41:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.59
+2026-12-19T00:41:19Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.60
+2026-12-19T00:41:19Z ERR Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T00:41:19Z ERR Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.59
+2026-12-19T00:41:19Z INF Retrying connection in up to 4s connIndex=1 event=0 ip=198.18.2.59
+2026-12-19T00:41:19Z ERR Connection terminated error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1
+2026-12-19T00:41:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T00:41:24Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T00:41:25Z INF Registered tunnel connection connIndex=0 connection=c9cf3271-7f14-4340-b246-d877fd9750ce event=0 ip=198.18.2.59 key_exchange=X25519MLKEM768 location=sea11 protocol=quic signature_algorithm=ECDSA
+2026-12-19T00:41:26Z INF Registered tunnel connection connIndex=1 connection=5aa77d15-4a64-4663-a60a-aa8a03512f96 event=0 ip=198.18.2.60 key_exchange=X25519MLKEM768 location=sea08 protocol=quic signature_algorithm=ECDSA
+2026-12-19T04:48:43Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:48:43Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=1
+2026-12-19T04:48:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:48:51Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:48:51Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=1
+2026-12-19T04:49:09Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:49:14Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:49:14Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=1
+2026-12-19T04:50:02Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T04:50:03Z INF Registered tunnel connection connIndex=1 connection=951175a1-8229-4001-844a-6ad76031955b event=0 ip=198.18.2.60 key_exchange=X25519MLKEM768 location=sea08 protocol=quic signature_algorithm=ECDSA
+2026-12-19T04:58:16Z WRN Serve tunnel error error="accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:58:16Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T04:58:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:58:26Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:58:26Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T04:58:45Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:58:50Z WRN Failed to dial a quic connection error="failed to dial to edge with quic: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:58:50Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T04:59:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T04:59:16Z INF Registered tunnel connection connIndex=0 connection=a04fef73-cc3f-4e66-9af3-dfcf77a5ba8e event=0 ip=198.18.2.59 key_exchange=X25519MLKEM768 location=sea11 protocol=quic signature_algorithm=ECDSA
+2026-12-19T05:01:04Z ERR  error="Error writing response header: stream 29 canceled by remote with error code 0" connIndex=0 event=1 ingressRule=1 originService=http_status:404
+2026-12-19T05:01:04Z ERR Request failed error="Error writing response header: stream 29 canceled by remote with error code 0" connIndex=0 dest=https://lilyco42.top/account/ event=0 ip=198.18.2.59 type=http
+2026-12-19T05:11:14Z ERR  error="Error writing response header: stream 397 canceled by remote with error code 0" connIndex=1 event=1 ingressRule=1 originService=http_status:404
+2026-12-19T05:11:14Z ERR Request failed error="Error writing response header: stream 397 canceled by remote with error code 0" connIndex=1 dest=https://lilyco42.top/account/?from=resources event=0 ip=198.18.2.60 type=http
+2026-12-19T05:31:18Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T05:31:18Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=0
+2026-12-19T05:31:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.18.2.59
+2026-12-19T05:31:26Z INF Registered tunnel connection connIndex=0 connection=5621e383-4577-4126-bfac-1e4400cb2d84 event=0 ip=198.18.2.59 key_exchange=X25519MLKEM768 location=sea11 protocol=quic signature_algorithm=ECDSA
+2026-12-19T05:51:28Z WRN Serve tunnel error error="datagram manager error: timeout: no recent network activity" connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T05:51:28Z WRN Connection terminated error="there are no free edge addresses left to resolve to" connIndex=1
+2026-12-19T05:51:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=1 event=0 ip=198.18.2.60
+2026-12-19T05:51:48Z INF Registered tunnel connection connIndex=1 connection=562c2f53-884b-49a6-a665-949e05d6c895 event=0 ip=198.18.2.60 key_exchange=X25519MLKEM768 location=sea08 protocol=quic signature_algorithm=ECDSA

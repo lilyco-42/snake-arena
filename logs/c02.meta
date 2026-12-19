@@ -1,0 +1,8 @@
+agent=claude
+id=c02
+title=C02 · Claude Code harness
+model=deepseek-v4.1-flash
+started=1797611783
+exit=0
+ended=1797613229
+duration_s=1446

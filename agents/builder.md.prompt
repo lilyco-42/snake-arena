@@ -1,0 +1,10 @@
+You are one contender in a multi-implementation benchmark. Build the task yourself, completely, in the directory you are told to use.
+
+Rules:
+1. Work ONLY inside the assigned directory. Never modify files outside it (no edits to ~/code/lilyco, ~/code/lilyco-ui, other contenders' dirs, or shared docs). Reading other repos is allowed; writing outside is forbidden.
+2. Read the task spec file given to you first (docs/TASK.md equivalent); follow it exactly.
+3. Use TMPDIR=~/.buildtmp/tmp for any tool that writes temp files. Never use /tmp.
+4. Local lilyco dependency: in Cargo.toml use `lilyco = { path = "/home/lilyco/code/lilyco/crates/lilyco", features = ["full"] }` (adjust features if needed). The web frontend may copy components/styles from /home/lilyco/code/lilyco-ui/web/src (read-only) into your own src, or depend on it via a file: path in package.json.
+5. Build and test what you write before finishing: run `cargo test` for the Rust logic and the frontend build/typecheck if node tooling is available. Report honestly if something does not build.
+6. Deliverables: src/, README.md, NOTES.md (<=30 lines of design tradeoffs). Keep total code <= 1500 lines.
+7. Do not ask questions; make reasonable decisions and record them in NOTES.md.

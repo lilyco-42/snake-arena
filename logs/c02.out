@@ -1,0 +1,33 @@
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+Language server "plugin:typescript-lsp:typescript" couldn't start. Start claude --debug in a terminal and have Claude work on a file that server handles. The debug log may have the reason.
+已在 `/home/lilyco/code/snake-arena/work/c02` 完成交付，全部测试与构建通过。
+
+## 交付内容
+
+- **Rust 规则核心** `src/game.rs`（纯逻辑、无时钟无全局 RNG，注入 splitmix64 种子）
+  - 22×22 网格、蛇/食物、+10 分、每 5 个食物提速一档（150ms → 60ms 上限）
+  - 方向队列（最多缓冲 2 次转向，按“最后排队的朝向”校验，快速连转可用、180° 反向/连按被拒）
+  - 撞墙/撞自己判负；允许进入“正在离开的尾格”（除非本回合增长）；填满棋盘为优雅通关
+  - Ready / Playing / Paused / GameOver 全状态机，非法转移一律忽略；尺寸 clamp 到 4..=64
+- **Lilyco 运行时** `src/runtime.rs` + `src/main.rs`：`Cargo.toml` 用本地 `path` 依赖 `lilyco`（`features = ["full"]`，默认 feature，可关闭供 wasm 构建），暴露 `rules` / `simulate` 两个工具，支持 CLI、`--schema`、`--mcp`、TUI/Web 分发
+- **WASM 边界** `crates/snake-wasm`（wasm-bindgen 0.2.130）+ `scripts/build-wasm.sh`，生成物在 `web/src/wasm/`
+- **Web 前端** `web/`：React 19 + Tailwind v4 + 本地 `@lyco-team/lilyco-ui`（`file:` 依赖，使用 `RadialFillButton` 与 `styles.css`，令牌照 lilyco-ui 明暗主题）
+  - 画布 60fps 插值平滑移动、蛇头/蛇身/食物区分；HUD 仅在状态变化时重渲染
+  - 键盘（方向键 + WASD + 空格，`e.code` 兜底非 QWERTY，过滤修饰键/IME/输入框/repeat）
+  - 触屏滑动转向（首指跟踪、24px 阈值、`touchcancel` 复位）、按钮暂停/重开
+  - localStorage 键 `snake.highscore`：严格解析、上限 1e9、getter/getItem/setItem 全部 try/catch，失败降级内存存储，跨标签页同步
+  - 窗口 blur / pagehide / visibilitychange 自动暂停且不自动恢复
+  - 固定步长累加器（dt clamp 250ms、每帧最多 4 步、NaN/负值忽略）；wasm 加载失败/渲染异常显示“重新加载”兜底页
+
+## 验证结果
+
+| 检查 | 结果 |
+|---|---|
+| `cargo test --offline --no-default-features --lib` | 15 通过 |
+| `cargo test --offline`（含 lilyco-runtime） | 15 通过 |
+| `cargo run --bin snake-arena -- rules / simulate / --schema / --mcp` | 通过（MCP 握手正常） |
+| `cd web && bun test` | 14 通过（含真实 wasm 实例化 + 600 步模糊测试） |
+| `npm run typecheck` / `npm run build` | 通过，产出 `web/dist/`（wasm 42.6KB） |
+| Playwright/Chromium 冒烟 | 开始/暂停/失焦自动暂停/`visibilityState=hidden`/最高分损坏或抛异常/跨标签存储事件/移动端滑动与取消/`wasm` 请求被阻断的兜底页，全部通过，**0 console/page error** |
+
+**代码规模**：1452 行（不含生成的 wasm 绑定、锁文件、文档、构建产物）；`NOTES.md` 29 行（≤30）。

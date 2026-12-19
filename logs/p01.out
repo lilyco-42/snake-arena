@@ -1,0 +1,16 @@
+P01 已完成，工作目录是 `/home/lilyco/code/snake-arena/work/p01`。
+
+**交付内容**
+- `src/game.rs`：贪吃蛇的纯逻辑核心，包含网格移动、食物生成、计分、每吃 5 个食物速度提升一档（有上限）、游戏状态机、禁止 180° 反向和碰撞规则，并附 8 个单元测试。
+- `src/wasm.rs`：不依赖 wasm-bindgen 的极简 WASM 导出层，提供若干标量 getter 函数。
+- `src/main.rs`：使用 `lilyco::prelude::Router` 提供原生 `simulate` 无头命令，该命令复用同一套核心逻辑。
+- `web/src/`：React 19 + TypeScript 前端，用 canvas 以 60fps 插值绘制，支持键盘 WASD 与方向键、空格暂停、移动端滑动、窗口失焦时自动暂停、最高分在 localStorage 不可用时降级到内存存储；视觉令牌复制自 lilyco-ui（moji 暗色面板、`--lilyco-ease-*` 曲线、clarity 强调色 `#70e0bd`）。
+- `scripts/build.sh`：一条命令依次完成测试、WASM 构建和前端构建。
+- `README.md`、`NOTES.md`（12 行设计取舍）。
+
+**验证结果**
+- 运行 `cargo test --offline`：8/8 通过。
+- `cargo build --target wasm32-unknown-unknown`：成功；并用 Node 实测 `WebAssembly.instantiate`，导出的 getter 行为正确。
+- 运行 `cargo run -- simulate --seed 7 --ticks 3 --dir right --json`：输出正常。
+- `./scripts/build.sh`：全流程通过，生成 `web/dist`（含 `game.wasm`）；前端 `tsc --noEmit` 与 Vite 生产构建均成功。
+- 总代码量 1268 行，未超过 1500 行预算。

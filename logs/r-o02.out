@@ -1,0 +1,1211 @@
+[0m
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead /home/lilyco/code/snake-arena/docs/RUBRIC.md 
+[0m→ [0mRead /home/lilyco/code/snake-arena/docs/TASK.md 
+[0m$ [0mfind /home/lilyco/code/snake-arena/work/o02 -not -path '*/node_modules/*' -not -path '*/.git/*' | head -200
+/home/lilyco/code/snake-arena/work/o02
+/home/lilyco/code/snake-arena/work/o02/TASK.md
+/home/lilyco/code/snake-arena/work/o02/.opencode
+/home/lilyco/code/snake-arena/work/o02/.opencode/agent
+/home/lilyco/code/snake-arena/work/o02/.opencode/agent/snake-builder.md
+/home/lilyco/code/snake-arena/work/o02/.opencode/agent/snake-reviewer.md
+/home/lilyco/code/snake-arena/work/o02/Cargo.toml
+/home/lilyco/code/snake-arena/work/o02/src
+/home/lilyco/code/snake-arena/work/o02/src/lib.rs
+/home/lilyco/code/snake-arena/work/o02/src/engine.rs
+/home/lilyco/code/snake-arena/work/o02/src/wasm.rs
+/home/lilyco/code/snake-arena/work/o02/src/main.rs
+/home/lilyco/code/snake-arena/work/o02/web
+/home/lilyco/code/snake-arena/work/o02/web/package.json
+/home/lilyco/code/snake-arena/work/o02/web/scripts
+/home/lilyco/code/snake-arena/work/o02/web/scripts/build-wasm.sh
+/home/lilyco/code/snake-arena/work/o02/web/index.html
+/home/lilyco/code/snake-arena/work/o02/web/vite.config.ts
+/home/lilyco/code/snake-arena/work/o02/web/tsconfig.json
+/home/lilyco/code/snake-arena/work/o02/web/src
+/home/lilyco/code/snake-arena/work/o02/web/src/storage.ts
+/home/lilyco/code/snake-arena/work/o02/web/src/game.ts
+/home/lilyco/code/snake-arena/work/o02/web/src/App.tsx
+/home/lilyco/code/snake-arena/work/o02/web/src/main.tsx
+/home/lilyco/code/snake-arena/work/o02/web/src/index.css
+/home/lilyco/code/snake-arena/work/o02/web/node_modules
+/home/lilyco/code/snake-arena/work/o02/web/bun.lock
+/home/lilyco/code/snake-arena/work/o02/web/public
+/home/lilyco/code/snake-arena/work/o02/web/public/snake_core.wasm
+/home/lilyco/code/snake-arena/work/o02/web/dist
+/home/lilyco/code/snake-arena/work/o02/web/dist/snake_core.wasm
+/home/lilyco/code/snake-arena/work/o02/web/dist/assets
+/home/lilyco/code/snake-arena/work/o02/web/dist/assets/index-DsMWBfz7.css
+/home/lilyco/code/snake-arena/work/o02/web/dist/assets/index-CvmVpWNP.js
+/home/lilyco/code/snake-arena/work/o02/web/dist/index.html
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/package.json
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react-dom.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/chunk-GAETTYRR.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react_jsx-dev-runtime.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react-dom_client.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react_jsx-dev-runtime.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react_jsx-runtime.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react_jsx-runtime.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react-dom.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/chunk-QFV64XDB.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/react-dom_client.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/chunk-QFV64XDB.js
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/chunk-GAETTYRR.js.map
+/home/lilyco/code/snake-arena/work/o02/web/.vite-cache/deps/_metadata.json
+/home/lilyco/code/snake-arena/work/o02/Cargo.lock
+/home/lilyco/code/snake-arena/work/o02/target
+/home/lilyco/code/snake-arena/work/o02/target/CACHEDIR.TAG
+/home/lilyco/code/snake-arena/work/o02/target/debug
+/home/lilyco/code/snake-arena/work/o02/target/debug/.cargo-build-lock
+/home/lilyco/code/snake-arena/work/o02/target/debug/.cargo-lock
+/home/lilyco/code/snake-arena/work/o02/target/debug/.cargo-artifact-lock
+/home/lilyco/code/snake-arena/work/o02/target/debug/examples
+/home/lilyco/code/snake-arena/work/o02/target/debug/build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/out/lilyco_core-13ceb7e19f66fcd8.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/out/liblilyco_core-13ceb7e19f66fcd8.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/out/liblilyco_core-13ceb7e19f66fcd8.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint/output-lib-lilyco_core
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint/dep-lib-lilyco_core
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint/lib-lilyco_core
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/lilyco-core/13ceb7e19f66fcd8/fingerprint/lib-lilyco_core.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/build_script_build.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/.kache-launch.lock
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/build_script_build.kache-real
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/build_script_build.kache-real.action
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/.kache-launch
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/out/build_script_build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint/output-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint/dep-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint/build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/7a4e6346cc1b8519/fingerprint/build-script-build-script-build.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/fingerprint/run-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/fingerprint/run-build-script-build-script-build.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/run
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/run/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/run/stdout
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/run/stderr
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/c78ec802e048b53e/run/root-output
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/out/httparse-41c9562f69e21d1f.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/out/libhttparse-41c9562f69e21d1f.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/out/libhttparse-41c9562f69e21d1f.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint/output-lib-httparse
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint/dep-lib-httparse
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint/lib-httparse
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/httparse/41c9562f69e21d1f/fingerprint/lib-httparse.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/build_script_build.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/.kache-launch.lock
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/build_script_build.kache-real
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/build_script_build.kache-real.action
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/.kache-launch
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/out/build_script_build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint/output-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint/dep-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint/build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/cdc5b52816292f0a/fingerprint/build-script-build-script-build.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/out/rustversion-25172d3de9818544.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/out/librustversion-25172d3de9818544.so
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint/output-lib-rustversion
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint/dep-lib-rustversion
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint/lib-rustversion
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/25172d3de9818544/fingerprint/lib-rustversion.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/out/version.expr
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/fingerprint/run-build-script-build-script-build
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/fingerprint/run-build-script-build-script-build.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/run
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/run/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/run/stdout
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/run/stderr
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/rustversion/575f2ee765fa44ce/run/root-output
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/out/percent_encoding-69c3c5a78c93af5f.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/out/libpercent_encoding-69c3c5a78c93af5f.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/out/libpercent_encoding-69c3c5a78c93af5f.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint/output-lib-percent_encoding
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint/dep-lib-percent_encoding
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint/lib-percent_encoding
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/percent-encoding/69c3c5a78c93af5f/fingerprint/lib-percent_encoding.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/out/schemars-90037b55351366ff.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/out/libschemars-90037b55351366ff.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/out/libschemars-90037b55351366ff.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint/output-lib-schemars
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint/dep-lib-schemars
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint/lib-schemars
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/schemars/90037b55351366ff/fingerprint/lib-schemars.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/out/winnow-854d8a3e7d80bcfa.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/out/libwinnow-854d8a3e7d80bcfa.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/out/libwinnow-854d8a3e7d80bcfa.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint/output-lib-winnow
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint/dep-lib-winnow
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint/lib-winnow
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/winnow/854d8a3e7d80bcfa/fingerprint/lib-winnow.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/out/idna_adapter-8a0bb2817e302f3e.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/out/libidna_adapter-8a0bb2817e302f3e.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/out/libidna_adapter-8a0bb2817e302f3e.rlib
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint/invoked.timestamp
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint/output-lib-idna_adapter
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint/dep-lib-idna_adapter
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint/lib-idna_adapter
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/idna_adapter/8a0bb2817e302f3e/fingerprint/lib-idna_adapter.json
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata/e1e1800e76a06977
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata/e1e1800e76a06977/out
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata/e1e1800e76a06977/out/regex_automata-e1e1800e76a06977.d
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata/e1e1800e76a06977/out/libregex_automata-e1e1800e76a06977.rmeta
+/home/lilyco/code/snake-arena/work/o02/target/debug/build/regex-automata/e1e1800e76a06977/out/libregex_automata-e1e1800e76a06977.rlib
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && git log --oneline -- work/o02 2>/dev/null | head; git status --short work/o02 | head; ls work/
+?? work/o02/
+c01
+c02
+d01
+o01
+o02
+s01
+s02
+s03
+x01
+x02
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && find . -not -path './target/*' -not -path './web/node_modules/*' -not -path './web/.vite-cache/*' -not -path './web/dist/*' -not -path './.git/*' -type f | sort && echo ---- && wc -l src/*.rs web/src/* web/index.html Cargo.toml web/package.json web/vite.config.ts web/scripts/build-wasm.sh README.md NOTES.md 2>/dev/null
+./Cargo.lock
+./Cargo.toml
+./NOTES.md
+./.opencode/agent/snake-builder.md
+./.opencode/agent/snake-reviewer.md
+./README.md
+./src/engine.rs
+./src/lib.rs
+./src/main.rs
+./src/wasm.rs
+./TASK.md
+./web/bun.lock
+./web/index.html
+./web/package.json
+./web/public/snake_core.wasm
+./web/scripts/build-wasm.sh
+./web/src/App.tsx
+./web/src/game.ts
+./web/src/index.css
+./web/src/main.tsx
+./web/src/storage.ts
+./web/tsconfig.json
+./web/vite.config.ts
+----
+  529 src/engine.rs
+    7 src/lib.rs
+   67 src/main.rs
+   98 src/wasm.rs
+  320 web/src/App.tsx
+  213 web/src/game.ts
+   46 web/src/index.css
+    6 web/src/main.tsx
+   31 web/src/storage.ts
+   17 web/index.html
+   25 Cargo.toml
+   27 web/package.json
+   10 web/vite.config.ts
+   10 web/scripts/build-wasm.sh
+   55 README.md
+   29 NOTES.md
+ 1490 总计
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead src/engine.rs 
+[0m→ [0mRead src/main.rs 
+[0m→ [0mRead src/wasm.rs 
+[0m→ [0mRead src/lib.rs 
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead web/src/App.tsx 
+[0m→ [0mRead web/src/game.ts 
+[0m→ [0mRead web/src/storage.ts 
+[0m→ [0mRead web/src/index.css 
+[0m→ [0mRead web/src/main.tsx 
+[0m→ [0mRead README.md 
+[0m→ [0mRead NOTES.md 
+[0m→ [0mRead Cargo.toml 
+[0m→ [0mRead web/package.json 
+[0m→ [0mRead web/vite.config.ts 
+[0m→ [0mRead web/scripts/build-wasm.sh 
+[0m→ [0mRead web/index.html 
+> snake-reviewer · deepseek-v4.1-flash
+[0m→ [0mRead web/tsconfig.json 
+[0m$ [0mcd /home/lilyco/code/snake-arena && git status --short | head -30; echo ----; ls work/o02/.opencode/agent; head -40 work/o02/.opencode/agent/snake-builder.md; echo ----; ls /home/lilyco/code/lilyco-ui/web 2>/dev/null | head; cat /home/lilyco/code/lilyco-ui/web/package.json 2>/dev/null | head -40
+?? README.md
+?? agents/
+?? docs/
+?? logs/
+?? scripts/
+?? websearch.log
+?? work/
+----
+snake-builder.md
+snake-reviewer.md
+---
+description: snake builder
+mode: primary
+permission:
+  edit: allow
+  bash: allow
+---
+You are one contender in a multi-implementation benchmark. Build the task yourself, completely, in the directory you are told to use.
+
+Rules:
+1. Work ONLY inside the assigned directory. Never modify files outside it (no edits to ~/code/lilyco, ~/code/lilyco-ui, other contenders' dirs, or shared docs). Reading other repos is allowed; writing outside is forbidden.
+2. Read the task spec file given to you first (docs/TASK.md equivalent); follow it exactly.
+3. Use TMPDIR=~/.buildtmp/tmp for any tool that writes temp files. Never use /tmp.
+4. Local lilyco dependency: in Cargo.toml use `lilyco = { path = "/home/lilyco/code/lilyco/crates/lilyco", features = ["full"] }` (adjust features if needed). The web frontend may copy components/styles from /home/lilyco/code/lilyco-ui/web/src (read-only) into your own src, or depend on it via a file: path in package.json.
+5. Build and test what you write before finishing: run `cargo test` for the Rust logic and the frontend build/typecheck if node tooling is available. Report honestly if something does not build.
+6. Deliverables: src/, README.md, NOTES.md (<=30 lines of design tradeoffs). Keep total code <= 1500 lines.
+7. Do not ask questions; make reasonable decisions and record them in NOTES.md.
+## 你的身份
+你是 O02 · opencode harness。
+
+## 本次侧重点
+以性能为第一优先级（固定时间步、无每帧分配、O(1) 蛇移动）。
+
+工作目录（只允许在这里写）：/home/lilyco/code/snake-arena/work/o02
+任务规格：/home/lilyco/code/snake-arena/work/o02/TASK.md
+----
+bun.lock
+COMPONENTS.md
+dist
+dist-lib
+guide.toml
+index.html
+locale-build.ts
+node_modules
+package.json
+README.md
+{
+  "name": "@lyco-team/lilyco-ui",
+  "version": "0.6.0",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "description": "High-efficiency information display & luxury React 19 + Tailwind v4 + shadcn/ui component library for the Lilyco framework.",
+  "homepage": "https://lyco-team.github.io/lilyco-ui/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lyco-team/lilyco-ui.git",
+    "directory": "web"
+  },
+  "keywords": [
+    "lilyco",
+    "lyco-team",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "ui-components",
+    "metallic-card"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "files": [
+    "dist-lib",
+    "COMPONENTS.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./cowardly-witch": {
+      "types": "./dist-lib/cowardly-witch.d.ts",
+      "import": "./dist-lib/cowardly-witch.js"
+    },
+    "./openui": {
+      "types": "./dist-lib/openui.d.ts",
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && export TMPDIR=~/.buildtmp/tmp && mkdir -p "$TMPDIR" && rustc --version && cargo --version && rustup target list --installed 2>/dev/null | head
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+aarch64-apple-darwin
+aarch64-apple-ios
+aarch64-linux-android
+aarch64-unknown-linux-gnu
+aarch64-unknown-linux-musl
+aarch64-unknown-linux-ohos
+thumbv7em-none-eabi
+wasm32-unknown-unknown
+x86_64-apple-darwin
+x86_64-linux-android
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/lilyco-ui/web && node -e "const p=require('./package.json');console.log(Object.keys(p.exports||{}))" ; ls dist-lib | head -20
+[
+  '.',
+  './cowardly-witch',
+  './openui',
+  './openui.css',
+  './styles.css',
+  './iris.css',
+  './cowardly-witch.css',
+  './moonlight',
+  './moonlight.css',
+  './clarity',
+  './clarity.css',
+  './plans',
+  './plans.css'
+]
+chunk-AP7V6A6S.js
+chunk-AP7V6A6S.js.map
+chunk-Q4TGC3AZ.js
+chunk-Q4TGC3AZ.js.map
+clarity.css
+clarity.d.ts
+clarity.js
+clarity.js.map
+cowardly-witch.css
+cowardly-witch.css.map
+cowardly-witch.d.ts
+cowardly-witch.js
+cowardly-witch.js.map
+index.d.ts
+index.js
+index.js.map
+iris.css
+moonlight.css
+moonlight.d.ts
+moonlight.js
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && export TMPDIR=~/.buildtmp/tmp && mkdir -p "$TMPDIR" && time cargo test 2>&1 | tail -40
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (target/debug/build/snake-arena/9e791106699e6d2a/out/snake_arena-9e791106699e6d2a)
+
+running 12 tests
+test engine::tests::fixed_step_accumulates_and_clamps_dt ... ok
+test engine::tests::eats_food_grows_scores_and_respawns_on_free_cell ... ok
+test engine::tests::food_spawn_and_full_board_win_without_panic ... ok
+test engine::tests::initial_state_is_ready_with_len3_and_free_food ... ok
+test engine::tests::moving_into_vacating_tail_is_allowed ... ok
+test engine::tests::moves_one_cell_per_tick_keeping_length ... ok
+test engine::tests::rejects_reverse_same_and_queue_overflow ... ok
+test engine::tests::restart_and_pause_transitions ... ok
+test engine::tests::self_collision_ends_game ... ok
+test engine::tests::speed_rises_every_five_foods_and_caps ... ok
+test engine::tests::wall_collision_ends_game ... ok
+test engine::tests::food_never_spawns_on_snake_over_many_seeds ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/snake-arena/24c577105997c7eb/out/snake_arena-24c577105997c7eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests snake_arena
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test 2>&1  0.11s user 0.13s system 68% cpu 0.354 total
+tail -40  0.00s user 0.00s system 0% cpu 0.353 total
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && which bun npm node; ls node_modules/.bin | head -20; node --version
+/usr/bin/bun
+/usr/bin/npm
+/usr/bin/node
+acorn
+baseline-browser-mapping
+browserslist
+esbuild
+jiti
+jsesc
+json5
+katex
+nanoid
+parser
+playwright-core
+rollup
+semver
+sucrase
+sucrase-node
+tree-kill
+tsc
+tsserver
+tsup
+tsup-node
+v26.15.0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && time npm run build 2>&1 | tail -40
+npm notice run snake-arena-web@0.1.0 build
+npm notice run npm run wasm && tsc --noEmit && vite build
+npm notice run snake-arena-web@0.1.0 wasm
+npm notice run bash scripts/build-wasm.sh
+    Finished `release` profile [optimized] target(s) in 0.11s
+-rwxr-xr-x 1 lilyco lilyco 26045 12月19日 00:49 public/snake_core.wasm
+vite v6.4.6 building for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.85 kB │ gzip:  0.52 kB
+dist/assets/index-BomYLFTs.css   67.44 kB │ gzip: 12.18 kB
+dist/assets/index-DaVPNDw6.js   238.49 kB │ gzip: 75.91 kB
+✓ built in 1.05s
+npm run build 2>&1  3.83s user 1.07s system 113% cpu 4.312 total
+tail -40  0.00s user 0.00s system 0% cpu 4.312 total
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && export TMPDIR=~/.buildtmp/tmp && node -e '
+const fs=require("fs");
+(async()=>{
+ const bytes=fs.readFileSync("web/public/snake_core.wasm");
+ const {instance}=await WebAssembly.instantiate(bytes,{});
+ const ex=instance.exports;
+ console.log("exports", Object.keys(ex));
+ const mem=()=>ex.memory.buffer;
+ const hdr=()=>{const p=ex.snake_snapshot_ptr(); return new Uint32Array(mem(),p,17)};
+ ex.snake_init(42);
+ let h=hdr();
+ console.log("after init: state",h[0],"len",h[7],"food",h[6],"interval",h[4],"w/h",h[12],h[13],"len cells",h[15]);
+ // start via invalid call robustness
+ console.log("set_dir bad", ex.snake_set_dir(999), ex.snake_set_dir(7), ex.snake_set_dir(0xffffffff));
+ ex.snake_start();
+ console.log("state after start", hdr()[0]);
+ // advance lots: should die at wall within 24 steps
+ let ev=0; for(let i=0;i<100;i++){ ev=ex.snake_advance(160); if(hdr()[0]===3) break; }
+ h=hdr();
+ console.log("after 100x160ms: state",h[0],"ticks",h[10],"event",h[14],"score",h[1]);
+ // restart and test no-init path
+ const fresh = await WebAssembly.instantiate(bytes,{});
+ const e2=fresh.instance.exports;
+ e2.snake_start(); // before init!
+ try { e2.snake_advance(1000); const h2=new Uint32Array(e2.memory.buffer,e2.snake_snapshot_ptr(),17); console.log("start-before-init state",h2[0],"len",h2[7],"ticks",h2[10]); } catch(e){ console.log("start-before-init threw", e.message); }
+ // huge dt
+ ex.snake_restart(1); let ev2=ex.snake_advance(0xffffffff); h=hdr();
+ console.log("huge dt: state",h[0],"ticks",h[10],"accum",h[9]);
+})();
+'
+exports [
+  'memory',
+  'snake_advance',
+  'snake_body_ptr',
+  'snake_init',
+  'snake_restart',
+  'snake_set_dir',
+  'snake_snapshot_ptr',
+  'snake_start',
+  'snake_toggle_pause'
+]
+after init: state 0 len 3 food 168 interval 160 w/h 24 24 len cells 576
+set_dir bad 0 0 0
+state after start 1
+after 100x160ms: state 3 ticks 12 event 2 score 0
+start-before-init state 1 len 0 ticks 1
+huge dt: state 1 ticks 1 accum 90
+[0m$ [0mls ~/.cache/ms-playwright 2>/dev/null; ls /home/lilyco/code/snake-arena/work/o02/web/node_modules | grep -i playw; ls /home/lilyco/code/snake-arena/work/o02/web/node_modules/playwright-core/package.json && node -e "console.log(require('/home/lilyco/code/snake-arena/work/o02/web/node_modules/playwright-core/package.json').version)"
+chromium-1255
+chromium_headless_shell-1255
+ffmpeg-1013
+playwright-core
+/home/lilyco/code/snake-arena/work/o02/web/node_modules/playwright-core/package.json
+1.66.1
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && (python3 -m http.server 4399 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 & echo $! > "$TMPDIR/srv.pid") && sleep 0.7 && cat > "$TMPDIR/probe.mjs" <<'EOF'
+import { chromium } from 'playwright-core';
+const URL = 'http://127.0.0.1:4399/';
+const browser = await chromium.launch();
+const errors = [];
+async function newPage(ctx) {
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  return page;
+}
+// 1. normal boot
+const ctx = await browser.newContext({ viewport: { width: 500, height: 820 } });
+let page = await newPage(ctx);
+await page.goto(URL);
+await page.waitForSelector('button.lyco-btn-primary', { timeout: 8000 });
+const bootText = (await page.locator('body').innerText()).slice(0, 120).replace(/\n/g, ' | ');
+console.log('boot text:', bootText);
+const canvasInfo = await page.evaluate(() => {
+  const c = document.querySelector('canvas');
+  const r = c.getBoundingClientRect();
+  const ctx = c.getContext('2d');
+  const d = ctx.getImageData(Math.floor(c.width/2), Math.floor(c.height/2), 1, 1).data;
+  return { w: c.width, h: c.height, css: [r.width, r.height], center: Array.from(d) };
+});
+console.log('canvas:', JSON.stringify(canvasInfo));
+
+// play: space to start, wait, check snake moved by canvas hash
+await page.keyboard.press('Space');
+await page.waitForTimeout(300);
+const overlayRunning = await page.locator('.overlay-enter').count();
+console.log('overlay count while running (expect 0):', overlayRunning);
+const snap = () => page.evaluate(() => {
+  const c = document.querySelector('canvas');
+  const ctx = c.getContext('2d');
+  const d = ctx.getImageData(0, 0, c.width, c.height).data;
+  let h = 0; for (let i = 0; i < d.length; i += 97) h = (h * 31 + d[i]) >>> 0;
+  return h;
+});
+const h1 = await snap();
+await page.waitForTimeout(1200);
+const h2 = await snap();
+console.log('canvas changed over 1.2s:', h1 !== h2);
+
+// rapid chaotic keys incl reversals for ~2s
+const keys = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'];
+for (let i = 0; i < 300; i++) {
+  await page.keyboard.press(keys[Math.floor(Math.random()*keys.length)]);
+}
+console.log('after 300 rapid keys, errors:', errors.length, 'overlay:', await page.locator('.overlay-enter').count());
+await page.waitForTimeout(3000);
+const stateAfter = await page.evaluate(() => document.body.innerText.replace(/\n+/g,' | ').slice(0,200));
+console.log('after ~3s text:', stateAfter);
+
+// blur auto-pause
+const pausedBefore = await page.locator('.overlay-enter').count();
+if (pausedBefore === 0) {
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.waitForTimeout(100);
+}
+console.log('overlay after blur:', await page.locator('.overlay-enter').count(), (await page.locator('.overlay-enter').innerText().catch(()=>'' )).replace(/\n/g,' | '));
+
+// visibilitychange pause: resume then hide
+if ((await page.locator('.overlay-enter').count()) > 0) { await page.keyboard.press('Space'); await page.waitForTimeout(100); }
+await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+await page.waitForTimeout(100);
+console.log('overlay after hidden:', await page.locator('.overlay-enter').count());
+
+// resize
+for (const [w,h] of [[320,640],[1440,900],[375,812],[800,600]]) { await page.setViewportSize({width:w,height:h}); await page.waitForTimeout(50); }
+const resized = await page.evaluate(() => { const c = document.querySelector('canvas'); return { w: c.width, h: c.height, dpr: devicePixelRatio }; });
+console.log('resized canvas:', JSON.stringify(resized));
+
+// restart via R after over (force over by many steps is hard; use buttons)
+const buttons = await page.locator('button').allInnerTexts();
+console.log('buttons:', JSON.stringify(buttons));
+
+// corrupt localStorage
+await page.evaluate(() => localStorage.setItem('snake.highscore', 'not-a-number'));
+await page.reload();
+await page.waitForSelector('button.lyco-btn-primary', { timeout: 8000 });
+console.log('corrupt ls high:', await page.locator('.lyco-btn-primary').count() > 0, (await page.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,120));
+await page.evaluate(() => localStorage.setItem('snake.highscore', '1e999'));
+await page.reload();
+await page.waitForSelector('button.lyco-btn-primary', { timeout: 8000 });
+console.log('huge ls text:', (await page.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,120));
+await page.evaluate(() => localStorage.setItem('snake.highscore', '99999999999999999999999999'));
+await page.reload(); await page.waitForSelector('button.lyco-btn-primary', { timeout: 8000 });
+console.log('overlong ls text:', (await page.locator('main').innerText()).replace(/\n+/g,' | ').slice(0,120));
+await ctx.close();
+
+// localStorage throws entirely
+const ctx2 = await browser.newContext({ viewport: { width: 400, height: 800 } });
+const page2 = await newPage(ctx2);
+await page2.addInitScript(() => {
+  Storage.prototype.getItem = function () { throw new Error('denied'); };
+  Storage.prototype.setItem = function () { throw new Error('denied'); };
+});
+await page2.goto(URL);
+await page2.waitForSelector('button.lyco-btn-primary', { timeout: 8000 });
+await page2.keyboard.press('ArrowUp');
+await page2.waitForTimeout(500);
+console.log('ls-blocked page: loaded ok, overlay count:', await page2.locator('.overlay-enter').count());
+for (const k of ['ArrowLeft','ArrowDown','ArrowRight','w','a','s','d']) await page2.keyboard.press(k);
+await page2.waitForTimeout(500);
+console.log('ls-blocked after keys, errors:', errors.length);
+await ctx2.close();
+
+console.log('TOTAL ERRORS:', errors.length, JSON.stringify(errors.slice(0,10)));
+await browser.close();
+EOF
+node "$TMPDIR/probe.mjs"; EXIT=$?; kill $(cat "$TMPDIR/srv.pid") 2>/dev/null; exit $EXIT
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright-core' imported from /home/lilyco/.buildtmp/tmp/probe.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.15.0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && node -e "const p=require('./node_modules/playwright-core/package.json'); console.log(p.main, p.exports && JSON.stringify(p.exports).slice(0,300))"
+undefined {".":{"types":"./index.d.ts","import":"./index.mjs","require":"./index.js","default":"./index.js"},"./package.json":"./package.json","./lib/bootstrap":"./lib/bootstrap.js","./lib/coreBundle":"./lib/coreBundle.js","./lib/utilsBundle":"./lib/utilsBundle.js","./lib/tools/cli-client/program":"./lib/tool
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && sed -i "s#from 'playwright-core'#from '/home/lilyco/code/snake-arena/work/o02/web/node_modules/playwright-core/index.mjs'#" "$TMPDIR/probe.mjs" && (python3 -m http.server 4399 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 & echo $! > "$TMPDIR/srv.pid") && sleep 0.7 && node "$TMPDIR/probe.mjs"; EXIT=$?; kill $(cat "$TMPDIR/srv.pid") 2>/dev/null; exit $EXIT
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at /home/lilyco/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at /home/lilyco/.buildtmp/tmp/probe.mjs:3:32 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v26.15.0
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mfind ~/.cache/ms-playwright/chromium-1255 ~/.cache/ms-playwright/chromium_headless_shell-1255 -maxdepth 3 -type f -name 'chrome*' 2>/dev/null | head
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome-wrapper
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome_100_percent.pak
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome_200_percent.pak
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome_crashpad_handler
+/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome_sandbox
+/home/lilyco/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && sed -i "s#chromium.launch()#chromium.launch({ executablePath: '/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args: ['--no-sandbox'] })#" "$TMPDIR/probe.mjs" && (python3 -m http.server 4399 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 & echo $! > "$TMPDIR/srv.pid") && sleep 0.7 && node "$TMPDIR/probe.mjs"; EXIT=$?; kill $(cat "$TMPDIR/srv.pid") 2>/dev/null; exit $EXIT
+boot text: SNAKE ARENA |  | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 0 |  | READY |  | 准备出发 |  | 每吃 5 个食物提速一档，最高 5 档 |  | 开始游戏 |  | 方向键 / WASD 转向 · 空格暂停 · 移动端滑动 |  | 速度 | Lv.0 | 160ms / 步 | 
+canvas: {"w":448,"h":448,"css":[448,448],"center":[42,47,49,255]}
+overlay count while running (expect 0): 0
+canvas changed over 1.2s: true
+after 300 rapid keys, errors: 0 overlay: 0
+after ~3s text: SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 0 | 速度 | Lv.0 | 160ms / 步 | 重开 | 暂停 | ↑ | ← | ↓ | →
+overlay after blur: 1 PAUSED |  | 已暂停 |  | 每吃 5 个食物提速一档，最高 5 档 |  | 继续 |  | 按空格继续 · 失焦会自动暂停
+overlay after hidden: 1
+resized canvas: {"w":492,"h":492,"dpr":1}
+buttons: ["继续","重开","继续","↑","←","↓","→"]
+corrupt ls high: true LILYCO · SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 0 | READY | 准备出发 | 每吃 5 个食物提速一档，最高 5 档 | 开始游戏 | 方向键 / WASD 转向 · 空格暂停 · 移动
+huge ls text: LILYCO · SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 0 | READY | 准备出发 | 每吃 5 个食物提速一档，最高 5 档 | 开始游戏 | 方向键 / WASD 转向 · 空格暂停 · 移动
+overlong ls text: LILYCO · SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 0 | READY | 准备出发 | 每吃 5 个食物提速一档，最高 5 档 | 开始游戏 | 方向键 / WASD 转向 · 空格暂停 · 移动
+ls-blocked page: loaded ok, overlay count: 0
+ls-blocked after keys, errors: 0
+TOTAL ERRORS: 0 []
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && ls -la --time-style=long-iso logs 2>/dev/null | head; ls -la --time-style=long-iso work/o02 | head -20; stat -c '%y %n' work/o02/src/engine.rs work/o02/web/src/App.tsx work/o02/NOTES.md work/o02/web/dist/index.html 2>/dev/null; ls -la --time-style=long-iso docs | head
+总计 2388
+drwxr-xr-x 1 lilyco lilyco     538 2026-12-19 00:48 .
+drwxr-xr-x 1 lilyco lilyco     116 2026-12-19 00:41 ..
+-rw-r--r-- 1 lilyco lilyco     137 2026-12-19 00:35 c01.meta
+-rw-r--r-- 1 lilyco lilyco       0 2026-12-19 00:23 c01.nohup
+-rw-r--r-- 1 lilyco lilyco    2164 2026-12-19 00:35 c01.out
+-rw-r--r-- 1 lilyco lilyco      98 2026-12-19 00:36 c02.meta
+-rw-r--r-- 1 lilyco lilyco       0 2026-12-19 00:36 c02.nohup
+-rw-r--r-- 1 lilyco lilyco     279 2026-12-19 00:45 c02.out
+-rw-r--r-- 1 lilyco lilyco      87 2026-12-19 00:39 d01.meta
+总计 72
+drwxr-xr-x 1 lilyco lilyco   118 2026-12-19 00:50 .
+drwxr-xr-x 1 lilyco lilyco    60 2026-12-19 00:39 ..
+-rw-r--r-- 1 lilyco lilyco 57245 2026-12-19 00:38 Cargo.lock
+-rw-r--r-- 1 lilyco lilyco   731 2026-12-19 00:38 Cargo.toml
+-rw-r--r-- 1 lilyco lilyco  2873 2026-12-19 00:44 NOTES.md
+drwxr-xr-x 1 lilyco lilyco    10 2026-12-19 00:36 .opencode
+-rw-r--r-- 1 lilyco lilyco  3637 2026-12-19 00:44 README.md
+drwxr-xr-x 1 lilyco lilyco    58 2026-12-19 00:38 src
+-rw-r--r-- 1 lilyco lilyco  1794 2026-12-19 00:36 TASK.md
+drwxr-xr-x 1 lilyco lilyco   200 2026-12-19 00:44 web
+2026-12-19 00:42:26.843136283 +0800 work/o02/src/engine.rs
+2026-12-19 00:43:46.976875837 +0800 work/o02/web/src/App.tsx
+2026-12-19 00:44:20.705173450 +0800 work/o02/NOTES.md
+2026-12-19 00:49:29.381456096 +0800 work/o02/web/dist/index.html
+总计 16
+drwxr-xr-x 1 lilyco lilyco   70 2026-12-19 00:39 .
+drwxr-xr-x 1 lilyco lilyco  116 2026-12-19 00:41 ..
+-rw-r--r-- 1 lilyco lilyco 3187 2026-12-19 00:43 PROGRESS.md
+-rw-r--r-- 1 lilyco lilyco 1262 2026-12-19 00:18 RUBRIC.md
+-rw-r--r-- 1 lilyco lilyco 1794 2026-12-19 00:18 TASK.md
+-rw-r--r-- 1 lilyco lilyco 1022 2026-12-19 00:39 TOOLS.md
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && export TMPDIR=~/.buildtmp/tmp && time cargo run --quiet -- --frames 600 --seed 7 2>&1 | tail -5; echo ----; time cargo run --release --quiet -- --frames 100000 --seed 7 2>&1 | tail -3
+"state": "Running",
+  "ticks": 60,
+  "won": false
+}
+  Done in 0ms
+cargo run --quiet -- --frames 600 --seed 7 2>&1  2.18s user 4.05s system 129% cpu 4.799 total
+tail -5  0.00s user 0.00s system 0% cpu 4.798 total
+----
+  "won": false
+}
+  Done in 0ms
+cargo run --release --quiet -- --frames 100000 --seed 7 2>&1  299.74s user 25.11s system 795% cpu 40.822 total
+tail -3  0.00s user 0.00s system 0% cpu 40.822 total
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && ls -la --time-style=long-iso logs | grep o02; cat logs/o02.meta 2>/dev/null; echo ----; cat logs/o02.out 2>/dev/null | tail -20; echo ----; cat docs/PROGRESS.md
+-rw-r--r-- 1 lilyco lilyco     136 2026-12-19 00:44 o02.meta
+-rw-r--r-- 1 lilyco lilyco       0 2026-12-19 00:36 o02.nohup
+-rw-r--r-- 1 lilyco lilyco  140777 2026-12-19 00:44 o02.out
+-rw-r--r-- 1 lilyco lilyco   46305 2026-12-19 00:51 r-o02.out
+agent=opencode
+id=o02
+title=O02 · opencode harness
+model=deepseek-v4.1-flash
+started=1797611783
+exit=0
+ended=1797612289
+duration_s=506
+----
+## 交付内容
+- **Rust 引擎** `src/engine.rs`（529 行含 12 个测试）
+  - O(1) 移动：`[u16; 576]` 环形蛇身 + `[u64; 9]` 占位位图，热路径零堆分配
+  - 固定时间步 `advance(dt)` 内置于引擎（dt 上限 250ms），转向队列深度 3、拒绝 180° 反向/重复/溢出
+  - 速度档：160ms 起、每 5 食物 −18ms、5 档封顶 70ms；吃食 +10 分、增长 1；满盘判定通关不空转
+- **wasm ABI** `src/wasm.rs`：手写 C 导出（无 wasm-bindgen），产物 26 KB，u32 快照头 + u16 蛇身环供 JS typed array 零分配读取，额外暴露 `prev_tail` 支持尾段精确子步插值
+- **lilyco 原生入口** `src/main.rs`：`#[derive(App)]` + `lilyco::run`（CLI/TUI/GUI/MCP 同源），内置 bot 60Hz 无头模拟；`Cargo.toml` 使用本地 path + `features = ["full"]`
+- **Web 前端** `web/`：React 19 + Vite + Tailwind v4 + `@lyco-team/lilyco-ui`（file: 本地包，moji 主题令牌 + easing 令牌）
+  - Canvas 2D：预烘焙棋盘/食物精灵、蛇身三笔描边、蛇头白盘 + 朝向双眼、子步平滑插值
+  - 输入：方向键/WASD、空格暂停、Enter/R 重开、失焦/隐藏自动暂停、触摸滑动 + 轻点 + 窄屏 D-pad
+  - `localStorage["snake.highscore"]` 清洗（非数字/超大值忽略）+ 内存降级
+  - React 仅在 phase/score/foods/level/won 变化时更新，rAF 直接读 wasm 视图
+- `README.md` 与 `NOTES.md`（29 行）；手写代码合计 **1421 行**（≤1500）
+
+## 验证结果
+- `cargo test`：12 passed / 0 failed
+- `cargo run -- --frames 600 --seed 7`：正常输出 JSON（得分 30、3 个食物）
+- `npm run build`：wasm + `tsc --noEmit` + vite build 全部通过
+- Node 直调 wasm ABI：吃食 → 计分 → 第 5 个食物升级（142ms）→ 满级（70ms）→ 撞墙死亡，全程正确
+- Chromium 实测（桌面 + 移动 + dev server）：无 console error；暂停/失焦自动暂停/重开/滑动/损坏 localStorage 均正常，截图确认视觉与移动布局正常
+----
+# PROGRESS
+
+## 目标
+同一模型 deepseek-v4.1-flash 在不同 agent / 工具链下完成同一个贪吃蛇任务（lilyco + lilyco-ui），
+按 rubric 多维度打分（前端视觉由用户自评）。
+
+## 2026-12-19
+- 环境审计：cc-switch providers 在 ~/.cc-switch/cc-switch.db；PATH 上 CLI agent: claude, codex(lyco-codex 0.179.0), opencode, continue, qoder, trae, goose, zed
+- 用户指令：模型供应商统一 opencode-go（deepseek-v4.1-flash）
+- 接入验证：
+  - opencode: `opencode-go/deepseek-v4.1-flash` 原生可用（含工具调用）✓
+  - claude: ANTHROPIC_BASE_URL=https://opencode.ai/zen/go + oc_sk key，`--model deepseek-v4.1-flash[1m]` ✓（有 unrecognized_model 警告）
+  - codex: base_url=https://opencode.ai/zen/go/v1, wire_api=responses, http_headers x-opencode-session ✓
+  - goose: openai 兼容 route 缺 x-opencode-session，无 header 配置 → 暂不可用
+  - qodercli: 交互式，无 -p 输出支持 → 暂不可用
+- 规格与评分：docs/TASK.md, docs/RUBRIC.md；builder/reviewer agent: agents/
+- 并发策略：每个实现独占目录 work/<id>，避免同目录并发写冲突
+- 运行中：c01(claude), x01(codex), o01(opencode)；此前 s01/s02/s03(opencode  personas) 已按用户要求停止
+- 待办：更多实现（≥20 个记录位），全部完成后逐一评审 → results/
+
+## 工具链决策（见 docs/TOOLS.md）
+- 用户澄清目的：同一目标 + 同一模型，换不同 agent 工具，比较工具对模型表现的影响
+- 可接入统一模型的工具：opencode / Claude Code / Codex / dsh（goose、qoder、kiro、trae、zed、continue 不可接入）
+- 已批量派发：c01✓(748s) c02 / x01 x02 / o01 o02 / d01(dsh)
+- c01 抽查：cargo test 12 项通过，前端 vite build 成功，约 1489 行 → 已派独立评审 r-c01
+
+## 用户第二批要求：cc-switch 里列出的 agent 都要接统一模型
+- cc-switch 自身无 CLI 子命令（GUI 应用），切换靠它的配置/数据库；agent 实际配置文件已按 provider 落盘
+- 本机已安装且有无头模式的：claude, codex, opencode, dsh, agy(Antigravity), qodercli(Qoder)
+- zed 是编辑器 GUI（其内 agent 需 GUI），不算 CLI agent
+- 未安装：DeepSeek Harness 之外的 WorkBuddy/ZCode/Gemini CLI/Grok Build/OpenClaw/Hermes/Pi/MiniMax Code/Kimi Code/Oh My Pi/Copilot CLI/CodeBuddy CLI/Claude Desktop（桌面）
+- 可接入统一模型的下一批：agy、qodercli（继续探测 endpoint 配置）
+
+## 第二批探测结果（agy / qoder）
+- agy (Antigravity CLI)：模型列表固定为 Google/Claude 等，走 Antigravity 账号 OAuth；无自定义 base URL → 无法接 deepseek-v4.1-flash
+- qodercli：有 BYOK 自定义模型机制（/algo/api/v2/byok），但需在 Qoder 登录态下配置，CLI 无直接 base URL 参数 → 待定
+- opencode 的 inference OAuth token 已过期且在服务端刷新，本地无明文 → 其他工具无法借用
+- 结论：真正可接同一模型的仍是 opencode / Claude Code / Codex / dsh 四条工具链
+
+## 评分进展
+- c01 (Claude Code, 748s)：80/100（time 17, perf 12, robustness 18, clarity 15, completeness 9, tests 9），见 work/c01/review/
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && ls work/*/review 2>/dev/null; for f in work/*/review/review.json; do echo "=== $f"; cat "$f" 2>/dev/null; done | head -120; ls results 2>/dev/null
+work/c01/review:
+review.json
+REVIEW.md
+
+work/o01/review:
+review.json
+REVIEW.md
+=== work/c01/review/review.json
+{
+  "impl": "c01",
+  "title": "C01 · Claude Code harness",
+  "agent": "claude",
+  "model": "deepseek-v4.1-flash",
+  "duration_s": 748,
+  "verification": {
+    "rust_tests": { "cmd": "TMPDIR=~/.buildtmp/tmp cargo test --offline", "result": "PASS", "detail": "12 passed; 0 failed" },
+    "rust_cli": { "cmd": "TMPDIR=~/.buildtmp/tmp cargo run --offline -- sim --steps 5 --seed 7 --turns UULLD", "result": "PASS" },
+    "web_build": { "cmd": "TMPDIR=~/.buildtmp/tmp npm run build (tsc --noEmit && vite build)", "result": "PASS", "detail": "built in 1.15s" },
+    "wasm_smoke": { "cmd": "node init(wasm) + SnakeEngine(20,20,42) start/turn/step/snapshot", "result": "PASS" }
+  },
+  "dimensions": {
+    "time": {
+      "score": 17,
+      "max": 20,
+      "evidence": [
+        "logs/c01.meta: started=1797611011 ended=1797611759 duration_s=748 (~12.5 min) for full Rust engine + wasm-bindgen build + React/Vite build + 12 tests",
+        "All builds/tests green on first run; no retry loop evident in logs/c01.out",
+        "No peer baseline available at review time (other impls unfinished), so capped at 17/20 rather than 20"
+      ]
+    },
+    "performance": {
+      "score": 12,
+      "max": 15,
+      "evidence": [
+        "Good: fixed-step accumulator with dt clamp 250ms and max 8 catch-up steps (web/src/App.tsx:86-101); canvas rendering driven by rAF and cached snapRef, WASM snapshot only serialized on actual ticks (App.tsx:92-99), not per frame",
+        "Good: interpolation between prev/curr snapshots incl. restart teleport detection (web/src/render.ts:52-59, App.tsx:32); reduced-motion respected; rAF/listeners cleaned up (App.tsx:129-132, 157-158, 184-187, 196-200)",
+        "O(n^2) hot path: Game::spawn_food builds empty list via self.snake.contains for every cell (src/lib.rs:363-370) = O(w*h*len); at MAX_DIM 128x128 with a long snake this is up to ~2.7e8 comparisons per food spawn. Not reachable at UI's fixed 20x20 but reachable via CLI (sim --width 128 --height 128)",
+        "O(n^2) in constructor: with_placements dedupe via cleaned.contains in loop over up to w*h cells (src/lib.rs:193-197); same O(cells*snake) pattern in fallback spawnFood (web/src/fallbackEngine.ts:46-48)",
+        "Per-keypress full snapshot + JSON.parse + React setState in syncFromEngine (web/src/App.tsx:28-37, 53-59) — cheap at 20x20 but unnecessary on rejected turns",
+        "No leaks found: single engine instance, listeners removed, no timers left running; fallback rAF path cleared (App.tsx:122-132)"
+      ]
+    },
+    "security_robustness": {
+      "score": 18,
+      "max": 25,
+      "evidence": [
+        "Strong Rust core: #![forbid(unsafe_code)] (src/lib.rs:9), dims clamped 6..128 (lib.rs:176), saturating arithmetic (lib.rs:235, 323, 344-345), lenient turn parsing (lib.rs:39-53), queue capped at 2 with queued-direction reversal check (lib.rs:299-309), fuzz test over 40 rounds x 400 ops asserting invariants (lib.rs:580-606)",
+        "No injection surface: no innerHTML/dangerouslySetInnerHTML/eval anywhere; all UI text via React; wasm generated JS has no eval/Function (grep verified)",
+        "localStorage: corrupt/NaN/negative/huge and blocked access all handled (web/src/storage.ts:5-29); key is exactly 'snake.highscore' (storage.ts:2)",
+        "Auto-pause on blur/pagehide/visibilitychange, never auto-resumes (web/src/App.tsx:191-201); React error boundary (web/src/main.tsx:7-23); try/catch around canvas draw (App.tsx:108-119); WASM load failure falls back to TS engine (web/src/engine.ts:5-16)",
+        "BUG (rapid input): every direction keydown calls syncFromEngine() with default resetAcc=true, zeroing accRef (App.tsx:34, 58). Holding a direction key (~30Hz key repeat) resets the accumulator every ~33ms, so with tick_ms 72..160 the snake never reaches a tick and stalls/freezes. Rejected turns (same/opposite dir) also reset it. Not a crash, but a real regression under rapid/holding input",
+        "BUG (fallback crash): FallbackEngine.turn uses `d in DELTA` (web/src/fallbackEngine.ts:54), which walks the prototype chain. Verified in node: turn(\"constructor\") returns true and the next step() throws TypeError 'function is not iterable'. Not reachable through App's typed keys, but violates the lenient-input contract and differs from Rust Direction::parse",
+        "BUG (engine divergence): fallback self-collision includes the vacating tail cell (web/src/fallbackEngine.ts:85) while Rust explicitly allows tail chase (src/lib.rs:330-334, tested lib.rs:456-468). With WASM unavailable the game kills the player in a case the Rust engine allows; fallback also rejects 'w/a/s/d' that Rust accepts (fallbackEngine.ts:53-54)",
+        "Minor: WasmEngine constructor sets this.last = this.read(); if the first parse fails, read() returns undefined (web/src/engine.ts:20-36), and App's boot .then throws on next.steps (App.tsx:32) leaving the app stuck at 'Waking the arena…' instead of falling back — the defensive path is itself broken (unreachable with valid wasm)",
+        "Minor: lib.rs:322 uses .expect(\"snake is never empty\") despite the 'never panics' contract; invariant holds today but a panic path is hard-coded",
+        "Minor: CLI sim trace=true allows up to 100k snapshots with up to 128x128 snake cells each, unbounded memory (src/main.rs:41-63); num() returns i32 so seeds > 2^31-1 saturate (src/main.rs:27-32,38)"
+      ]
+    },
+    "clarity": {
+      "score": 15,
+      "max": 20,
+      "evidence": [
+        "Clean module split: engine lib (src/lib.rs 608L incl. ~200L tests), thin wasm facade (src/wasm.rs 31L), thin CLI (src/main.rs 80L), frontend split into types/engine/fallback/storage/render/App",
+        "Good doc comments on invariant contracts (lib.rs:1-7, 27-28, 167-168, 289-291, 356); named constants for all tuning values (lib.rs:15-25)",
+        "Source size ~1406 code lines (Rust 719 + web/src 687); ~1500 if all configs are counted — right at the 1500-line budget, NOTES claims 1489",
+        "Deduction: deliberate Rust<->TS logic duplication (fallbackEngine.ts 109L) has already drifted (tail collision, WASD parsing), so the mirror adds bug surface; NOTES acknowledges it",
+        "Deduction: App.tsx packs many statements/refs per line (e.g. 20-23, 135-155, 214-215) hurting readability; 8 refs managed manually in one component",
+        "Deduction: NOTES.md:21-22 claims '26 Playwright browser checks ... all pass' but no such tests exist in the deliverable and are not reproducible; README matches apart from that",
+        "NOTES.md is 22 lines (<=30 required) and README documents build/run/test accurately (verified commands work)"
+      ]
+    },
+    "completeness": {
+      "score": 9,
+      "max": 10,
+      "evidence": [
+        "Req1 snake grid/US-DP/WASD/no-180/wall+self death: lib.rs:299-354, App.tsx:7-12,138-145 — met",
+        "Req2 food on empty cell, +1 length, +10 score: lib.rs:344-371 — met (empty-cell spawn verified)",
+        "Req3 score display + speed tier per 5 foods capped: lib.rs:228-236, App.tsx:229-231 — met (5 tiers, 160->80ms)",
+        "Req4 Ready/Playing/Paused/Over + restart: lib.rs:250-287, App.tsx:203-215 — met",
+        "Req5 keyboard arrows+WASD+Space pause, touch swipe + on-screen dpad: App.tsx:136-188, 258-264 — met",
+        "Req6 localStorage key 'snake.highscore': storage.ts:2,26 — met",
+        "Req7 lilyco-ui design language: tokens adapted from ~/code/lilyco-ui moji + MetallicPassCard gold palette (styles.css:1-18, verified source tokens exist); head/body/food differentiated (render.ts:38-75); interpolated motion — met",
+        "Req8 blur auto-pause, invalid input no crash, localStorage memory fallback: App.tsx:191-201, lib.rs:39-53, storage.ts:11-29 — met (fallback-engine crash edge not reachable from UI)",
+        "Req9 unit tests for move/eat/collision/reversal/speed: lib.rs:407-607 — met",
+        "Note: lilyco is used as CLI/transport router only (src/main.rs:73-79); game logic lives in own Game type, and NOTES.md:3-4 explains lilyco is native-only — partial deviation from 'lilyco as game/logic runtime' tech-stack bullet, not one of the 9 functional requirements"
+      ]
+    },
+    "tests": {
+      "score": 9,
+      "max": 10,
+      "evidence": [
+        "cargo test: 12/12 pass (verified)",
+        "Coverage: move (lib.rs:432), eat+respawn (471), wall (445), self+tail-chase (456), reversal/double-turn/queue cap (483), speed tiers cap (501), pause state machine (520), restart (539), fill-board win (555), snapshot JSON roundtrip (569), dimension clamp (417), fuzz 16k ops with invariant assertions (581)",
+        "Deterministic placed-scenario helper makes collision tests solid (lib.rs:412-414)",
+        "Gap: no automated tests for the TS fallback engine (where the tail-collision divergence and prototype-key crash live) and no committed browser tests despite NOTES claiming 26; no tests for storage.ts sanitize"
+      ]
+    }
+  },
+  "total": 80,
+  "warnings": [
+    "Rapid/holding direction keys reset the tick accumulator (App.tsx:34,58) and can freeze snake movement",
+    "FallbackEngine.turn('constructor'|'__proto__') returns true then step() throws TypeError (prototype-chain `in` check, fallbackEngine.ts:54)",
+    "Fallback self-collision rejects moving into the vacating tail cell, unlike the Rust engine (fallbackEngine.ts:85 vs lib.rs:330-334)",
+    "WasmEngine initial invalid snapshot leaves `last` undefined and boot never recovers (engine.ts:20-36)",
+    "spawn_food is O(cells*len) (lib.rs:363-370) — benign at 20x20, slow at 128x128 CLI",
+    "NOTES.md claims 26 Playwright checks not present in the repo",
+    "Total source ~1406 lines, ~1500 including configs — at the budget edge"
+  ]
+}
+=== work/o01/review/review.json
+{
+  "impl": "o01",
+  "title": "O01 · opencode harness",
+  "agent": "opencode",
+  "model": "deepseek-v4.1-flash",
+  "focus": "性能优先",
+  "duration_s": 943,
+  "verification": {
+    "rust_tests": {
+      "cmd": "TMPDIR=~/.buildtmp/tmp cargo test --offline",
+      "result": "PASS",
+      "detail": "11 passed; 0 failed (lib 11, bin 0, doctests 0) in 0.00s"
+    },
+    "wasm_build": {
+      "cmd": "TMPDIR=~/.buildtmp/tmp cargo build --lib --release --target wasm32-unknown-unknown --offline",
+      "result": "PASS",
+      "detail": "snake_core.wasm 22835 bytes; byte-identical to src/web/public/snake_core.wasm and dist/web/snake_core.wasm"
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && python3 -c "
+import json
+for p in ['work/o01/review/review.json']:
+    d=json.load(open(p))
+    print(p, 'total', d['total'])
+    for k,v in d['dimensions'].items(): print(' ',k,v['score'],'/',v['max'])
+    print('time evidence:', d['dimensions']['time']['evidence'])
+"
+work/o01/review/review.json total 87
+  time 15 / 20
+  performance 14 / 15
+  security_robustness 22 / 25
+  clarity 17 / 20
+  completeness 10 / 10
+  tests 9 / 10
+time evidence: ['logs/o01.meta: started=1797611015 ended=1797611958 duration_s=943 (~15m43s), exit=0, well under the 1800s dispatch timeout', 'Delivery is complete on first pass: Rust core + wasm build + 11 tests + React/Vite dist all present and byte-consistent; final README/NOTES/.gitignore written at 00:39:00, 18s after last source edit (00:37:18) and dist build (00:37:37)', 'Consistency anchor: peer c01 completed the same task in 748s and was scored 17/20 by its reviewer; o01 took ~26% longer -> 15/20', 'Verification reruns were fast: cargo test finished in 0.43s (cached), wasm rebuild 0.26s, tsc 0; only the release CLI bin needed a 1m09s lilyco recompile']
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && echo '-- rust dangerous --'; grep -nE 'unwrap\(|expect\(|panic!|unreachable!|unsafe|\[[^]]*\]\s*=' src/*.rs | grep -v '^\s*//' | head -40; echo '-- web injection --'; grep -rnE 'innerHTML|dangerouslySetInnerHTML|eval\(|new Function|document\.write|outerHTML|insertAdjacentHTML' web/src src web/index.html || echo none; echo '-- unused exports in game.ts --'; grep -rn 'EV_ATE\|EV_DIED\|EV_LEVEL_UP\|EV_WON\|\.ticks\|\.event\b\|game\.advance\|\.prevTail' web/src | head -20; echo '-- date now --'; date; stat -c '%y %n' web/dist/index.html web/public/snake_core.wasm
+-- rust dangerous --
+src/engine.rs:162:        self.turns[(self.turn_head as usize + self.turn_count as usize) % TURN_QUEUE] = code;
+src/engine.rs:174:        self.body[self.head as usize] = cell;
+src/engine.rs:267:            self.body[self.head as usize] = new_cell;
+src/engine.rs:485:        e.body[0] = cell(WIDTH - 2, 0);
+src/engine.rs:486:        e.body[2] = cell(0, 0); // tail slot when len = CELLS - 1
+src/wasm.rs:17:unsafe impl Sync for Global {}
+src/wasm.rs:18:unsafe impl Sync for HeaderCell {}
+src/wasm.rs:26:    unsafe { &mut *ENGINE.0.get() }
+src/wasm.rs:74:    let h = unsafe { &mut *HEADER.0.get() };
+src/wasm.rs:75:    h[0] = e.state as u32;
+src/wasm.rs:76:    h[1] = e.score;
+src/wasm.rs:77:    h[2] = e.foods_eaten;
+src/wasm.rs:78:    h[3] = e.level;
+src/wasm.rs:79:    h[4] = e.interval_ms();
+src/wasm.rs:80:    h[5] = e.dir as u32;
+src/wasm.rs:81:    h[6] = e.food as u32;
+src/wasm.rs:82:    h[7] = e.len;
+src/wasm.rs:83:    h[8] = e.head;
+src/wasm.rs:84:    h[9] = e.accum_ms;
+src/wasm.rs:85:    h[10] = e.ticks;
+src/wasm.rs:86:    h[11] = e.won as u32;
+src/wasm.rs:87:    h[12] = WIDTH as u32;
+src/wasm.rs:88:    h[13] = HEIGHT as u32;
+src/wasm.rs:89:    h[14] = e.last_event;
+src/wasm.rs:90:    h[15] = CELLS as u32;
+src/wasm.rs:91:    h[16] = e.prev_tail as u32;
+-- web injection --
+none
+-- unused exports in game.ts --
+web/src/game.ts:4:export const EV_ATE = 1, EV_DIED = 2, EV_LEVEL_UP = 4, EV_WON = 8;
+web/src/game.ts:55:    this.len = h[7]; this.head = h[8]; this.accum = h[9]; this.ticks = h[10];
+web/src/game.ts:57:    this.event = h[14]; this.cap = h[15]; this.prevTail = h[16];
+web/src/game.ts:179:      const prev = k < n - 1 ? g.cellAt(k + 1) : g.prevTail;
+web/src/App.tsx:111:            if (ms > 0) game.advance(ms);
+-- date now --
+2026年 12月 19日 星期六 00:52:47 CST
+2026-12-19 00:49:29.381456096 +0800 web/dist/index.html
+2026-12-19 00:49:26.840590430 +0800 web/public/snake_core.wasm
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && export TMPDIR=~/.buildtmp/tmp && cargo clippy --version 2>/dev/null && cargo clippy --all-targets --offline 2>&1 | tail -25
+clippy 0.1.100 (20ddd01716 2026-11-25)
+   Compiling schemars_derive v1.2.3
+    Checking clap v4.6.10
+    Checking async-stream v0.3.6
+    Checking rand v0.8.8
+    Checking dyn-clone v1.0.20
+   Compiling lilyco-macros v0.3.1 (/home/lilyco/code/lilyco/crates/lilyco-macros)
+    Checking webbrowser v1.2.8
+    Checking schemars v1.2.3
+    Checking ratatui v0.29.0
+    Checking plist v1.10.5
+    Checking toml v0.8.23
+    Checking lilyco-mcp v0.3.2 (/home/lilyco/code/lilyco/crates/lilyco-mcp)
+    Checking lilyco-cli v0.3.1 (/home/lilyco/code/lilyco/crates/lilyco-cli)
+    Checking fancy-regex v0.16.2
+    Checking syntect v5.3.0
+    Checking hyper v1.13.1
+    Checking tower v0.5.3
+    Checking hyper-util v0.1.22
+    Checking lilyco-tui v0.3.7 (/home/lilyco/code/lilyco/crates/lilyco-tui)
+    Checking axum v0.8.9
+    Checking lilyco-gui v0.3.2 (/home/lilyco/code/lilyco/crates/lilyco-gui)
+    Checking lilyco-ultra-ui v0.3.1 (/home/lilyco/code/lilyco/crates/lilyco-ultra-ui)
+    Checking lilyco v0.3.2 (/home/lilyco/code/lilyco/crates/lilyco)
+    Checking snake-arena v0.1.0 (/home/lilyco/code/snake-arena/work/o02)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.09s
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02/web && export TMPDIR=~/.buildtmp/tmp && cat > "$TMPDIR/probe2.mjs" <<'EOF'
+import { chromium } from '/home/lilyco/code/snake-arena/work/o02/web/node_modules/playwright-core/index.mjs';
+const browser = await chromium.launch({ executablePath: '/home/lilyco/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 400, height: 800 } });
+const page = await ctx.newPage();
+const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type()==='error' && errors.push(m.text()));
+await page.addInitScript(() => localStorage.setItem('snake.highscore', '120'));
+await page.goto('http://127.0.0.1:4399/');
+await page.waitForSelector('button.lyco-btn-primary');
+const text = async () => (await page.locator('main').innerText()).replace(/\n+/g,' | ');
+console.log('loaded high:', (await text()).match(/最高分 \| (\d+)/)?.[1]);
+// click start button with mouse
+await page.locator('button.lyco-btn-primary').click();
+await page.waitForTimeout(2200); // snake hits wall ~1.8s
+console.log('after wall:', await text());
+await page.keyboard.press('Enter');
+await page.waitForTimeout(150);
+const overAfterEnter = await page.locator('.overlay-enter').count();
+console.log('overlay after Enter (expect 0):', overAfterEnter);
+// pause via button
+await page.locator('footer button', { hasText: '暂停' }).click().catch(e=>console.log('pause click fail', e.message));
+await page.waitForTimeout(100);
+console.log('paused text:', await text());
+// space resume
+await page.keyboard.press('Space');
+await page.waitForTimeout(100);
+console.log('resumed overlay count:', await page.locator('.overlay-enter').count());
+// check localStorage did not get junk
+console.log('ls value:', await page.evaluate(() => localStorage.getItem('snake.highscore')));
+console.log('errors:', errors);
+await browser.close();
+EOF
+(python3 -m http.server 4399 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 & echo $! > "$TMPDIR/srv.pid") && sleep 0.6 && node "$TMPDIR/probe2.mjs"; EXIT=$?; kill $(cat "$TMPDIR/srv.pid") 2>/dev/null; exit $EXIT
+loaded high: 120
+after wall: SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 120 | GAME OVER | 游戏结束 | 本局 0·最高 120 | 再来一局 | Enter / R 再来一局 | 速度 | Lv.0 | 160ms / 步 | 重开 | ↑ | ← | ↓ | →
+overlay after Enter (expect 0): 0
+paused text: SNAKE ARENA | 贪吃蛇竞技场 | 分数 | 0 | 最高分 | 120 | PAUSED | 已暂停 | 每吃 5 个食物提速一档，最高 5 档 | 继续 | 按空格继续 · 失焦会自动暂停 | 速度 | Lv.0 | 160ms / 步 | 重开 | 继续 | ↑ | ← | ↓ | →
+resumed overlay count: 0
+ls value: 120
+errors: []
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena && python3 -c "
+import json
+d=json.load(open('work/o01/review/review.json'))
+for k in ['performance','security_robustness','clarity','tests']:
+    print('==',k,d['dimensions'][k]['score'])
+    for e in d['dimensions'][k]['evidence']: print(' -',e)
+print('warnings',d['warnings'])
+"
+== performance 14
+ - Core is O(1) per tick and allocation-free: ring-buffer body + occupancy map + swap-remove free list, food spawn is O(1) from free list (src/lib.rs:50-133, 174-217); fixed arrays only, no heap alloc, no Vec/contains scans (unlike c01's O(cells*len) spawn_food)
+ - Fixed timestep in a single rAF loop: dt clamp 250ms, max 8 catch-up steps, accumulator reset on state transitions to avoid spiral of death (src/web/src/App.tsx:117-145); speed 150-12*level, cap 66ms (src/lib.rs:237-243, 438-452)
+ - Frame path is blit-only: sprites/grid/vignette pre-rendered once per resize (src/web/src/render.ts:36-117), renderFrame only reads zero-copy wasm body view and drawImage-interpolates each segment, including prev_tail for the last segment (render.ts:142-166; engine.ts:46-53)
+ - React re-renders only on discrete changes (eat/state/score/len/level), never per frame (App.tsx:56-67, 135-138); hudRef avoids stale closure
+ - No leaks: rAF cancelled and engine/renderer refs nulled on unmount (App.tsx:149), keyboard/pointer/blur/visibility listeners removed in cleanup (App.tsx:179-181, 191-194); no timers/intervals; wasm memory fixed at 1.1MB
+ - Minor deduction: syncSize() runs every frame and reads canvas.clientWidth (forced layout read, render.ts:127-135) instead of ResizeObserver; also syncSize rebuilds all sprite canvases whenever rounded cell size changes during a drag-resize (bounded, resize-only)
+ - Minor: food pulse recomputes sin(now) and scaled drawImage every frame (render.ts:150-154); per-frame ~7 wasm getter calls are negligible
+ - No O(n^2) hot path anywhere; full-board (len=400) render is 400 linear drawImage calls only in the WON state
+== security_robustness 22
+ - Rust core: all indices bounds-derived (head_idx/tail_slot mod CELLS, new_cell < CELLS), set_dir rejects dir>3 and non READY/RUNNING, pending queue capped at 2 with reversal checked against last queued dir (src/lib.rs:160-171), saturating ticks/score/eaten (lib.rs:176, 208-209), free_len==0 -> WON with food=-1 (lib.rs:127-130, 210-214)
+ - Independent wasm fuzz (41 seeds x up to 3000 steps, random dirs 0..255, random pause/start, invalid dirs) produced zero traps, monotone score, invariants score==eaten*10 and len<=400 held; full-board WON path covered by test lib.rs:471-484
+ - Rapid/hold input safe: duplicates and reversals rejected, queue cap 2, and accRef is NOT reset on RUNNING direction presses (App.tsx:92-98), so no stall/freeze under key repeat (verified in code; unlike c01's accumulator-reset bug)
+ - localStorage: key exactly 'snake.highscore' (storage.ts:3); parseScore enforces <=16 chars, digits-only regex, Number.isSafeInteger and <=u32::MAX -> corrupt/negative/1e5/0x10/NaN/huge all return 0 (storage.ts:7-13); getItem/setItem wrapped in try/catch with module-level memory fallback (storage.ts:15-34). Externally verified with fake-throwing window in node
+ - Focus/tab: window 'blur' + 'visibilitychange' when document.hidden auto-pause a RUNNING game, never auto-resume, accumulator zeroed (App.tsx:183-195)
+ - Invalid input handling: keydown ignores ctrl/meta/alt, skips INPUT/TEXTAREA/SELECT/contentEditable, only whitelisted keys act, preventDefault on arrows/WASD/space/enter/r so page never scrolls (App.tsx:152-181); swipe threshold scales with stage width and ignores taps (App.tsx:196-210)
+ - No injection surface: no innerHTML/dangerouslySetInnerHTML/eval/new Function in hand-written sources; all text rendered via React; error overlay renders Error.message as text (App.tsx:148, 245-250); wasm loader validates exports before use (engine.ts:56-70)
+ - Resize/DPR: dpr clamped [1,2], cell min 6, 0-width fallback to parent or 320, sprites rebuilt only when cell/dpr change (render.ts:127-135); canvas ctx null throws -> caught at load -> error overlay
+ - Static server: binds 127.0.0.1 only, rejects '..'/backslash/NUL path segments (main.rs:108-113), tested /../Cargo.toml->400, percent-encoded /%2e%2e/ and /..%2f/ -> 404 (axum Uri::path is not decoded), unknown paths -> 404, only dist root readable
+ - Deductions: (1) wasm bridge uses unsafe single-thread static UnsafeCell<Game> with manual `unsafe impl Sync` and &'static mut (lib.rs:269-277) - sound only under single-threaded non-reentrant wasm, documented but no compile-time guard; (2) Engine.setDir masks dir&3 instead of rejecting, so 4 would alias to 0 (engine.ts:33) - unreachable from App's fixed 0..3 inputs; (3) static server lacks a post-join canonicalize/symlink check and security headers (nosniff/CSP) (main.rs:108-132); (4) no try/catch around renderFrame in the rAF callback: a hypothetical non-finite canvas/DPR value would throw every frame and spam errors (App.tsx:124-145, render.ts:129-133); (5) READY-state direction press that is illegal (e.g. Left) starts the game heading right anyway (App.tsx:96) - harmless UX quirk, not a crash
+== clarity 17
+ - Size within budget: 1380 code lines excluding configs (lib.rs 501 incl ~200 test lines, main.rs 139, engine.ts 71, render.ts 166, storage.ts 35, App.tsx 287, main.tsx 7, CSS 134, PlanTierCard 40); 1452 with package/tsconfig/vite/index configs
+ - Clean separation of concerns: pure Rust core with fixed arrays and O(1) data structures, thin wasm C-ABI bridge, lilyco multi-command CLI (sim/serve) in main.rs, frontend split into engine (typed wasm wrapper) / render (sprite cache + interpolation) / storage / App (rAF loop + input + HUD)
+ - Good doc comments naming invariants and units: header comment (lib.rs:1-9), wall/self/tail-chase rules (lib.rs:193-199), bridge contract (lib.rs:266-268), speed formula (lib.rs:25, 237-243), render interpolation contract (render.ts:137-141), storage fallback rationale (storage.ts:1-2), design tradeoffs in NOTES.md (14 lines <= 30)
+ - Copy-paste avoided/bounded: PlanTierCard.tsx credited as copied from lilyco-ui with only the rendered subset of plans.css kept (PlanTierCard.tsx:1, plans.css:1-2); moji tokens attributed (styles.css:3-4)
+ - Honest NOTES.md covers the wasm ABI tradeoff, O(1) structures, timestep clamps, interpolation, React sync policy, autorestart/visibility, and explicitly lists not-done items (NOTES.md:3-14)
+ - Deductions: several Rust lines pack multiple items/getters onto one line (lib.rs:71-75, 219-235), slightly hurting scanability; minor dead code: Game::is_empty (lib.rs:224) and Engine.ticks() (engine.ts:38) are unused; README Lv label off-by-one: claims cap 'Lv.7 (66ms)' while UI shows Lv.{level+1} so the cap is displayed as Lv.8 (README.md:57, App.tsx:268); README's '23 headless Chromium checks hand-run' claim is not reproducible from the repo (README.md:48-49)
+ - Positive: rustc/tsc clean on rerun; strict tsconfig (noUnusedLocals/Parameters) without suppressions; wasm size 22.8KB
+== tests 9
+ - cargo test --offline: 11/11 passed in 0.00s; output captured: 'test result: ok. 11 passed; 0 failed' for src/lib.rs, 0 for bin and doctests
+ - Coverage matches spec item 9 plus extras: movement while READY ignored (lib.rs:339-348), eat/grow/score/respawn on free cell (lib.rs:351-361), wall collision + input ignored after death (lib.rs:364-378), self collision (lib.rs:381-397), moving into vacating tail allowed (lib.rs:400-415), reversal/same/out-of-range/queue-full (lib.rs:418-435), speed tiers + u32::MAX cap (lib.rs:438-452), pause/resume/restart (lib.rs:455-469), filling last free cell -> WON with no food (lib.rs:472-484), 2000-step seeded random play with full occupancy/free-list/body-ring invariants every step (lib.rs:487-500)
+ - Strong invariant helper check_invariants asserts free_len+occupied==CELLS, ring uniqueness, occ consistency, free_pos<->free index mapping, and food never on snake (lib.rs:311-328) - catches data-structure corruption, not just happy paths
+ - Tests are deterministic, fast, self-contained (no external deps or network); wasm exports independently smoke-tested and fuzzed by me (41 seeds) with no traps
+ - Deductions: white-box tests reach into private fields (g.eaten=4, g.free[0]=target, g.free_len=1) coupling tests to representation (lib.rs:441-448, 476-479); no automated tests for storage.ts parse/fallback or the JS render/engine layer (verified only by my ad-hoc node harness); no test for blur auto-pause / READY-state set_dir behavior; bin sim has 0 tests
+warnings ["wasm bridge relies on unsafe single-thread UnsafeCell static + manual `unsafe impl Sync` with &'static mut aliasing (lib.rs:269-277); sound only because wasm32-unknown-unknown here is single-threaded and exports are non-reentrant/non-inlined - documented, not machine-checked", "README off-by-one: says speed cap 'Lv.7 (66ms)' (README.md:57) while UI displays `速度 Lv.{level+1}` (App.tsx:268), so the cap renders as Lv.8", "README claims '23 headless Chromium checks hand-run' (README.md:48-49) with no script/tests in the repo to reproduce them", 'syncSize() reads canvas.clientWidth every frame (render.ts:128) instead of ResizeObserver; also rebuilds all sprite canvases each time rounded cell size changes during live resize', 'Engine.setDir uses `dir & 3` (engine.ts:33) which aliases invalid values (e.g. 4 -> 0) instead of rejecting; currently unreachable since App passes fixed 0..3 constants', 'Unused code: Game::is_empty (lib.rs:224), Engine.ticks() (engine.ts:38)', "README/NOTES: '上限 Lv.7' vs level() returns 0..=7 (MAX_LEVEL=7) - level index vs 1-based display naming", 'Static server has no post-join canonicalize/symlink check and no nosniff/CSP headers (main.rs:108-132); path traversal attempts were verified blocked (400/404)', 'No try/catch around renderFrame in the rAF callback (App.tsx:144); a non-finite DPR/canvas dimension would throw per frame (not reachable with real browser values)']
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code && stat -c '%y %n' lilyco-ui/web/package.json lilyco-ui/web/bun.lock 2>/dev/null; find lilyco-ui/web -maxdepth 1 -newermt '2026-12-19 00:39' -printf '%y %p\n' 2>/dev/null | head; echo ---; find lilyco -maxdepth 2 -newermt '2026-12-19 00:39' -not -path '*/target/*' -printf '%y %p\n' 2>/dev/null | head; echo ---; ls -la --time-style=long-iso /home/lilyco/code/snake-arena/work/o02/web/node_modules/@lyco-team 2>/dev/null
+2026-12-18 18:49:58.285593797 +0800 lilyco-ui/web/package.json
+2026-12-18 18:42:06.730907841 +0800 lilyco-ui/web/bun.lock
+d lilyco-ui/web/node_modules
+---
+d lilyco
+---
+总计 0
+drwxr-xr-x 1 lilyco lilyco   18 2026-12-19 00:40 .
+drwxr-xr-x 1 lilyco lilyco 7232 2026-12-19 00:41 ..
+drwxr-xr-x 1 lilyco lilyco  280 2026-12-19 00:40 lilyco-ui
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mmkdir -p /home/lilyco/code/snake-arena/work/o02/review
+(no output, exit code 0)
+> snake-reviewer · deepseek-v4.1-flash
+[0m← [0mWrite review/review.json
+Created file successfully: review/review.json
+> snake-reviewer · deepseek-v4.1-flash
+[0m← [0mWrite review/REVIEW.md
+Created file successfully: review/REVIEW.md
+> snake-reviewer · deepseek-v4.1-flash
+[0m$ [0mcd /home/lilyco/code/snake-arena/work/o02 && python3 -c "import json;d=json.load(open('review/review.json'));print('valid json, total',d['total'],'dims',{k:v['score'] for k,v in d['dimensions'].items()})" && ls -la review && git -C /home/lilyco/code/snake-arena status --short | grep -v '^??' | head
+valid json, total 92 dims {'time': 19, 'performance': 14, 'security_robustness': 23, 'clarity': 17, 'completeness': 10, 'tests': 9}
+总计 20
+drwxr-xr-x 1 lilyco lilyco    40 12月19日 00:54 .
+drwxr-xr-x 1 lilyco lilyco   142 12月19日 00:54 ..
+-rw-r--r-- 1 lilyco lilyco 13830 12月19日 00:54 review.json
+-rw-r--r-- 1 lilyco lilyco  3223 12月19日 00:54 REVIEW.md
+> snake-reviewer · deepseek-v4.1-flash
+o02 评审完成（只写了 `work/o02/review/`：`review.json` + `REVIEW.md`）。
+
+## 结果：92 / 100（耗时 506s）
+
+| 维度 | 分数 |
+|---|---|
+| 时间 | 19 / 20 |
+| 性能 | 14 / 15 |
+| 安全/稳健性 | 23 / 25 |
+| 代码精简与易读性 | 17 / 20 |
+| 功能完整度 | 10 / 10 |
+| 测试 | 9 / 10 |
+
+**亲自复跑验证**
+- `cargo test`：12 passed / 0 failed；`cargo clippy --all-targets` 无警告
+- `npm run build`（wasm32 release + `tsc --noEmit` + vite）：通过，`snake_core.wasm` 26045B
+- `cargo run -- --frames 600 --seed 7`：exit 0
+- Node 直调 wasm ABI：非法方向被拒、超大 dt 钳到 250ms、撞墙死亡；未 init 直接 start 不 trap
+- Headless Chromium：启动/开始/暂停/失焦自动暂停/缩放、300 次急按、`localStorage` 损坏与禁用、最高分读取、撞墙→Enter 重开 —— 全程 0 报错
+
+**亮点**：单一 Rust 引擎（无 TS 回退重复实现）、O(1) 环+位图、零分配 rAF 渲染、预烘焙棋盘/食物精灵、有界食物生成、满盘判 WON、NOTES 29 行且 README 准确。
+
+**主要扣分**：暂停/结束时仍每帧整帧重绘（且 resize 双监听）；wasm ABI 前置条件未强制 + `unsafe impl Sync` 静态单线程假设；`sanitize` 用 `Number()` 偏宽松；17 字段头魔法下标在 wasm.rs/game.ts 双份维护、少量死导出；前端/storage/wasm 无自动化测试。未发现越界改写共享文件。

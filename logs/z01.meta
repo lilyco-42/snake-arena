@@ -1,0 +1,8 @@
+agent=zerostack
+id=z01
+title=Z01 · zerostack harness
+model=deepseek-v4.1-flash
+started=1797613122
+exit=0
+ended=1797613644
+duration_s=522
