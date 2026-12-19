@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Regular.ttc"); font-weight: 400; }
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Bold.ttc"); font-weight: 700; }
+    #card04-root { position: absolute; inset: 0; background: #0b0e12; font-family: "Noto SC", sans-serif; overflow: hidden; }
+    #card04-bg { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 70% 30%, #17202b 0%, #0b0e12 60%); }
+    #card04-frame { position: absolute; left: 110px; top: 150px; width: 1200px; height: 750px; border-radius: 18px;
+      background: #05070a; border: 2px solid #263140; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,0.6); }
+    #card04-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    #card04-letter { position: absolute; right: 120px; top: 110px; color: #f2f5f8; font-size: 420px; font-weight: 700;
+      line-height: 0.9; letter-spacing: -0.04em; }
+    #card04-of { position: absolute; right: 130px; top: 560px; color: #8a94a3; font-size: 40px; font-family: "Space Mono", monospace; letter-spacing: 0.15em; }
+    #card04-caption { position: absolute; right: 130px; top: 660px; color: #8a94a3; font-size: 30px; max-width: 540px; text-align: right; line-height: 1.6; }
+    #card04-taglabel { position: absolute; left: 112px; top: 918px; color: #6ee7b7; font-size: 24px; letter-spacing: 0.18em; font-family: "Space Mono", monospace; }
+    #card04-progress { position: absolute; left: 110px; bottom: 90px; height: 6px; background: #263140; width: 1200px; border-radius: 3px; }
+    #card04-fill { height: 100%; width: 0; background: #6ee7b7; border-radius: 3px; }
+    #card04-num { position: absolute; right: 130px; bottom: 82px; color: #8a94a3; font-size: 32px; font-family: "Space Mono", monospace; }
+  </style>
+  <div id="card04-root" data-composition-id="card04" data-width="1920" data-height="1080">
+    <div id="card04-bg"></div>
+    <div id="card04-frame">
+      <video id="card04-shot" class="clip" src="assets/play/c02.webm" muted playsinline data-start="0" data-duration="3.5"></video>
+    </div>
+    <div id="card04-letter" class="clip" data-start="0" data-duration="3.5">D</div>
+    <div id="card04-of" class="clip" data-start="0" data-duration="3.5">候选 04 / 14</div>
+    <div id="card04-caption" class="clip" data-start="0" data-duration="3.5">同一个模型，不同的 agent 工具与提示侧重点。<br />哪个界面与实现更好？先凭直觉。</div>
+    <div id="card04-taglabel" class="clip" data-start="0" data-duration="3.5">LIVE GAMEPLAY · 实时游玩</div>
+    <div id="card04-progress" class="clip" data-start="0" data-duration="3.5"><div id="card04-fill"></div></div>
+    <div id="card04-num" class="clip" data-start="0" data-duration="3.5">04 / 14</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#card04-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    tl.fromTo("#card04-frame", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#card04-shot", { scale: 1.06 }, { scale: 1, duration: 3.5, ease: "none" }, 0);
+    tl.fromTo("#card04-letter", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.15);
+    tl.fromTo(["#card04-of", "#card04-caption"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.08, ease: "power3.out" }, 0.25);
+    tl.fromTo("#card04-fill", { width: "0%" }, { width: "100%", duration: 3.2, ease: "none" }, 0.2);
+    tl.to(["#card04-frame", "#card04-letter", "#card04-of", "#card04-caption", "#card04-progress", "#card04-num"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.25);
+    window.__timelines["card04"] = tl;
+  </script>
+</template>

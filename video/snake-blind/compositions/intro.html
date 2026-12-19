@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Regular.ttc"); font-weight: 400; }
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Bold.ttc"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #0b0e12; font-family: "Noto SC", sans-serif; overflow: hidden; }
+    #intro-grid { position: absolute; inset: 0; opacity: 0.25;
+      background-image: linear-gradient(#1d2530 1px, transparent 1px), linear-gradient(90deg, #1d2530 1px, transparent 1px);
+      background-size: 64px 64px; }
+    #intro-tag { position: absolute; left: 160px; top: 300px; color: #8a94a3; font-size: 34px; letter-spacing: 0.25em; font-family: "Space Mono", monospace; }
+    #intro-title { position: absolute; left: 160px; top: 360px; color: #f2f5f8; font-size: 150px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    #intro-title span { color: #6ee7b7; }
+    #intro-sub { position: absolute; left: 164px; top: 560px; color: #c4ccd6; font-size: 46px; }
+    #intro-model { position: absolute; left: 164px; top: 650px; color: #8a94a3; font-size: 32px; font-family: "Space Mono", monospace; }
+    #intro-count { position: absolute; right: 160px; bottom: 120px; color: #f2f5f8; font-size: 220px; font-weight: 700; line-height: 1; }
+    #intro-count-label { position: absolute; right: 168px; bottom: 96px; color: #8a94a3; font-size: 30px; letter-spacing: 0.2em; font-family: "Space Mono", monospace; }
+    #intro-snake { position: absolute; left: 160px; bottom: 140px; display: flex; gap: 10px; }
+    .intro-cell { width: 46px; height: 46px; border-radius: 8px; background: #6ee7b7; }
+    .intro-cell.dim { background: #2a3a34; }
+    .intro-cell.food { background: #fbbf24; border-radius: 50%; }
+    #intro-rule { position: absolute; left: 160px; top: 620px; width: 0; height: 3px; background: #6ee7b7; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-grid"></div>
+    <div id="intro-tag" class="clip" data-start="0" data-duration="6">BLIND TEST · 盲测</div>
+    <h1 id="intro-title" class="clip" data-start="0" data-duration="6">贪吃蛇 <span>竞技场</span></h1>
+    <div id="intro-rule" class="clip" data-start="0" data-duration="6"></div>
+    <div id="intro-sub" class="clip" data-start="0" data-duration="6">14 个实现，同一个模型、同一份任务规格</div>
+    <div id="intro-model" class="clip" data-start="0" data-duration="6">deepseek-v4.1-flash · 不同 agent 工具</div>
+    <div id="intro-count" class="clip" data-start="0" data-duration="6">14</div>
+    <div id="intro-count-label" class="clip" data-start="0" data-duration="6">IMPLEMENTATIONS</div>
+    <div id="intro-snake" class="clip" data-start="0" data-duration="6">
+      <div class="intro-cell dim"></div><div class="intro-cell dim"></div><div class="intro-cell dim"></div><div class="intro-cell"></div><div class="intro-cell"></div><div class="intro-cell"></div><div class="intro-cell food"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-tag", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#intro-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "power4.out" }, 0.45);
+    tl.fromTo("#intro-rule", { width: 0 }, { width: 620, duration: 0.6, ease: "power3.inOut" }, 0.9);
+    tl.fromTo("#intro-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+    tl.fromTo("#intro-model", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.35);
+    tl.fromTo("#intro-count", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 1.2);
+    tl.fromTo("#intro-count-label", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.6);
+    tl.fromTo(".intro-cell", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.07, ease: "back.out(2)" }, 1.5);
+    tl.to("#intro-grid", { opacity: 0.12, duration: 4.5, ease: "none" }, 1.5);
+    tl.to("#intro-title", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 5.4);
+    tl.to(["#intro-sub", "#intro-model", "#intro-tag", "#intro-rule"], { opacity: 0, duration: 0.35 }, 5.4);
+    tl.to(["#intro-count", "#intro-count-label", "#intro-snake"], { opacity: 0, duration: 0.35 }, 5.5);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<template>
+  <style>
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Regular.ttc"); font-weight: 400; }
+    @font-face { font-family: "Noto SC"; src: url("assets/fonts/NotoSansCJK-Bold.ttc"); font-weight: 700; }
+    #outro-root { position: absolute; inset: 0; background: #0b0e12; font-family: "Noto SC", sans-serif; overflow: hidden; }
+    #outro-bg { position: absolute; inset: 0; background: radial-gradient(1000px 800px at 50% 110%, #16302a 0%, #0b0e12 65%); }
+    #outro-title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: #f2f5f8; font-size: 110px; font-weight: 700; letter-spacing: -0.02em; }
+    #outro-sub { position: absolute; left: 0; right: 0; top: 410px; text-align: center; color: #c4ccd6; font-size: 48px; }
+    #outro-sub b { color: #6ee7b7; }
+    #outro-b64label { position: absolute; left: 0; right: 0; top: 510px; text-align: center; color: #8a94a3; font-size: 28px; letter-spacing: 0.2em; font-family: "Space Mono", monospace; }
+    #outro-b64 { position: absolute; left: 200px; right: 200px; top: 560px; height: 330px; background: #05070a; border: 2px solid #263140;
+      border-radius: 14px; padding: 26px 34px; overflow: hidden;
+      color: #6ee7b7; font-size: 15px; line-height: 1.45; font-family: "Space Mono", monospace; word-break: break-all; }
+    #outro-hint { position: absolute; left: 0; right: 0; top: 900px; text-align: center; color: #8a94a3; font-size: 30px; }
+    #outro-url { position: absolute; left: 0; right: 0; top: 960px; text-align: center; color: #f2f5f8; font-size: 36px; font-family: "Space Mono", monospace; }
+    #outro-mark { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); display: flex; gap: 12px; }
+    .outro-cell { width: 30px; height: 30px; border-radius: 6px; background: #6ee7b7; }
+    .outro-cell.food { background: #fbbf24; border-radius: 50%; }
+  </style>
+  <div id="outro-root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="outro-bg"></div>
+    <div id="outro-mark" class="clip" data-start="0" data-duration="7">
+      <div class="outro-cell"></div><div class="outro-cell"></div><div class="outro-cell"></div><div class="outro-cell food"></div>
+    </div>
+    <h1 id="outro-title" class="clip" data-start="0" data-duration="7">你选了哪个？</h1>
+    <div id="outro-sub" class="clip" data-start="0" data-duration="7">14 个实现全部来自<b>同一个模型</b>，答案在简介里。</div>
+    <div id="outro-b64label" class="clip" data-start="0" data-duration="7">DESCRIPTION · BASE64</div>
+    <div id="outro-b64" class="clip" data-start="0" data-duration="7"><span id="outro-b64-text"></span></div>
+    <div id="outro-hint" class="clip" data-start="0" data-duration="7">复制简介中的 base64 字符串，解码即可看到 A–N 对应哪个实现。</div>
+    <div id="outro-url" class="clip" data-start="0" data-duration="7">github.com/lilyco-42/snake-arena</div>
+  </div>
+  <script>
+    document.getElementById("outro-b64-text").textContent =
+      "U25ha2UgQXJlbmEg55uy5rWL562U5qGIIChkZWVwc2Vlay12NC4xLWZsYXNoLCDlkIzkuIDku7vliqEpOgpBID0gb21wMDEgKHBpICsgb2gtbXktcGkpCkIgPSBhMDEgKGFneSAoQW50aWdyYXZpdHkgQ0xJKSkKQyA9IGgwMSAoaGVybWVzKQpEID0gYzAyIChDbGF1ZGUgQ29kZSkKRSA9IGwwMWMgKGx5Y28pCkYgPSBvMDIgKG9wZW5jb2RlKQpHID0gZDAxIChkc2gpCkggPSBwMDEgKHBpKQpJID0gejAxICh6ZXJvc3RhY2spCkogPSBjMDEgKENsYXVkZSBDb2RlKQpLID0geDAxIChjb2RleCkKTCA9IGNwMDEgKGNvcGlsb3QpCk0gPSBvMDEgKG9wZW5jb2RlKQpOID0geDAyIChjb2RleCkK5a6M5pW06K6w5YiG5p2/OiBnaXRodWIuY29tL2xpbHljby00Mi9zbmFrZS1hcmVuYQ==";
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-bg", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#outro-mark .outro-cell", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.06, ease: "back.out(2)" }, 0.1);
+    tl.fromTo("#outro-title", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.25);
+    tl.fromTo("#outro-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.55);
+    tl.fromTo("#outro-b64label", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.9);
+    tl.fromTo("#outro-b64", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.0);
+    tl.fromTo("#outro-b64-text", { opacity: 0.15 }, { opacity: 1, duration: 1.2, ease: "none" }, 1.1);
+    tl.fromTo("#outro-hint", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.6);
+    tl.fromTo("#outro-url", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 1.9);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
