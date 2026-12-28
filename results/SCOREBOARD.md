@@ -21,3 +21,6 @@
 
 维度权重见 docs/RUBRIC.md（时间 20 / 性能 15 / 稳健安全 25 / 精简易读 20 / 完整 10 / 测试 10）。
 前端视觉由用户自评，不在本表。
+
+## 附加评测
+- Command Code 4 款免费模型贪吃蛇横向评测（独立规格，零依赖 Canvas + JS）：见 [COMMANDCODE_FREE_BENCH.md](COMMANDCODE_FREE_BENCH.md)

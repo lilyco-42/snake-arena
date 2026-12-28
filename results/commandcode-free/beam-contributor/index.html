@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="hud">
+    <div>Score: <span id="score">0</span></div>
+    <div>High Score: <span id="highscore">0</span></div>
+    <div>Speed: <span id="speed">1</span></div>
+    <div>State: <span id="state">ready</span></div>
+  </header>
+  <div class="board-wrap">
+    <canvas id="board"></canvas>
+    <div id="overlay" class="overlay">
+      <h1 id="overlay-title">Snake</h1>
+      <p id="overlay-msg">Press Space or Enter to start</p>
+    </div>
+  </div>
+  <footer class="help">Arrows/WASD move · Space/Enter start/pause · R restart · Swipe on mobile</footer>
+</div>
+<script src="src/snake.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

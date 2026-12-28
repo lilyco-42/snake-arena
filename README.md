@@ -12,3 +12,7 @@
 ## 工具链
 
 opencode / Claude Code / Codex / dsh / zerostack / pi / lyco / Copilot / MiniMax，以及本地 opencode-go relay（relay/server.ts）。
+
+## 附加评测
+
+- Command Code 4 款免费模型横向评测（2026-12-28）：[results/COMMANDCODE_FREE_BENCH.md](results/COMMANDCODE_FREE_BENCH.md)

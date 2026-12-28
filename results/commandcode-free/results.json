@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "beam-contributor",
+    "model": "reflection/beam-contributor:free",
+    "rc": 0,
+    "elapsed_s": 146.64,
+    "files_present": 5,
+    "files_missing": [],
+    "loc": 795,
+    "risk_hits": [],
+    "test_rc": 0,
+    "test_summary": "warning was created)\n✔ initial state (1.041435ms)\n✔ movement (0.199249ms)\n✔ valid turn (0.314449ms)\n✔ 180-degree reversal rejection (0.172679ms)\n✔ eating growth score (0.281737ms)\n✔ wall collision (0.168151ms)\n✔ self collision (0.112976ms)\n✔ tail vacating move (0.140017ms)\n✔ win on full board (0.70844ms)\n✔ speed leveling cap (1.587786ms)\n✔ pause resume restart (0.183299ms)\n✔ corrupted localStorage fallback (0.1782ms)\n✔ spawnFood only empty cells (0.310212ms)\n✔ saveHighScore persists (0.065084ms)\nℹ tests 14\nℹ suites 0\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 50.150744",
+    "err": "",
+    "out_tail": "Done. All 14 tests pass via `node --test`."
+  },
+  {
+    "slug": "flint-v1.1",
+    "model": "recursive/flint-v1.1:free",
+    "rc": -1,
+    "elapsed_s": 180.11,
+    "files_present": 0,
+    "files_missing": [
+      "index.html",
+      "style.css",
+      "src/snake.js",
+      "src/main.js",
+      "test/snake.test.js"
+    ],
+    "loc": 0,
+    "risk_hits": [],
+    "test_rc": null,
+    "test_summary": "",
+    "err": "TIMEOUT (180s)",
+    "out_tail": ""
+  },
+  {
+    "slug": "crux-alpha",
+    "model": "stealth/crux-alpha:free",
+    "rc": -1,
+    "elapsed_s": 180.11,
+    "files_present": 0,
+    "files_missing": [
+      "index.html",
+      "style.css",
+      "src/snake.js",
+      "src/main.js",
+      "test/snake.test.js"
+    ],
+    "loc": 0,
+    "risk_hits": [],
+    "test_rc": null,
+    "test_summary": "",
+    "err": "TIMEOUT (180s)",
+    "out_tail": ""
+  },
+  {
+    "slug": "glyph-cluster",
+    "model": "stealth/glyph-cluster:free",
+    "rc": -1,
+    "elapsed_s": 180.11,
+    "files_present": 4,
+    "files_missing": [
+      "test/snake.test.js"
+    ],
+    "loc": 1201,
+    "risk_hits": [],
+    "test_rc": null,
+    "test_summary": "",
+    "err": "TIMEOUT (180s)",
+    "out_tail": ""
+  }
+]
